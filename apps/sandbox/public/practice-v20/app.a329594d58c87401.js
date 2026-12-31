@@ -3,7 +3,7 @@ let vault,volatile=false;try{vault=localStorage;vault.getItem('db191:epoch')}cat
 const epochKey='db191:epoch',epoch=()=>vault.getItem(epochKey)||'first',generation=epoch(),space='db191:v1:'+generation+':',activeTabs=new Map()
 let invalidLocal=false,truth193=null,drawn193=null
 const goals193=space+'BRL:goals',now193=()=>truth193??vault.getItem(goals193)
-const build7=212,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',keys7=['ch1','rc1','op1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',st10:volatile?'session':'unknown',bad10:false,lost10:false,vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
+const build7=213,need7k=space+'need7',rec7k=space+'rec7',opk10=space+'opk10',exk22=space+'exk22',keys7=['ch1','rc1','op1','ex1'];let ro7=(()=>{try{const n=JSON.parse(vault.getItem(need7k));return Number.isInteger(n)&&n>build7}catch{return false}})(),blind7=false,rec7={status:volatile?'session':'unknown',st10:volatile?'session':'unknown',bad10:false,lost10:false,st22:volatile?'session':'unknown',bad22:false,lost22:false,vals:{},base:{},damaged:[],residue:[],epoch:false},told7=new Set
 function read4(k,f){
  try{
  const raw=k===goals193&&truth193!=null?truth193:vault.getItem(k)
@@ -635,17 +635,224 @@ function settle10(){if(!att10)return;const a=att10;if(a.gen!==generation){att10=
  if(landed){clr();if(a.op==='new'||a.op==='edit'){if(od10&&od10.id===a.id){od10=null;if(v10.view==='cmp')v10={view:'list',id:null}}say192(t10('saved'))}return paint10()}
  clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else say192(t10('notsv'))}
 function fp10check(){settle10();const f=hash193(JSON.stringify(rec7.vals.op1??null))+dur10();if(f!==drawn10){drawn10=f;if(typeof paint10==='function'&&(R.s==='opps'||open10&&open10===own10)&&v10.view!=='cmp')paint10()}}
+// ---- V23 explorations (P42): words, ex1 records, arithmetic, builders, the draft, screens ----
+const T22={
+title:'O que posso fazer com esse dinheiro?|What can I do with this money?|¿Qué puedo hacer con este dinero?|Was kann ich mit diesem Geld machen?',
+titleH:'Um exemplo em dinheiro, fora do Practice.|A money example, outside Practice.|Un ejemplo con dinero, fuera de Practice.|Ein Geldbeispiel außerhalb von Practice.',
+mine:'Minhas explorações|My explorations|Mis exploraciones|Meine Szenarien',
+mineH:'Exemplos salvos neste navegador.|Examples saved on this browser.|Ejemplos guardados en este navegador.|In diesem Browser gespeicherte Beispiele.',
+grp:'Explorar possibilidades|Explore possibilities|Explorar posibilidades|Möglichkeiten entdecken',
+listN:'Exemplos salvos neste navegador. Nenhum dinheiro é movimentado.|Examples saved on this browser. No money is moved.|Ejemplos guardados en este navegador. No se mueve dinero.|In diesem Browser gespeicherte Beispiele. Es wird kein Geld bewegt.',
+start:'Começar|Start|Empezar|Starten',
+empty:'Nenhum exemplo salvo ainda.|No saved examples yet.|Aún no hay ejemplos guardados.|Noch keine gespeicherten Beispiele.',
+arch:'Arquivados|Archived|Archivados|Archiviert',
+newer:'Alguns exemplos foram salvos por uma versão mais nova e ficam como estão.|Some examples were saved by a newer version and are kept as they are.|Algunos ejemplos se guardaron con una versión más nueva y se conservan tal cual.|Einige Beispiele wurden von einer neueren Version gespeichert und bleiben unverändert.',
+note:'Isso é um exemplo em dinheiro. Nenhum dinheiro é movimentado aqui. Use valores de exemplo.|This is a money example. No money is moved here. Use example amounts.|Este es un ejemplo con dinero. Aquí no se mueve dinero. Usa cantidades de ejemplo.|Das ist ein Geldbeispiel. Hier wird kein Geld bewegt. Nutze Beispielbeträge.',
+note2:'Isso é um exemplo em dinheiro. Nenhum dinheiro é movimentado aqui.|This is a money example. No money is moved here.|Este es un ejemplo con dinero. Aquí no se mueve dinero.|Das ist ein Geldbeispiel. Hier wird kein Geld bewegt.',
+q1:'Entrou algum dinheiro, ou pode entrar depois? Vamos pensar no que você poderia fazer com ele.|Has some money come in, or might it come later? Let\'s think about what you could do with it.|¿Te ha llegado dinero, o puede llegar más adelante? Pensemos qué podrías hacer con él.|Ist Geld reingekommen oder kommt es vielleicht noch? Überlegen wir, was du damit machen könntest.',
+got:'Já recebi|Already received|Ya lo recibí|Schon erhalten',exp:'Ainda vou receber|Expecting it|Lo voy a recibir|Erwarte es noch',try:'Só quero explorar|Just exploring|Solo quiero explorar|Nur ausprobieren',
+dt:'Data (opcional)|Date (optional)|Fecha (opcional)|Datum (optional)',
+dtPast:'Escolha uma data de hoje ou anterior.|Choose today or an earlier date.|Elige hoy o una fecha anterior.|Wähle heute oder ein früheres Datum.',
+dtBad:'Confira a data.|Check the date.|Revisa la fecha.|Prüfe das Datum.',
+dtGone:'Essa data já passou. O exemplo continua como está.|That date has passed. The example stays as it is.|Esa fecha ya pasó. El ejemplo sigue igual.|Dieses Datum ist vorbei. Das Beispiel bleibt, wie es ist.',
+q2:'Quanto dinheiro você tem em mente?|How much money do you have in mind?|¿Qué cantidad tienes en mente?|An welchen Betrag denkst du?',
+known:'Sei o valor|I know the amount|Sé la cantidad|Ich kenne den Betrag',est:'É um valor aproximado|It\'s an approximate amount|Es una cantidad aproximada|Es ist ein ungefährer Betrag',unk:'Ainda não sei|I don\'t know yet|Todavía no lo sé|Weiß ich noch nicht',
+amt:'Valor|Amount|Cantidad|Betrag',cur:'Moeda do exemplo|Currency of this example|Moneda del ejemplo|Währung des Beispiels',
+curT:'Mudar a moeda do exemplo?|Change this example\'s currency?|¿Cambiar la moneda del ejemplo?|Währung des Beispiels ändern?',
+curB:'Os valores não são convertidos. Os valores já escritos serão apagados para você escrever de novo.|Amounts are not converted. The amounts already written will be cleared so you can enter them again.|Las cantidades no se convierten. Se borrarán las cantidades ya escritas para que las vuelvas a escribir.|Beträge werden nicht umgerechnet. Die schon eingegebenen Beträge werden gelöscht, damit du sie neu eingibst.',
+curY:'Mudar e apagar valores|Change and clear amounts|Cambiar y borrar cantidades|Ändern und Beträge löschen',
+q3:'Você precisa usar parte desse dinheiro para pagar suas contas do mês?|Do you need to use some of this money for your monthly bills?|¿Necesitas usar parte de este dinero para pagar tus gastos del mes?|Brauchst du einen Teil davon für deine monatlichen Ausgaben?',
+yes:'Sim|Yes|Sí|Ja',no:'Não|No|No|Nein',ns:'Ainda não sei|Not sure yet|Todavía no lo sé|Weiß ich noch nicht',
+pm:'Mais ou menos quanto por mês?|Roughly how much per month?|¿Más o menos cuánto al mes?|Ungefähr wie viel pro Monat?',
+mn:'Por quantos meses?|For how many months?|¿Durante cuántos meses?|Für wie viele Monate?',
+mnBad:'Escreva entre 1 e 120 meses.|Enter between 1 and 120 months.|Escribe entre 1 y 120 meses.|Gib zwischen 1 und 120 Monaten ein.',
+aside:'Isso separaria {x} por {n}.|This would set aside {x} for {n}.|Esto reservaría {x} durante {n}.|Damit würdest du {x} für {n} zurücklegen.',
+notRes:'O dinheiro para as contas do mês não é uma reserva para imprevistos.|Money for monthly bills is not an emergency reserve.|El dinero para los gastos del mes no es una reserva para imprevistos.|Geld für monatliche Ausgaben ist keine Rücklage für Unerwartetes.',
+q4:'Você já tem dinheiro separado para imprevistos?|Have you already set money aside for unexpected expenses?|¿Ya tienes dinero reservado para imprevistos?|Hast du schon Geld für Unerwartetes zurückgelegt?',
+rNone:'Não|No|No|Nein',rSome:'Sim, uma parte|Yes, some|Sí, una parte|Ja, etwas',rEn:'Já é suficiente|It\'s already enough|Ya es suficiente|Reicht schon',rUnk:'Não sei|Not sure|No lo sé|Weiß nicht',
+why:'Uma reserva ajuda quando algo inesperado acontece, sem desfazer outros planos.|A reserve helps when something unexpected happens, without undoing other plans.|Una reserva ayuda cuando pasa algo inesperado, sin deshacer otros planes.|Eine Rücklage hilft, wenn etwas Unerwartetes passiert, ohne andere Pläne umzuwerfen.',
+pOn:'No Practice, a reserva de emergência está configurada. É um exercício do Practice e não mostra dinheiro que você tem fora dele.|In Practice, the emergency reserve is set up. It is a Practice exercise and does not show money you have outside it.|En Practice, la reserva de emergencia está configurada. Es un ejercicio de Practice y no muestra dinero que tengas fuera.|In Practice ist die Notfallreserve eingerichtet. Sie ist eine Übung in Practice und zeigt kein Geld, das du außerhalb hast.',
+pOff:'No Practice, a reserva de emergência ainda não está configurada. Isso não muda este exemplo.|In Practice, the emergency reserve is not set up yet. That does not change this example.|En Practice, la reserva de emergencia aún no está configurada. Eso no cambia este ejemplo.|In Practice ist die Notfallreserve noch nicht eingerichtet. Das ändert dieses Beispiel nicht.',
+tg:'Objetivo da reserva (opcional)|Reserve target (optional)|Objetivo de la reserva (opcional)|Ziel der Rücklage (optional)',
+held:'Quanto já está separado (opcional)|How much is already set aside (optional)|Cuánto ya está reservado (opcional)|Wie viel schon zurückgelegt ist (optional)',
+help:'Me ajude a estimar|Help me estimate|Ayúdame a estimar|Hilf mir beim Schätzen',
+helpT:'Muitas pessoas pensam em alguns meses de despesas essenciais. Despesas essenciais por mês × meses = objetivo. Você decide.|Many people think of a few months of essential expenses. Essential monthly expenses × months = target. You decide.|Muchas personas piensan en algunos meses de gastos esenciales. Gastos esenciales al mes × meses = objetivo. Tú decides.|Viele denken an einige Monate wesentlicher Ausgaben. Wesentliche Ausgaben pro Monat × Monate = Ziel. Du entscheidest.',
+enough:'Você pode deixar isso como está.|You can leave this as it is.|Puedes dejarlo como está.|Du kannst das so lassen.',
+qa:'Quanto desse dinheiro você separaria para isso?|How much of this money would you set aside for it?|¿Cuánto de este dinero reservarías para eso?|Wie viel davon würdest du dafür zurücklegen?',
+aSet:'Separar um valor|Set aside an amount|Reservar una cantidad|Einen Betrag zurücklegen',aNo:'Nada por agora|Nothing for now|Nada por ahora|Vorerst nichts',aLater:'Decidir depois|Decide later|Decidir después|Später entscheiden',
+fits:'Até {x} cabe neste exemplo.|Up to {x} fits in this example.|Hasta {x} cabe en este ejemplo.|Bis zu {x} passen in dieses Beispiel.',
+none0:'Neste exemplo não sobra nada para a reserva.|Nothing is left for the reserve in this example.|En este ejemplo no queda nada para la reserva.|In diesem Beispiel bleibt nichts für die Rücklage.',
+overL:'Isso é mais do que sobra neste exemplo ({x}). Mude o valor ou uma resposta anterior.|That\'s more than is left in this example ({x}). Change the amount or an earlier answer.|Es más de lo que queda en este ejemplo ({x}). Cambia la cantidad o una respuesta anterior.|Das ist mehr, als in diesem Beispiel übrig ist ({x}). Ändere den Betrag oder eine frühere Antwort.',
+overG:'Isso é mais do que falta para esta reserva ({x}). Para uma reserva maior, mude o objetivo.|That\'s more than this reserve still needs ({x}). For a bigger reserve, change the target.|Es más de lo que le falta a esta reserva ({x}). Para una reserva mayor, cambia el objetivo.|Das ist mehr, als dieser Rücklage noch fehlt ({x}). Für eine größere Rücklage ändere das Ziel.',
+pos:'Escreva um valor maior que zero.|Enter an amount greater than zero.|Escribe una cantidad mayor que cero.|Gib einen Betrag größer als null ein.',
+chk:'Confira este valor.|Check this amount.|Revisa esta cantidad.|Prüfe diesen Betrag.',
+pick:'Escolha uma opção.|Choose an option.|Elige una opción.|Wähle eine Option.',
+next:'Continuar|Continue|Continuar|Weiter',prev:'← Pergunta anterior|← Previous question|← Pregunta anterior|← Vorherige Frage',
+sum:'Resumo|Summary|Resumen|Übersicht',
+sA:'Valor em mente|Amount in mind|Cantidad en mente|Betrag im Kopf',
+sB:'Para os próximos {n}|For the next {n}|Para los próximos {n}|Für die nächsten {n}',sB0:'Para as contas do mês|For monthly bills|Para los gastos del mes|Für monatliche Ausgaben',
+sR:'Planejado para a reserva|Planned for emergencies|Previsto para imprevistos|Für Notfälle eingeplant',
+sU:'Ainda resta para explorar|Still to explore|Queda por explorar|Noch offen für weitere Ideen',
+sS:'Falta para este plano|Missing for this plan|Falta para este plan|Fehlt für diesen Plan',
+sQ:'Ainda a definir|Still to work out|Por definir|Noch offen',
+about:'cerca de|about|unos|etwa',
+zero:'Não sobra nada para explorar agora. Tudo bem.|There\'s nothing left to explore for now. That\'s fine.|Por ahora no queda nada por explorar. Está bien.|Im Moment bleibt nichts übrig. Das ist in Ordnung.',
+needA:'Ainda precisamos de algum valor para fazer as contas.|We still need an amount to work this out.|Aún falta una cantidad para hacer las cuentas.|Für die Rechnung fehlt noch ein Betrag.',
+short:'O plano passa do valor em mente. Você pode mudar uma resposta ou salvar como exemplo a revisar.|The plan goes beyond the amount in mind. You can change an answer or save it as an example to review.|El plan supera la cantidad en mente. Puedes cambiar una respuesta o guardarlo como ejemplo por revisar.|Der Plan geht über den Betrag im Kopf hinaus. Du kannst eine Antwort ändern oder ihn als Beispiel zum Prüfen speichern.',
+review:'Precisa de revisão|Needs review|Necesita revisión|Prüfen',
+saved:'Salvo para explorar|Saved to explore|Guardado para explorar|Zum Erkunden gespeichert',
+nm:'Nome do exemplo (opcional)|Name this example (optional)|Nombre del ejemplo (opcional)|Name des Beispiels (optional)',
+nmBad:'Use até 60 caracteres, sem símbolos de controle.|Use up to 60 characters, without control characters.|Usa hasta 60 caracteres, sin caracteres de control.|Nutze bis zu 60 Zeichen ohne Steuerzeichen.',
+save:'Guardar exploração|Save exploration|Guardar exploración|Szenario speichern',editA:'Editar respostas|Edit answers|Editar respuestas|Antworten bearbeiten',
+finish:'Terminar sem salvar|Finish without saving|Terminar sin guardar|Ohne Speichern beenden',
+ok:'Salvo neste navegador.|Saved on this browser.|Guardado en este navegador.|In diesem Browser gespeichert.',
+archA:'Arquivar|Archive|Archivar|Archivieren',rest:'Restaurar|Restore|Restaurar|Wiederherstellen',del:'Excluir|Delete|Eliminar|Löschen',
+delT:'Excluir este exemplo?|Delete this example?|¿Eliminar este ejemplo?|Dieses Beispiel löschen?',
+delB:'Só este exemplo é excluído deste navegador. Metas, Practice e outros exemplos continuam como estão.|Only this example is deleted from this browser. Goals, Practice and other examples stay as they are.|Solo se elimina este ejemplo de este navegador. Las metas, Practice y otros ejemplos siguen igual.|Nur dieses Beispiel wird aus diesem Browser gelöscht. Ziele, Practice und andere Beispiele bleiben, wie sie sind.',
+deleted:'Exemplo excluído.|Example deleted.|Ejemplo eliminado.|Beispiel gelöscht.',
+gone:'Este exemplo não está mais aqui.|This example is no longer here.|Este ejemplo ya no está aquí.|Dieses Beispiel ist nicht mehr da.',
+changed:'Este exemplo foi alterado em outra aba. Abra de novo antes de fazer outra alteração.|This example was changed in another tab. Reopen it before making another change.|Este ejemplo se cambió en otra pestaña. Vuelve a abrirlo antes de hacer otro cambio.|Dieses Beispiel wurde in einem anderen Tab geändert. Öffne es erneut, bevor du etwas änderst.',
+cap:'Você chegou a 100 exemplos. Exclua um para salvar outro.|You have reached 100 examples. Delete one to save another.|Has llegado a 100 ejemplos. Elimina uno para guardar otro.|Du hast 100 Beispiele erreicht. Lösche eines, um ein weiteres zu speichern.',
+bad:'Não foi possível ler os exemplos salvos. Nada foi substituído.|Saved examples could not be read. Nothing was overwritten.|No se pudieron leer los ejemplos guardados. No se sobrescribió nada.|Gespeicherte Beispiele sind nicht lesbar. Nichts wurde überschrieben.',
+lost:'Os exemplos salvos não foram encontrados neste navegador.|Saved examples could not be found in this browser.|No se encontraron los ejemplos guardados en este navegador.|Gespeicherte Beispiele wurden in diesem Browser nicht gefunden.',
+fbG:'Dinheiro recebido (exemplo)|Received (example)|Recibido (ejemplo)|Erhalten (Beispiel)',fbE:'A receber (exemplo)|Expected (example)|Por recibir (ejemplo)|Erwartet (Beispiel)',fbT:'Só explorando (exemplo)|Just exploring (example)|Solo explorando (ejemplo)|Nur ausprobiert (Beispiel)',
+goalsN:'Você salvou um exemplo de reserva fora do Practice.|You saved a reserve example outside Practice.|Guardaste un ejemplo de reserva fuera de Practice.|Du hast ein Rücklagen-Beispiel außerhalb von Practice gespeichert.',
+step:'Pergunta {i} de 4|Question {i} of 4|Pregunta {i} de 4|Frage {i} von 4'}
+const t22=k=>t(T22[k]),f22=(k,o)=>Object.entries(o).reduce((s,[a,v])=>s.replace('{'+a+'}',v),t22(k))
+const mo22=n=>new Intl.PluralRules(L).select(n)==='one'?n+' '+t('mês|month|mes|Monat'):n+' '+t('meses|months|meses|Monate')
+let ex22busy=false,why22='',want22=null,att22=null,x22=null,v22id=null,drawnx22='',msg22v=''
+const exs22=()=>rec7.vals.ex1||[],known22=()=>exs22().filter(ex22rec)
+const amt22=(v,c)=>int10(v,0,MAX10)&&(c!=='CLP'||v%100===0)
+const okd22=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&(()=>{const d=new Date(s+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s})()
+const today22=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+// a record this build can show and edit; any other entry is kept untouched and read-only (exact field sets per answer)
+function ex22rec(x){
+ if(!x||x.t!=='ex'||x.tv!==1||!int10(x.rev,1,1e9)||!['s','r'].includes(x.st)||!Number.isSafeInteger(x.at0)||!Number.isSafeInteger(x.at1))return false
+ if(x.nm!==undefined&&(typeof x.nm!=='string'||x.nm!==x.nm.trim()||!x.nm.length||x.nm.length>60||/[\u0000-\u001f\u007f]/.test(x.nm)))return false
+ if(!['got','exp','try'].includes(x.rc)||x.dt!==undefined&&(x.rc==='try'||!okd22(x.dt))||!codes.includes(x.cur))return false
+ const c=x.cur,a=x.a,m=x.mo,s=x.rs
+ if(!a||typeof a!=='object'||!(a.q==='unk'?a.v===undefined:['known','est'].includes(a.q)&&amt22(a.v,c)&&a.v>0))return false
+ if(!m||typeof m!=='object'||!(m.q==='yes'?amt22(m.m,c)&&m.m>0&&int10(m.n,1,120):['no','unk'].includes(m.q)&&m.m===undefined&&m.n===undefined))return false
+ if(!s||typeof s!=='object'||!['none','some','enough','unk'].includes(s.q))return false
+ if(s.tg!==undefined&&(!['none','some'].includes(s.q)||!amt22(s.tg,c)))return false
+ if(s.held!==undefined&&(s.q!=='some'||!amt22(s.held,c)))return false
+ const al=s.al;if(!al||typeof al!=='object'||!(al.q==='yes'?amt22(al.v,c):['no','unk'].includes(al.q)&&al.v===undefined))return false
+ return s.q!=='enough'||al.q==='no'}
+// U = A − M×N − R in minor units; unknown stays null; the gap needs a target and a held amount (none = 0 by the person's answer)
+function calc22(x){const A=x.a.q==='unk'?null:x.a.v,B=x.mo.q==='yes'?x.mo.m*x.mo.n:x.mo.q==='no'?0:null,R=x.rs.al.q==='yes'?x.rs.al.v:x.rs.al.q==='no'?0:null
+ const held=x.rs.q==='none'?0:x.rs.q==='some'?x.rs.held??null:null,gap=x.rs.tg!=null&&held!=null?Math.max(0,x.rs.tg-held):null
+ const room=A!=null&&B!=null?A-B:null,over=x.rs.al.q==='yes'&&(room!=null&&x.rs.al.v>Math.max(0,room)||A!=null&&x.rs.al.v>A||gap!=null&&x.rs.al.v>gap)
+ const U=A!=null&&B!=null&&R!=null?A-B-R:null;return {A,B,R,U,gap,room,over,needs:U==null||U<0||over}}
+const note22ok=x=>ex22rec(x)&&x.st==='s'&&(c=>!c.needs&&c.U>=0&&c.R>0)(calc22(x))
+const fb22=x=>t22({got:'fbG',exp:'fbE',try:'fbT'}[x.rc])
+const nm22=x=>esc(x.nm||fb22(x))
+const same22=(a,b)=>JSON.stringify(core22(a))===JSON.stringify(core22(b))
+const core22=x=>({nm:x.nm,rc:x.rc,dt:x.dt,cur:x.cur,a:x.a,mo:x.mo,rs:x.rs})
+function add22(x){return (g,rec)=>{why22='';if(masked18){why22='masked';return null}const l=rec.ex1||[],o=l.find(r=>r.id===x.id);if(o){why22=ex22rec(o)&&same22(o,x)?'same':'changed';return null}if(l.length>=100){why22='cap';return null}
+ const now=Date.now(),n={...core22(x),id:x.id,t:'ex',tv:1,rev:1,st:'s',at0:now,at1:now};for(const k of Object.keys(n))if(n[k]===undefined)delete n[k];if(!ex22rec(n)){why22='bad';return null}want22=JSON.stringify(n);return {changes:{ex1:[...l,n]}}}}
+function edit22(id,base,x){return (g,rec)=>{why22='';if(masked18){why22='masked';return null}const l=rec.ex1||[],i=l.findIndex(r=>r.id===id);if(i<0){why22='gone';return null}const o=l[i]
+ if(o.rev!==base||!ex22rec(o)||o.st!=='s'||l.filter(r=>r.id===id).length!==1){why22='changed';return null}const n={...o,...core22(x),rev:o.rev+1,at1:Math.max(Date.now(),o.at1)};for(const k of Object.keys(n))if(n[k]===undefined)delete n[k];if(!ex22rec(n)){why22='bad';return null}want22=JSON.stringify(n);const c=l.slice();c[i]=n;return {changes:{ex1:c}}}}
+function st22(id,base,to){return (g,rec)=>{why22='';if(masked18){why22='masked';return null}const l=rec.ex1||[],i=l.findIndex(r=>r.id===id);if(i<0){why22='gone';return null}const o=l[i]
+ if(o.rev!==base||!ex22rec(o)||o.st===to||l.filter(r=>r.id===id).length!==1){why22='changed';return null}const n={...o,st:to,rev:o.rev+1,at1:Math.max(Date.now(),o.at1)};want22=JSON.stringify(n);const c=l.slice();c[i]=n;return {changes:{ex1:c}}}}
+function del22(id,base){return (g,rec)=>{why22='';if(masked18){why22='masked';return null}const l=rec.ex1||[],o=l.find(r=>r.id===id);if(!o){why22='gone';return null}
+ if(o.rev!==base||!ex22rec(o)||l.filter(r=>r.id===id).length!==1){why22='changed';return null}want22=null;return {changes:{ex1:l.filter(r=>r.id!==id)}}}}
+function dur22(){if(volatile)return 'session';if(limited194())return 'limited';if(ro7)return 'readonly';if(rec7.bad22)return 'damaged';return rec7.st22||'unknown'}
+async function save22(build){if(ex22busy)return 'still';if(rec7.bad22)return 'damaged22';const d=dur22();if(d!=='durable')return d;ex22busy=true;try{return await records7.save(build)}finally{ex22busy=false}}
+// an unknown result is settled by content: landed = the exact record (or, for a delete, the record gone); anything else is said as such
+function settle22(){if(!att22)return;const a=att22;if(a.gen!==generation){att22=null;return}const x=exs22().find(z=>z.id===a.id),landed=a.op==='del'?!x:!!x&&JSON.stringify(x)===a.want;att22=null;msg22v=landed?t22(a.op==='del'?'deleted':'ok'):x?t22('changed'):t22('gone')}
+function fp22check(){settle22();const f=hash193(JSON.stringify(rec7.vals.ex1??null))+dur22();if(f!==drawnx22){drawnx22=f;if(R.s==='exps'||R.s==='exp')render(false)}}
+function words22(res){const m={masked:'',cap:'cap',changed:'changed',gone:'gone',bad:'bad'}[why22];if(m!==undefined&&why22)return m?t22(m):'';
+ if(res==='unknown')return unknown5();if(res==='lost')return t22('lost');if(res==='damaged22')return t22('bad');
+ if(res==='failed')return t('Não foi possível salvar. Tente novamente.|Could not save. Try again.|No se pudo guardar. Reintenta.|Speichern fehlgeschlagen. Erneut versuchen.');
+ if(res==='gone'||res==='gate'||res==='changed')return t22('changed');
+ if(res&&res!=='saved'&&res!=='already')return t(msg193[{still:'still',readonly:'readonly',limited:'limited',busy:'busy'}[res]||'nosave'])
+ return ''}
+// ---- the draft (this tab's memory only) ----
+function blank22(){return {id:'x-'+crypto.randomUUID(),base:null,step:1,rc:'',dt:'',cur:codes.includes(pref.c)?pref.c:local(),aq:'',a:'',mq:'',m:'',n:'',rq:'',tg:'',held:'',lq:'',al:'',nm:'',err:{},dirty:false,L}}
+function fromRec22(x){const fm=v=>v==null?'':amount18(v);return {id:x.id,base:x.rev,step:1,rc:x.rc,dt:x.dt||'',cur:x.cur,aq:x.a.q,a:x.a.q==='unk'?'':fm(x.a.v),mq:x.mo.q,m:x.mo.q==='yes'?fm(x.mo.m):'',n:x.mo.q==='yes'?String(x.mo.n):'',rq:x.rs.q,tg:fm(x.rs.tg),held:fm(x.rs.held),lq:{yes:'set',no:'no',unk:'later'}[x.rs.al.q],al:x.rs.al.q==='yes'?fm(x.rs.al.v):'',nm:x.nm||'',err:{},dirty:false,L}}
+const pa22=(s,c)=>{s=String(s??'').trim();if(!s)return null;const v=parse18(s,c);return Number.isFinite(v)&&v>=0&&v<=MAX10&&(c!=='CLP'||v%100===0)?v:NaN}
+// the record the draft describes (no hidden stale value survives an answer change)
+function toRec22(d){const c=d.cur,A=d.aq==='unk'?{q:'unk'}:{q:d.aq,v:pa22(d.a,c)},M=d.mq==='yes'?{q:'yes',m:pa22(d.m,c),n:/^\d{1,3}$/.test(d.n.trim())?+d.n.trim():NaN}:{q:d.mq}
+ const S={q:d.rq};if(['none','some'].includes(d.rq)){const tg=pa22(d.tg,c);if(tg!=null)S.tg=tg}if(d.rq==='some'){const hd=pa22(d.held,c);if(hd!=null)S.held=hd}
+ S.al=d.rq==='enough'?{q:'no'}:d.lq==='set'?{q:'yes',v:pa22(d.al,c)}:d.lq==='no'?{q:'no'}:{q:'unk'}
+ const x={rc:d.rc,cur:c,a:A,mo:M,rs:S};if(d.dt&&d.rc!=='try')x.dt=d.dt;const nm=d.nm.trim();if(nm)x.nm=nm;return x}
+// the errors of one step (all steps for the summary's save)
+function check22(d,step){const e={},c=d.cur,x=toRec22(d)
+ if(step===1){if(!d.rc)e.rc=t22('pick');else if(d.dt&&d.rc!=='try'){if(!okd22(d.dt))e.dt=t22('dtBad');else if(d.rc==='got'&&d.dt>today22())e.dt=t22('dtPast')}}
+ if(step===2){if(!d.aq)e.aq=t22('pick');else if(d.aq!=='unk'){const v=x.a.v;if(v==null||v===0)e.a=t22('pos');else if(Number.isNaN(v))e.a=t22('chk')}}
+ if(step===3){if(!d.mq)e.mq=t22('pick');else if(d.mq==='yes'){const v=x.mo.m;if(v==null||v===0)e.m=t22('pos');else if(Number.isNaN(v))e.m=t22('chk');if(!int10(x.mo.n,1,120))e.n=t22('mnBad')}}
+ if(step===4){if(!d.rq)e.rq=t22('pick');else{for(const k of ['tg','held'])if(Number.isNaN(x.rs[k]))e[k]=t22('chk')
+  if(d.rq!=='enough'){if(!d.lq)e.lq=t22('pick');else if(d.lq==='set'){const v=x.rs.al.v;if(v==null)e.al=t22('pos');else if(Number.isNaN(v))e.al=t22('chk');else{const k=calc22({...x,a:Number.isNaN(x.a.v)?{q:'unk'}:x.a,mo:x.mo.q==='yes'&&Number.isNaN(x.mo.m)?{q:'unk'}:x.mo});
+   if(k.room!=null&&v>Math.max(0,k.room)||k.room==null&&k.A!=null&&v>k.A)e.al=f22('overL',{x:fmt10(Math.max(0,k.room??k.A),c)});else if(k.gap!=null&&v>k.gap)e.al=f22('overG',{x:fmt10(k.gap,c)})}}}}}
+ if(step===5){const nm=d.nm.trim();if(nm&&(nm.length>60||/[\u0000-\u001f\u007f]/.test(nm)))e.nm=t22('nmBad');for(const s of [1,2,3,4])Object.assign(e,check22(d,s))}
+ return e}
+// ---- screens ----
+const rad22=(name,v,label,on)=>'<label class="opt18"><input type="radio" name="'+name+'" id="x22-'+name+'-'+v+'" value="'+v+'"'+(on?' checked':'')+' data-change="'+esc("ex22('pick','"+name+"','"+v+"')")+'"> <span>'+label+'</span></label>'
+const err22=k=>x22.err[k]?'<div class="field-error" id="x22-e-'+k+'">'+esc(x22.err[k])+'</div>':''
+const inp22=(k,label,mode='decimal')=>'<label>'+label+'<input id="x22-'+k+'" autocomplete="off" inputmode="'+mode+'" value="'+esc(x22[k])+'"'+(x22.err[k]?' aria-invalid="true" aria-describedby="x22-e-'+k+'" aria-errormessage="x22-e-'+k+'"':'')+' data-input="'+esc("ex22('f','"+k+"',this.value)")+'"></label>'+err22(k)
+const fs22=(q,body)=>'<fieldset class="x22f"><legend><h2 id="x22-h" tabindex="-1">'+q+'</h2></legend>'+body+'</fieldset>'
+function step22(){const d=x22,c=d.cur,x=toRec22(d),k=calc22({...x,a:x.a.v==null||Number.isNaN(x.a.v)?{q:'unk'}:x.a,mo:x.mo.q==='yes'&&(Number.isNaN(x.mo.m)||Number.isNaN(x.mo.n)||x.mo.m==null)?{q:'unk'}:x.mo,rs:{...x.rs,al:{q:'unk'}}})
+ if(d.step===1)return note(t22('note'))+fs22(t22('q1'),['got','exp','try'].map(v=>rad22('rc',v,t22(v),d.rc===v)).join('')+err22('rc')+(d.rc&&d.rc!=='try'?'<label>'+t22('dt')+'<input type="date" id="x22-dt" value="'+esc(d.dt)+'"'+(d.rc==='got'?' max="'+today22()+'"':'')+(x22.err.dt?' aria-invalid="true" aria-describedby="x22-e-dt"':'')+' data-change="'+esc("ex22('f','dt',this.value)")+'"></label>'+err22('dt')+(d.rc==='exp'&&okd22(d.dt)&&d.dt<today22()?small(t22('dtGone')):''):''))
+ if(d.step===2)return fs22(t22('q2'),['known','est','unk'].map(v=>rad22('aq',v,t22(v),d.aq===v)).join('')+err22('aq')+(d.aq&&d.aq!=='unk'?inp22('a',t22('amt')):'')+'<label>'+t22('cur')+'<select id="x22-cur" data-change="'+esc("ex22('cur',this.value)")+'">'+codes.map(z=>'<option value="'+z+'"'+(z===c?' selected':'')+'>'+z+' · '+esc(new Intl.DisplayNames([L],{type:'currency'}).of(z))+'</option>').join('')+'</select></label>')
+ if(d.step===3){const m=x.mo,ok=m.q==='yes'&&m.m>0&&int10(m.n,1,120);return fs22(t22('q3'),['yes','no','unk'].map(v=>rad22('mq',v,t22(v==='unk'?'ns':v),d.mq===v)).join('')+err22('mq')+(d.mq==='yes'?inp22('m',t22('pm'))+inp22('n',t22('mn'),'numeric')+(ok?'<p>'+f22('aside',{x:fmt10(m.m*m.n,c),n:mo22(m.n)})+'</p>':''):'')+small(t22('notRes')))}
+ const pr=db().some(g=>g.k===0&&!g.pending)
+ return fs22(t22('q4'),small(t22('why'))+'<p class="x22p">'+t22(pr?'pOn':'pOff')+'</p>'+['none','some','enough','unk'].map(v=>rad22('rq',v,t22({none:'rNone',some:'rSome',enough:'rEn',unk:'rUnk'}[v]),d.rq===v)).join('')+err22('rq')+
+  (['none','some'].includes(d.rq)?inp22('tg',t22('tg'))+fold(t22('help'),small(t22('helpT'))):'')+(d.rq==='some'?inp22('held',t22('held')):'')+(d.rq==='enough'?'<p>'+t22('enough')+'</p>':'')+
+  (d.rq&&d.rq!=='enough'?'<fieldset class="x22f"><legend>'+t22('qa')+'</legend>'+(k.room!=null&&k.room<=0?small(t22('none0')):'')+['set','no','later'].map(v=>rad22('lq',v,t22({set:'aSet',no:'aNo',later:'aLater'}[v]),d.lq===v)).join('')+err22('lq')+
+   (d.lq==='set'?inp22('al',t22('amt'))+(k.room!=null&&k.room>0?small(f22('fits',{x:fmt10(k.gap!=null?Math.min(k.room,k.gap):k.room,c)})):''):'')+'</fieldset>':''))}
+// the summary of a draft or a record: a definition list, the shortfall in words, "about" for an approximate amount
+function sum22(x){const k=calc22(x),c=x.cur,f=v=>fmt10(v,c),ab=x.a.q==='est'?t22('about')+' ':''
+ let s='<dl class="x22s"><div><dt>'+t22('sA')+'</dt><dd>'+(k.A==null?t22('sQ'):ab+f(k.A))+'</dd></div><div><dt>'+(x.mo.q==='yes'?f22('sB',{n:mo22(x.mo.n)}):t22('sB0'))+'</dt><dd>'+(k.B==null?t22('sQ'):f(k.B))+'</dd></div><div><dt>'+t22('sR')+'</dt><dd>'+(k.R==null?t22('sQ'):f(k.R))+'</dd></div><div><dt>'+(k.U!=null&&k.U<0?t22('sS'):t22('sU'))+'</dt><dd>'+(k.U==null?t22('sQ'):f(Math.abs(k.U)))+'</dd></div></dl>'
+ if(k.A==null)s+=note(t22('needA'));else if(k.U!=null&&k.U<0||k.over)s+=note(t22('short'));else if(k.U===0)s+=note(t22('zero'))
+ return s+small(t22('note2'))}
+function expl22(){if(!x22)x22=blank22();const d=x22;if(d.L!==L){for(const k of ['a','m','tg','held','al']){const v=pa22(d[k],d.cur);if(v!=null&&!Number.isNaN(v))d[k]=amount18(v)}d.L=L}
+ let s=b(t22('prev'),"ex22('prev')",'text').replace('<button','<button id="x22-prev"'+(d.step===1?' hidden':''))+title(t22('title'))
+ if(d.step<5)return s+small(f22('step',{i:d.step}))+step22()+wide(t22('next'),"ex22('next')")
+ const x=toRec22(d),bad=Object.keys(check22(d,5)).filter(k=>k!=='nm').length
+ return s+'<h2 id="x22-h" tabindex="-1">'+t22('sum')+'</h2>'+(bad?note(t22('review')):sum22(x))+inp22('nm',t22('nm'),'text')+(msg22v?'<p class="note" role="status" id="x22-m" tabindex="-1">'+esc(msg22v)+'</p>':'')+wide(t22('save'),"ex22('save')")+b(t22('editA'),"ex22('goto',1)",'wide')+b(t22('finish'),"ex22('finish')",'text')}
+function row22(x){const k=calc22(x);return row20(nm22(x),(x.st==='r'?t22('arch')+' · ':'')+(k.needs?t22('review'):t22('saved'))+' · '+new Date(x.at1).toLocaleDateString(L,{day:'numeric',month:'short'}),"ex22('open','"+x.id+"')")}
+function exps22(){const all=exs22(),k=all.filter(ex22rec),a=k.filter(x=>x.st==='s').sort((p,q)=>q.at1-p.at1),z=k.filter(x=>x.st==='r').sort((p,q)=>q.at1-p.at1)
+ return back()+'<h1 id="x22-list" tabindex="-1">'+t22('mine')+'</h1><p>'+t22('listN')+'</p>'+(msg22v?'<p class="note" role="status" id="x22-m" tabindex="-1">'+esc(msg22v)+'</p>':'')+(rec7.bad22?note(t22('bad')):rec7.lost22?note(t22('lost')):'')+
+ wide(t22('start'),"ex22('start')")+(a.length?a.map(row22).join(''):note(t22('empty')))+(z.length?fold(t22('arch'),z.map(row22).join('')):'')+(all.length>k.length?small(t22('newer')):'')}
+function exp22(){const x=exs22().find(z=>z.id===v22id);if(!x||!ex22rec(x))return back()+note(t22('gone'))+b(t22('mine'),"go('exps')",'wide')
+ return back()+title(nm22(x))+small(t22({got:'got',exp:'exp',try:'try'}[x.rc])+(x.dt?' · '+new Date(x.dt+'T12:00:00').toLocaleDateString(L):'')+' · '+(calc22(x).needs?t22('review'):t22('saved')))+(msg22v?'<p class="note" role="status" id="x22-m" tabindex="-1">'+esc(msg22v)+'</p>':'')+sum22(x)+
+  (x.st==='s'?wide(t22('editA'),"ex22('edit','"+x.id+"')")+b(t22('archA'),"ex22('st','"+x.id+"','r')",'text'):wide(t22('rest'),"ex22('st','"+x.id+"','s')"))+b(t22('del'),"ex22('del','"+x.id+"')",'text')}
+function note22(){if(rec7.bad22||rec7.lost22)return '';const e=known22().filter(note22ok);return e.length?'<p class="x22g">'+b(t22('goalsN')+' ›',e.length===1?"ex22('open','"+e[0].id+"')":"go('exps')",'text')+'</p>':''}
+function focus22(id){requestAnimationFrame(()=>{const e=$(id);if(e)e.focus({preventScroll:false})})}
+async function ex22(op,a,b2){msg22v=op==='f'||op==='pick'?msg22v:''
+ if(op==='start'){x22=blank22();return go('expl')}
+ if(op==='open'){v22id=a;return go('exp')}
+ if(op==='f'){if(!x22)return;x22[a]=String(b2??'').slice(0,80);x22.dirty=true;if(x22.err[a]){delete x22.err[a];const e=$('x22-e-'+a);if(e)e.remove();$('x22-'+a)?.removeAttribute('aria-invalid')}if(a==='dt'){render(false);$('x22-dt')?.focus()}return}
+ if(op==='pick'){if(!x22)return;x22[a]=b2;x22.dirty=true;delete x22.err[a];render(false);$('x22-'+a+'-'+b2)?.focus();return}
+ if(op==='cur'){if(!x22)return;if(a===x22.cur)return;const had=['a','m','tg','held','al'].some(k=>x22[k].trim());if(!had){x22.cur=a;x22.dirty=true;return render(false)}
+  const sel=$('x22-cur');if(sel)sel.value=x22.cur
+  return modal151(t22('curT'),t22('curB'),t22('curY'),()=>{x22.cur=a;for(const k of ['a','m','tg','held','al'])x22[k]='';x22.dirty=true;render(false)})}
+ if(op==='next'){const e=check22(x22,x22.step);x22.err=e;if(Object.keys(e).length){render(false);const f=Object.keys(e)[0];return ($('x22-'+f)||$('x22-'+f+'-'+(f==='rc'?'got':f==='aq'?'known':f==='mq'?'yes':f==='rq'?'none':'set')))?.focus()}x22.step=Math.min(5,x22.step+1);render(false);return focus22('x22-h')}
+ if(op==='prev'){x22.err={};x22.step=Math.max(1,x22.step-1);render(false);return focus22('x22-h')}
+ if(op==='goto'){x22.err={};x22.step=a;render(false);return focus22('x22-h')}
+ if(op==='finish'){x22.dirty=false;x22=null;return go('exps')}
+ if(op==='save'){const e=check22(x22,5);if(e.nm){x22.err=e;render(false);return $('x22-nm')?.focus()}const x={...toRec22(x22),id:x22.id},bad=Object.keys(e).length
+  if(bad)for(const k of Object.keys(e)){if(k==='rc')return ex22('goto',1);}
+  if(bad){const keep=JSON.parse(JSON.stringify(x));if(Number.isNaN(keep.a?.v))keep.a={q:'unk'};if(keep.mo?.q==='yes'&&(Number.isNaN(keep.mo.m)||Number.isNaN(keep.mo.n)||keep.mo.m==null))keep.mo={q:'unk'};for(const k of ['tg','held'])if(Number.isNaN(keep.rs[k])||keep.rs[k]==null)delete keep.rs[k];if(keep.rs.al.q==='yes'&&(keep.rs.al.v==null||Number.isNaN(keep.rs.al.v)))keep.rs.al={q:'unk'};Object.assign(x,keep)}
+  const build=x22.base==null?add22(x):edit22(x22.id,x22.base,x);const res=await save22(build)
+  if(res==='saved'||res==='already'&&why22==='same'){const id=x22.id;x22.dirty=false;x22=null;v22id=id;msg22v=t22('ok');go('exp');return focus22('x22-m')}
+  if(res==='unknown'){att22={op:x22.base==null?'new':'edit',id:x22.id,want:want22,gen:generation};x22.dirty=true}
+  msg22v=words22(res);render(false);return focus22('x22-m')}
+ if(op==='edit'){const x=exs22().find(z=>z.id===a);if(!x||!ex22rec(x)){msg22v=t22('gone');return render(false)}x22=fromRec22(x);return go('expl')}
+ if(op==='st'){const x=exs22().find(z=>z.id===a);if(!x)return;const res=await save22(st22(a,x.rev,b2));if(res==='unknown')att22={op:'st',id:a,want:want22,gen:generation};msg22v=res==='saved'?t22('ok'):words22(res);render(false);return focus22('x22-m')}
+ if(op==='del'){const x=exs22().find(z=>z.id===a);if(!x)return;return modal151(t22('delT'),t22('delB'),t22('del'),async()=>{const res=await save22(del22(a,x.rev));if(res==='saved'){v22id=null;msg22v=t22('deleted');go('exps');return focus22('x22-list')}if(res==='unknown')att22={op:'del',id:a,want:null,gen:generation};msg22v=words22(res);render(false);focus22('x22-m')})}}
 function read7(r){
- const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];rec7.bad10=false;
+ const ok=!!r.e&&r.e.cur===generation&&epoch()===generation;rec7.epoch=ok;rec7.vals={};rec7.base={};rec7.damaged=[];rec7.residue=[];rec7.bad10=false;rec7.bad22=false;
  for(const k of keys7){
  const v=r.x?.[k];rec7.base[k]=v===undefined?null:v;if(v===undefined)continue;
  if(!ok||!v||typeof v!=='object'||v.gen!==generation){rec7.residue.push(k);continue}
  let d=null;try{d=v.v===1&&typeof v.raw==='string'?JSON.parse(v.raw):null}catch{}
- if(k==='op1'){if(!op10shape(d)){rec7.bad10=true;continue}}else if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}
+ if(k==='ex1'){if(!op10shape(d)){rec7.bad22=true;continue}}else if(k==='op1'){if(!op10shape(d)){rec7.bad10=true;continue}}else if(!(k==='rc1'?Array.isArray(d)&&d.every(link7ok):ch7ok(d))){rec7.damaged.push(k);continue}
  rec7.vals[k]=d
  }
  rec7.lost=!['ch1','rc1'].some(k=>r.x?.[k]!==undefined)&&vault.getItem(rec7k)!=null;rec7.status=rec7.lost?'unknown':'durable';
  {const here=ok&&r.x?.op1!==undefined&&r.x.op1?.gen===generation;rec7.lost10=!here&&vault.getItem(opk10)!=null;rec7.st10=rec7.lost10?'lost':'durable';if(here&&vault.getItem(opk10)==null)set194(opk10,'1')}
+ {const here=ok&&r.x?.ex1!==undefined&&r.x.ex1?.gen===generation;rec7.lost22=!here&&vault.getItem(exk22)!=null;rec7.st22=rec7.lost22?'lost':'durable';if(here&&vault.getItem(exk22)==null)set194(exk22,'1')}
 }
 // the database decides; the local hint is rewritten from it. a value this build cannot read counts as newer
 function newer7(r){
@@ -686,7 +893,7 @@ const loose7=goals=>{const own=new Set((rec7.vals.rc1||[]).map(c=>c.x));return (
 // one transaction: the goals when given, the changed records and the epoch record, each compared with what this page read
 async function commit7(raw,changes){
  const keys=Object.keys(changes);if(keys.some(k=>!keys7.includes(k))||!keys.length&&raw==null)throw Error('key');
- if(ro7||keys.some(k=>rec7.damaged.includes(k))||keys.includes('op1')&&rec7.bad10)return false;
+ if(ro7||keys.some(k=>rec7.damaged.includes(k))||keys.includes('op1')&&rec7.bad10||keys.includes('ex1')&&rec7.bad22)return false;
  // never goals this page could not read back: every build would then refuse the whole state
  if(raw!=null&&!parse193(raw))return false;
  const gb=base193,gone=[];let undo=null,need;
@@ -717,9 +924,10 @@ async function commit7(raw,changes){
  // what the cleanup deleted is gone from this page's base too, so its next save compares with the truth
  for(const k of gone)rec7.base[k]=null;
  rec7.residue=[];rec7.epoch=true;
- {const wc=keys.some(k=>k==='ch1'||k==='rc1'),wo=keys.includes('op1');
+ {const wc=keys.some(k=>k==='ch1'||k==='rc1'),wo=keys.includes('op1'),wx=keys.includes('ex1');
  if(wc&&!rec7.lost){rec7.status='durable';if(['ch1','rc1'].some(k=>rec7.vals[k]!==undefined))set194(rec7k,'1');else drop194(rec7k)}
- if(wo&&!rec7.lost10){rec7.st10='durable';if(rec7.vals.op1!==undefined)set194(opk10,'1');else drop194(opk10)}}
+ if(wo&&!rec7.lost10){rec7.st10='durable';if(rec7.vals.op1!==undefined)set194(opk10,'1');else drop194(opk10)}
+ if(wx&&!rec7.lost22){rec7.st22='durable';if(rec7.vals.ex1!==undefined)set194(exk22,'1');else drop194(exk22)}}
  bc193?.postMessage({k:[...(raw!=null?['goals']:[]),...keys]});return true
 }
 // a goals write of this page re-acknowledges only the links that reconcile before it; a paused link stays paused
@@ -753,9 +961,9 @@ async function save7(changes,raw=null){
  if(typeof out!=='object'||!out.changes||typeof out.changes!=='object'||out.raw!=null&&typeof out.raw!=='string')return 'failed';changes=out.changes;raw=out.raw??null}
  else{for(const k in held)if(JSON.stringify(rec7.base[k]??null)!==held[k])return 'changed';
  if(raw!=null){const cur=now193();if(cur!=null&&cur!==raw){let a,b;try{a=JSON.parse(raw);b=JSON.parse(cur)}catch{return 'changed'}if(!Array.isArray(a)||!Array.isArray(b)||!follows193(a,b))return 'changed'}}}
- if(rec7.lost10&&Object.hasOwn(changes,'op1')||rec7.lost&&(Object.hasOwn(changes,'ch1')||Object.hasOwn(changes,'rc1')))return 'lost';if(rec7.damaged.length&&Object.hasOwn(changes,'rc1'))return 'damaged';if(rec7.bad10&&Object.hasOwn(changes,'op1'))return 'damaged10';
+ if(rec7.lost10&&Object.hasOwn(changes,'op1')||rec7.lost&&(Object.hasOwn(changes,'ch1')||Object.hasOwn(changes,'rc1')))return 'lost';if(rec7.damaged.length&&Object.hasOwn(changes,'rc1'))return 'damaged';if(rec7.bad10&&Object.hasOwn(changes,'op1'))return 'damaged10';if(rec7.lost22&&Object.hasOwn(changes,'ex1'))return 'lost';if(rec7.bad22&&Object.hasOwn(changes,'ex1'))return 'damaged22';
  // never a record this build would read back as damaged
- if(changes.op1!=null&&!op10shape(changes.op1)||changes.ch1!=null&&!ch7ok(changes.ch1)||changes.rc1!=null&&!(Array.isArray(changes.rc1)&&changes.rc1.every(link7ok)))return 'failed';
+ if(changes.ex1!=null&&!op10shape(changes.ex1)||changes.op1!=null&&!op10shape(changes.op1)||changes.ch1!=null&&!ch7ok(changes.ch1)||changes.rc1!=null&&!(Array.isArray(changes.rc1)&&changes.rc1.every(link7ok)))return 'failed';
  // a goals change re-acknowledges the links that reconciled, as every other goals write of this build does
  if(raw!=null){const list=Object.hasOwn(changes,'rc1')?changes.rc1:rec7.vals.rc1;if(list?.length)changes={...changes,rc1:reack7(list,raw)}}
  return await commit7(raw,changes)?'saved':'changed'})}
@@ -1623,7 +1831,7 @@ async function refresh193(asked=false,use=false){
  if(gate194)return pressed194();
  if(busy){again193=true;return}
  if(now193()!==drawn193||fp5()!==drawn5&&['challenges','chset','chrun','chsum'].includes(R.s)){drawn193=now193();drawn5=fp5();refresh18();if(['home','goals','goal','archive','history18','challenges','chset','chrun','chsum'].includes(R.s))redraw193()}
- limitedNote194();tell193();fp10check();
+ limitedNote194();tell193();fp10check();fp22check();
  if(more)refresh193()
 }
 function tell193(){if(told193){const m=told193;told193='';for(const e of document.querySelectorAll('#app>[role=alert]'))if(e.textContent===m)e.remove();warn161(m)}}
@@ -1699,7 +1907,7 @@ async function serialize161(fn,kind='save'){
  job.started=true;calm();fn();
  const w=job.write;
  if(job.reset){
- mem7.clear();rt5(null);vol5=[];draft5=null;att5=null;dr6={};once5=null;cont6.clear();rv6='';od10=null;v10={view:'list',id:null};open10='';own10='';pk10=bk10=null;att10=null;
+ mem7.clear();rt5(null);vol5=[];draft5=null;att5=null;dr6={};once5=null;cont6.clear();rv6='';od10=null;v10={view:'list',id:null};open10='';own10='';pk10=bk10=null;att10=null;x22=null;v22id=null;att22=null;msg22v='';
  if(volatile)return reload193();
  if(!off193){
  // the short mark would outlive this epoch if the cleaning stopped before it
@@ -2273,11 +2481,11 @@ function move17(s,o={}){if(s!==R.s&&guard20(()=>move17(s,o)))return;own10='';ope
  if(R.s==='prefs'&&s!=='prefs')L=pref.l
  if(R.s==='form'&&s!=='form')form={}
  replace7({...R,y:scrollY,...(['catalog','group','results','compare','wealth','prefs'].includes(R.s)?{open22:open22()}:{})})
- let uid=['home','goals','prefs','challenges','chset','chrun','chsum','opps'].includes(s)||o.global?undefined:R.uid
+ let uid=['home','goals','prefs','challenges','chset','chrun','chsum','opps','exps','expl','exp'].includes(s)||o.global?undefined:R.uid
  R={s,cur:C,market:M.key,generation,uid,settingsAtEntry:JSON.stringify(get(space+'prefs15')),...o};push7(R);render();discard20=false
 }
 function restore(r,pop=false){return restore0(unwire7(r),pop)}
-function restore0(r,pop=false){
+function restore0(r,pop=false){if(r&&(r.s==='expl'&&!x22||r.s==='exp'&&!(v22id&&exs22().some(z=>z.id===v22id))))r={...r,s:'exps'}
  if(pop&&r?.s==='prefs'&&r.generation===generation&&r.cur===C){draft=M.key;query='';choice=pref.c;L=pref.l;return {...r,market:M.key,uid:undefined,base:JSON.stringify(get(space+'prefs15'))}}
  if(!r||r.external&&!trial||!routes[r.s]||r.generation!==generation||r.cur!==C||r.market!==M.key||r.uid&&!goal(r.uid)||['form','prefs'].includes(r.s)||r.s==='monthly'&&(r.rev!==goal(r.uid)?.rev||cancelled.has(r.token)))return {s:'home',cur:C,market:M.key,generation}
  return r
@@ -2309,7 +2517,7 @@ function overview(all=false){
   const hero=`<section class="hero">${$('scene').innerHTML}${t('Saldo de prática|Practice balance|Saldo de práctica|Übungsguthaben')} ${b(masked18?t('Mostrar|Show|Mostrar|Zeigen'):t('Ocultar|Hide|Ocultar|Verbergen'),'masked18=!masked18;render()','text').replace('<button','<button aria-pressed="'+masked18+'"')}<strong>${show(practiceTotal4()+delta)}</strong><div class="row"><div>${small(general())}<b>${show(practiceTotal4()-v)}</b></div><div>${small(t('Nas metas|In goals|En metas|In Zielen'))}<b>${show(v+delta)}</b></div></div></section>`
  let pending=starts().map((n,k)=>list.some(x=>x.k===k)?'':item(n,t('Para configurar|Set up|Por configurar|Einrichten'),"openForm("+k+")",k+1)).join('')
  let head='<div class="row goalsHead">'+(all?title(goals()):'<h2>'+goals()+'</h2>')+b('+ '+newName(),'openForm(2)').replace('<button','<button id="new22"')+'</div>'
- if(all)return head+'<div class="'+(pending?'split':'')+'"><section><h2>'+t('Em andamento|In progress|En curso|In Arbeit')+'</h2>'+(list.length?'':note(t('Nenhuma meta ativa|No active goals|Sin metas activas|Keine aktiven Ziele')))+list.map(x=>goalRow(x,true)).join('')+(allGoals().some(x=>x.closed)?history22():'')+'</section>'+(pending?'<section><h2>'+t('Para configurar|To set up|Por configurar|Einrichten')+'</h2>'+pending+'</section>':'')+'</div>'
+ if(all)return head+'<div class="'+(pending?'split':'')+'"><section><h2>'+t('Em andamento|In progress|En curso|In Arbeit')+'</h2>'+(list.length?'':note(t('Nenhuma meta ativa|No active goals|Sin metas activas|Keine aktiven Ziele')))+list.map(x=>goalRow(x,true)).join('')+(allGoals().some(x=>x.closed)?history22():'')+note22()+'</section>'+(pending?'<section><h2>'+t('Para configurar|To set up|Por configurar|Einrichten')+'</h2>'+pending+'</section>':'')+'</div>'
  let capacity=3
  let cards=list.slice().reverse().slice(0,capacity).map(x=>goalRow(x,false)).join('')+pending+(list.length>capacity?b(t('Ver todas as |View all |Ver las |Alle ')+list.length+t(' metas| goals| metas| Ziele ansehen')+' →',"go('goals')",'text'):allGoals().some(x=>x.closed)?history22():'')
  const mine='<section id="goals22">'+head+cards+'</section>',ways=ways22(!allGoals().length)
@@ -2698,7 +2906,7 @@ function alerts18(){
  modal151(remLabel(),a.map(g=>b((g.read===dayKey()?t('Lido|Read|Leído|Gelesen'):t('Novo|New|Nuevo|Neu'))+' · '+new Date().toLocaleDateString(L,{month:'long',year:'numeric'})+' · '+(masked18?hidden20():esc(nameOf(g)))+' · '+(masked18?'••••':cash(amountLeft(g))),"dismiss151();read20('"+g.id+"',"+g.rev+")",'wide')).join('')||t('Nenhum aviso|No alerts|Sin avisos|Keine Hinweise'),t('Gerenciar lembretes|Manage reminders|Gestionar recordatorios|Erinnerungen verwalten'),reminders21)
 }
 function erase18(){
- modal151(deleteLabel(),(volatile?t(msg193.session)+' ':'')+t('Apaga apelido, preferências, créditos, metas, imagens, planos, desafios, oportunidades de economia, histórico e lembretes desta prática neste navegador. Não pode desfazer. Nenhuma conta será excluída.|Deletes this browser’s nickname, preferences, credits, goals, images, plans, challenges, saving opportunities, history and reminders permanently. No account is deleted.|Borra para siempre el apodo, preferencias, créditos, metas, imágenes, planes, retos, oportunidades de ahorro, historial y recordatorios del navegador. No elimina cuentas.|Spitzname, Einstellungen, Credits, Ziele, Bilder, Pläne, Challenges, Möglichkeiten zum Sparen, Verlauf und Erinnerungen dieses Browsers werden unwiderruflich gelöscht. Kein Konto wird gelöscht.'),deleteLabel(),()=>serialize161(()=>{
+ modal151(deleteLabel(),(volatile?t(msg193.session)+' ':'')+t('Apaga apelido, preferências, créditos, metas, imagens, planos, desafios, oportunidades de economia, explorações, histórico e lembretes desta prática neste navegador. Não pode desfazer. Nenhuma conta será excluída.|Deletes this browser’s nickname, preferences, credits, goals, images, plans, challenges, saving opportunities, explorations, history and reminders permanently. No account is deleted.|Borra para siempre el apodo, preferencias, créditos, metas, imágenes, planes, retos, oportunidades de ahorro, exploraciones, historial y recordatorios del navegador. No elimina cuentas.|Spitzname, Einstellungen, Credits, Ziele, Bilder, Pläne, Challenges, Möglichkeiten zum Sparen, Szenarien, Verlauf und Erinnerungen dieses Browsers werden unwiderruflich gelöscht. Kein Konto wird gelöscht.'),deleteLabel(),()=>serialize161(()=>{
  job193.reset=crypto.randomUUID()
  },'erase'));pop151.querySelector('.primary').classList.add('danger21')
 }
@@ -2710,6 +2918,7 @@ addEventListener('focusin',e=>{const x=e.target;if(x?.matches?.('input,select,te
 function seen20(){const v={};document.querySelectorAll('#editor input,#editor select,#editor textarea').forEach(e=>{if(!e.id||e.type==='file'||e.closest('#o10-p,#panel23'))return;v[e.id]=e.type==='checkbox'||e.type==='radio'?e.checked:['amount','m','p','original'].includes(e.id)?String(cents(e.value)):e.value});return JSON.stringify([v,form.cover??null,form.photo??null])}
 function dirty20(){if(busy)return false
  if(R.s==='form')return !!form.seen&&!form.done&&!!$('editor')&&seen20()!==form.seen
+ if(R.s==='expl')return !!x22&&x22.dirty
  if(R.s==='prefs'){const s=get(space+'prefs15'),d=s?s.k!==draft||s.c!==choice||s.l!==L:draft!==M.key||choice!==pref.c||L!==pref.l,n=$('nickname');return d||!!n&&n.value.trim()!==nick21()}
  return false}
 // true when it asked; Discard runs the whole action again with the guard passed (discard20 lasts until the move is made)
@@ -2721,7 +2930,7 @@ function guard20(fn){if(discard20||!dirty20())return false
 addEventListener('input',()=>{discard20=false},true)
 addEventListener('click',e=>{if(!e.target?.closest?.('dialog'))discard20=false},true)
 // browser Back from a dirty form or Profile: step forward again to the same entry (key identity), then ask
-function pop20(e){if(R.s!=='form'&&R.s!=='prefs')return false
+function pop20(e){if(R.s!=='form'&&R.s!=='prefs'&&R.s!=='expl')return false
  if(e.state?.k7===R.k7){if(back20){back20=false;guard20(()=>{leave20=true;history.back()})}return true}
  if(leave20){leave20=false;discard20=false;return false}
  if(!discard20&&dirty20()){back20=true;history.go(1);return true}
@@ -2737,7 +2946,7 @@ function profile18(){
  box('<h2>'+t('Meus atalhos|My shortcuts|Mis accesos|Meine Bereiche')+'</h2>'+row20(goals(),t('Ver minhas metas e planos.|View my goals and plans.|Ver mis metas y planes.|Meine Ziele und Pläne ansehen.'),"go('goals',{global:true})")+
  row20(t('Meus desafios|My challenges|Mis retos|Meine Challenges'),t('Começar, continuar ou rever um desafio.|Start, continue or review a challenge.|Empezar, continuar o revisar un reto.|Eine Challenge starten, fortsetzen oder ansehen.'),"go('challenges',{global:true})")+
  row20(t('Meu patrimônio|My assets|Mi patrimonio|Mein Vermögen'),t('Ver ou editar o retrato fictício desta sessão.|View or edit this session\'s fictional snapshot.|Ver o editar el resumen ficticio de esta sesión.|Die fiktive Übersicht dieser Sitzung ansehen oder bearbeiten.'),"go('wealth',{global:true})")+
- row20(t10('home'),t('Explore ideias de economia, sem obrigação de guardar.|Explore savings ideas without having to set money aside.|Explora ideas para ahorrar, sin obligación de guardar dinero.|Entdecke Sparideen, ohne Geld zurücklegen zu müssen.'),"op10('home')").replace('<button','<button id="o10-home"'))+picker()+
+ row20(t10('home'),t('Explore ideias de economia, sem obrigação de guardar.|Explore savings ideas without having to set money aside.|Explora ideas para ahorrar, sin obligación de guardar dinero.|Entdecke Sparideen, ohne Geld zurücklegen zu müssen.'),"op10('home')").replace('<button','<button id="o10-home"')+row20(t22('mine'),t22('mineH'),"go('exps',{global:true})"))+picker()+
  box('<h2>'+t('Lembretes de aporte|Contribution reminders|Recordatorios de aportación|Erinnerungen an Einzahlungen')+'</h2><p>'+t('Gerencie os avisos das suas metas, só neste navegador.|Manage reminders for your goals in this browser only.|Gestiona los avisos de tus metas, solo en este navegador.|Verwalte Erinnerungen für deine Ziele nur in diesem Browser.')+'</p>'+fold(t('Gerenciar lembretes|Manage reminders|Gestionar recordatorios|Erinnerungen verwalten'),rows||small(t('Nenhum lembrete configurado.|No reminders configured.|No hay recordatorios configurados.|Keine Erinnerungen eingerichtet.'))+b(t('Ver minhas metas|View my goals|Ver mis metas|Meine Ziele ansehen'),"go('goals',{global:true})",'text')).replace('<details','<details id="reminders21"'))+
  box('<h2>'+t('Dados e privacidade|Data and privacy|Datos y privacidad|Daten und Datenschutz')+'</h2>'+b(histLabel(),"go('history18')",'wide')+'<div class="remove5">'+small(t('A exclusão afeta apenas esta prática neste navegador. Não há conta para excluir.|Deletion affects only this practice in this browser. There is no account to delete.|El borrado solo afecta a esta práctica en este navegador. No hay una cuenta que eliminar.|Das Löschen betrifft nur diese Übung in diesem Browser. Es gibt kein Konto zu löschen.'))+b(deleteLabel(),'erase18()','text')+'</div>')
 }
@@ -3180,14 +3389,14 @@ function prefs21(){
 function adopt21(){const s=get(space+'prefs15');if(s&&(s.k!==pref.k||s.c!==pref.c||s.l!==pref.l)){pref=s;M=findM(s.k);return true}}
 addEventListener('storage',e=>{if(!volatile&&e.key===space+'prefs15'&&R.s==='prefs'&&adopt21())prefs21()})
 function currency21(c){choice=c;prefs21()}
-const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,challenges:2,chset:2,chrun:2,chsum:2,wealth:4,opps:-1})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?4:R.uid?1:3),
+const area21=()=>({home:0,goals:1,goal:1,monthly:1,guide:1,results:1,archive:1,form:1,challenges:2,chset:2,chrun:2,chsum:2,wealth:4,opps:-1,exps:-1,expl:-1,exp:-1})[R.s]??(['prefs','history18'].includes(R.s)?-1:R.external?4:R.uid?1:3),
 place21=(more='')=>{const g=R.uid&&goal(),s=R.external?t('Patrimônio fora do diBoaS|Assets outside diBoaS|Patrimonio fuera de diBoaS|Vermögen außerhalb von diBoaS'):g?(R.explore?t('Exemplos históricos para |Historical examples for |Ejemplos históricos para |Historische Beispiele für '):t('Meta|Goal|Meta|Ziel')+': ')+g.label:'';return s?'<p class="place21">'+s+more+'</p>':''}
 const navIcon22=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1','M3 4H9Q12 4 12 7Q12 4 15 4H21V20H15Q12 20 12 22Q12 20 9 20H3ZM12 7V22',icon21.wallet]
 const way22=(i,name,desc,act)=>b('<span class="chip p35-'+i+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+navIcon22[i]+'"/></svg></span><span>'+name+small(desc)+'</span><span class="arrow" aria-hidden="true">›</span>',act,'item').replace('<button','<button id="way22-'+i+'"'),
 ways22=first=>'<section id="ways22" aria-labelledby="waysHead22"><h2 id="waysHead22">'+t('O que você quer fazer hoje?|What would you like to do today?|¿Qué quieres hacer hoy?|Was möchtest du heute tun?')+'</h2>'+(first?small(t('Os créditos são de prática, não são dinheiro real.|You use practice credits here, not real money.|Los créditos son de práctica, no son dinero real.|Du nutzt hier Übungscredits, kein echtes Geld.')):'')+
 way22(1,t('Planejar uma meta|Plan a goal|Planear una meta|Ein Ziel planen'),t('Descubra como chegar a um objetivo.|Discover how to reach a goal.|Descubre cómo alcanzar una meta.|Entdecke, wie du ein Ziel erreichen kannst.'),'openForm(2)')+
 way22(3,t('Entender meu patrimônio|Understand my assets|Entender mi patrimonio|Mein Vermögen verstehen'),t('Veja como o dinheiro que você já tem pode se comportar.|See how the money you already have could behave.|Mira cómo podría evolucionar el dinero que ya tienes.|Sieh, wie sich das Geld, das du bereits hast, entwickeln könnte.'),"go('wealth',{global:true})")+
-way22(2,t('Explorar possibilidades|Explore possibilities|Explorar posibilidades|Möglichkeiten entdecken'),t('Conheça opções e simule cenários.|Get to know options and explore scenarios.|Conoce opciones y simula escenarios.|Lerne Möglichkeiten kennen und spiele Szenarien durch.'),"go('catalog',{global:true})")+'</section>'
+way22(2,t('Explorar possibilidades|Explore possibilities|Explorar posibilidades|Möglichkeiten entdecken'),t('Conheça opções e simule cenários.|Get to know options and explore scenarios.|Conoce opciones y simula escenarios.|Lerne Möglichkeiten kennen und spiele Szenarien durch.'),"go('catalog',{global:true})")+'<div class="exw22" role="group" aria-label="'+esc(t22('grp'))+'">'+row20(t22('title'),t22('titleH'),"ex22('start')")+row20(t22('mine'),t22('mineH'),"go('exps',{global:true})")+'</div></section>'
 const textSize22=()=>parseFloat(getComputedStyle(document.documentElement).fontSize),columns22=()=>innerWidth>=Math.max(900,56*textSize22()),goalsFirst22=()=>columns22()||!!db().length
 function place22(){const box=$('home22');if(!box)return;const a=$('goals22'),z=$('ways22'),[one,other]=goalsFirst22()?[a,z]:[z,a];box.classList.toggle('two22',columns22());if(one.nextElementSibling===other)return;if(one.contains(document.activeElement))one.after(other);else other.before(one)}
 const history22=()=>b(t('Histórico de metas|Goal history|Historial de metas|Zielverlauf')+' →',"go('archive')",'text')
@@ -3215,7 +3424,7 @@ let more22=false
 narrow20.addEventListener('change',()=>{const p=document.querySelector('.outside18');if(!p)return;const at=[...p.querySelectorAll('.filters button')].indexOf(document.activeElement),inside=p.contains(document.activeElement);if(!narrow20.matches)more22=!!$('more22')?.open
  p.outerHTML=snapshot18();if(narrow20.matches)$('more22').open=more22
  if(inside)(narrow20.matches&&(at<0||!more22)?document.querySelector('#more22>summary'):document.querySelectorAll('.outside18 .filters button')[Math.max(0,at)]).focus({preventScroll:true})})
-const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18,challenges:chHome5,chset:chSet5,chrun:chRun5,chsum:chSum5,opps:opps10}
+const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18,challenges:chHome5,chset:chSet5,chrun:chRun5,chsum:chSum5,opps:opps10,exps:exps22,expl:expl22,exp:exp22}
 function render(top=true,first=false){
  if(masked18)for(const e of mem7.values())delete e.val
  if(once5&&(R.s!=='chrun'||R.run!==once5.run))once5=null
@@ -3229,7 +3438,7 @@ function render(top=true,first=false){
  document.documentElement.lang=L
  $('mode').textContent=practice()
  $('options').innerHTML=who21()+b('<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg>' ,'alerts18()','text').replace('<button','<button id="bell18" aria-label="'+remLabel()+'"')
-  let privateView=masked18&&(R.uid||R.s==='form'||R.s==='monthly'||['chset','chrun','chsum'].includes(R.s)&&!four5()||R.s==='opps')
+  let privateView=masked18&&(R.uid||R.s==='form'||R.s==='monthly'||['chset','chrun','chsum'].includes(R.s)&&!four5()||R.s==='opps'||['exps','expl','exp'].includes(R.s))
  let content=privateView?maskScreen18():routes[R.s]()
  if(!privateView&&R.uid&&R.s!=='form'){content=layout(panel17(goal()),content)}
  else if(R.s==='asset')content='<section class="asset5">'+content+'</section>'
@@ -3254,7 +3463,7 @@ onpopstate=e=>{if(back20&&e.state?.k7===R.k7&&pop20(e))return;if(pop10(e))return
 }
 addEventListener('storage',e=>{if(e.key===epochKey)return reload193(true);if(e.key===goals193){if(volatile)return;refresh193()}})
 addEventListener('focus',()=>refresh193());addEventListener('pageshow',e=>{if(!e.persisted||volatile)return;if(!navigator.locks)return location.reload();cached194=true;if(!gate194)shut194('opening');refresh193(true)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh193()});
-addEventListener('beforeunload',e=>{if((busy||ch5busy||op10busy)&&!leaving193){e.preventDefault();e.returnValue=''}})
+addEventListener('beforeunload',e=>{if((busy||ch5busy||op10busy||ex22busy||x22?.dirty)&&!leaving193){e.preventDefault();e.returnValue=''}})
 history.scrollRestoration='manual';const state0194=history.state;if(!volatile)parts194(false);R=restore(state0194);const R0194=R;replace7(R);render(true,true);start194()
 function panel17(g){
  if(g.cycle)return summary19(g)
@@ -3278,6 +3487,7 @@ function panel17(g){
     ch5: (...a) => ch5(...a),
     op10: (...a) => op10(...a),
     read20: (...a) => read20(...a),
+    ex22: (...a) => ex22(...a),
     clear21: (...a) => clear21(...a),
     commitBucket: (...a) => commitBucket(...a),
     commitPrefs: (...a) => commitPrefs(...a),

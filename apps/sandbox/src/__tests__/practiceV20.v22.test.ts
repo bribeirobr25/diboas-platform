@@ -22,6 +22,11 @@ const V221 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v221.json'), '
   page: [string, string][];
   program: [string, string][];
 };
+/** V23 step 22: each pair is [published text, V22.1 text]; undone first, so the V22.1 pairs below apply to V22.1. */
+const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
@@ -33,8 +38,9 @@ const lines = (p: string) =>
     .split('\n')
     .filter((l) => l.length < 50_000)
     .join('\n');
-const code = lines(program);
-const v21 = undo(program, [...V221.program, ...V22.program]);
+/** V22.1's own code (V23 undone): V22's pins hold for the program V22 and V22.1 published. */
+const code = lines(undo(program, V23.program));
+const v21 = undo(program, [...V23.program, ...V221.program, ...V22.program]);
 const code21 = lines(v21);
 const fnOf = (c: string, name: string) => {
   const i = c.indexOf(`function ${name}(`);
@@ -50,7 +56,7 @@ describe('V22 (step 20) on V21', () => {
     expect(sha(v21)).toBe(V22.v21.program);
     expect(
       sha(
-        undo(page, [...V221.page, ...V22.page]).replace(
+        undo(page, [...V23.page, ...V221.page, ...V22.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.f22425a2d39bb71a.js'
         )
@@ -63,14 +69,15 @@ describe('V22 (step 20) on V21', () => {
   });
 
   it('should carry build 212, never raise the newer-build marker and add exactly one action: read20', () => {
+    const p221 = undo(program, V23.program);
     expect(code).toContain("const build7=212,need7k=space+'need7'");
     expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
     const listed = (src: string) => {
       const start = src.lastIndexOf('// Buttons. The security policy');
       return [...src.slice(start).matchAll(/^ {4}(\w+): \(\.\.\.a\)/gm)].map((m) => m[1]);
     };
-    expect(listed(program).filter((n) => !listed(v21).includes(n))).toEqual(['read20']);
-    expect(listed(v21).filter((n) => !listed(program).includes(n))).toEqual([]);
+    expect(listed(p221).filter((n) => !listed(v21).includes(n))).toEqual(['read20']);
+    expect(listed(v21).filter((n) => !listed(p221).includes(n))).toEqual([]);
   });
 
   it('should leave the untouched functions exactly as V21 has them', () => {

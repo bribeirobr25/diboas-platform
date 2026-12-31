@@ -64,13 +64,20 @@ const V221 = JSON.parse(
   page: [string, string][];
   program: [string, string][];
 };
+/** V23 step 22: each pair is [published text, V22.1 text]; undone first, so the V22.1 pairs below apply to V22.1. */
+const V23 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v23.json'), 'utf8')
+) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const PRISTINE = undo(
   process.env.P37_PRISTINE_PROGRAM
     ? readFileSync(process.env.P37_PRISTINE_PROGRAM, 'utf8')
     : PROGRAM,
-  [...V221.program, ...V22.program, ...V21.program, ...P40.program]
+  [...V23.program, ...V221.program, ...V22.program, ...V21.program, ...P40.program]
 );
-const PAGE0 = undo(PAGE, [...V221.page, ...P40.page]);
+const PAGE0 = undo(PAGE, [...V23.page, ...V221.page, ...P40.page]);
 const JS206 = undo(
   undo(undo(undo(undo(PRISTINE, P391.program), P39.program), P381.program), P38.program),
   P37.program

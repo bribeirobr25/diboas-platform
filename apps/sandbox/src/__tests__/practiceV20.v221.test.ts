@@ -17,6 +17,11 @@ const V221 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v221.json'), '
   page: [string, string][];
   program: [string, string][];
 };
+/** V23 step 22: each pair is [published text, V22.1 text]; undone first, so the V22.1 pairs below apply to V22.1. */
+const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
@@ -26,10 +31,10 @@ const undo = (text: string, pairs: [string, string][]) =>
 
 describe('V22.1 (step 21) on V22', () => {
   it('step 21 undoes to the released V22 byte for byte (program and page)', () => {
-    expect(sha(undo(program, V221.program))).toBe(V221.v22.program);
+    expect(sha(undo(program, [...V23.program, ...V221.program]))).toBe(V221.v22.program);
     expect(
       sha(
-        undo(page, V221.page).replace(
+        undo(page, [...V23.page, ...V221.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.d368627d77b00dd3.js'
         )
@@ -48,13 +53,14 @@ describe('V22.1 (step 21) on V22', () => {
   });
 
   it('should keep build 212 and render the four shortcuts as plain rows (no chip), nothing else using row20', () => {
-    expect(program).toContain('const build7=212,');
-    expect(program).toContain(
+    const p221 = undo(program, V23.program);
+    expect(p221).toContain('const build7=212,');
+    expect(p221).toContain(
       'row20=(name,desc,act)=>b(`<span>${name}${small(desc)}</span><span class="arrow" aria-hidden="true">›</span>`,act,\'item\')'
     );
-    expect(program.split('row20(').length - 1).toBe(4);
-    const i = program.indexOf('function profile18(){');
-    const p = program.slice(i, program.indexOf('\n}\n', i));
+    expect(p221.split('row20(').length - 1).toBe(4);
+    const i = p221.indexOf('function profile18(){');
+    const p = p221.slice(i, p221.indexOf('\n}\n', i));
     expect(p).not.toMatch(/\bitem\(/);
   });
 });
