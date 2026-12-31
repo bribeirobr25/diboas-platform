@@ -397,7 +397,8 @@ const RESOURCES = [
     files: FILES3,
     facts: FACTS3,
     own: (t: Texts) => t.oneAmount,
-    heading: (t: Texts) => `${t.oneAmount.title} ${t.oneAmount.subtitle}`,
+    // The title ends without ?, ! or ., so the page puts a hidden ": " before the subtitle (ToolsWorkbook.tsx).
+    heading: (t: Texts) => `${t.oneAmount.title}: ${t.oneAmount.subtitle}`,
     seo: (t: Texts) => t.oneAmount.seo,
   },
   {
