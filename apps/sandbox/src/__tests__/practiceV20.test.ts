@@ -85,15 +85,21 @@ const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'ut
   page: [string, string][];
   program: [string, string][];
 };
+/** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V231 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v231.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 /** The released V20.9.1 rebuilt from V20.10 (the page differs in the program's name and step 18's styles). */
 const V2091 = undoPairs(program, [
+  ...V231.program,
   ...V23.program,
   ...V221.program,
   ...V22.program,
   ...V21.program,
   ...P40.program,
 ]);
-const PAGE2091 = undoPairs(page, [...V23.page, ...V221.page, ...P40.page]);
+const PAGE2091 = undoPairs(page, [...V231.page, ...V23.page, ...V221.page, ...P40.page]);
 /** V20.9.1's code lines: the P38/P39 checks that step 18 changes on purpose read it (plan P40 §23). */
 const CODE2091 = V2091.split('\n')
   .filter((line) => line.length < 50_000)

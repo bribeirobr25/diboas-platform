@@ -573,7 +573,7 @@ function opps10(){return '<div id="o10-bk"'+(list10v()?'':' hidden')+'>'+back()+
 function paint10(){const el=R.s==='opps'?$('o10-r'):$('o10-w');if(!el)return;const bk=$('o10-bk');if(bk)bk.hidden=!list10v();const o=[...el.querySelectorAll('details')].map(x=>x.open);el.innerHTML=view10(host10());el.querySelectorAll('details').forEach((x,i)=>{if(o[i])x.open=true});ax5()}
 const focus10=id=>setTimeout(()=>{const w=$('o10-r')||$('o10-w');($(id)||w?.querySelector('h2,h3,h4')||$('o10-new'))?.focus({preventScroll:false})},0);
 function say10(msg){const m=$('o10-m');if(!m)return warn161(msg);m.textContent=msg;m.hidden=false;m.focus({preventScroll:true})}
-function hush10(){const m=$('o10-m');if(m){m.hidden=true;m.textContent=''}}
+function hush10(){const m=$('o10-m');if(m){m.hidden=true;m.textContent=''}} function show10(msg,back){const m=$('o10-m'),k=show10.k=(show10.k||0)+1;m.hidden=false;m.textContent='';if(back&&document.activeElement===document.body)m.focus({preventScroll:true});setTimeout(()=>{if(k===show10.k&&!m.hidden&&m.isConnected&&!m.textContent)m.textContent=msg},20)}
 function msg10(res){const m={masked:'masked',cap:'cap',changed:'changed',ro:'changed',gone:'gone',bad:'badS'}[why10];if(m)return say10(t10(m));
  if(res==='unknown')return say10(unknown5());if(res==='lost')return say10(t10('lost'));if(res==='damaged10')return say10(t10('bad'));
  if(res==='failed')return say10(t('Não foi possível salvar. Tente novamente.|Could not save. Try again.|No se pudo guardar. Reintenta.|Speichern fehlgeschlagen. Erneut versuchen.'));
@@ -633,7 +633,7 @@ function settle10(){if(!att10)return;const a=att10;if(a.gen!==generation){att10=
  const landed=a.op==='del'?!x:!!x&&JSON.stringify(x)===a.want,untouched=a.op==='new'?!x:!!x&&x.rev===a.base;
  att10=null;const clr=()=>document.querySelectorAll('#app [role=alert]').forEach(e=>{if(e.textContent===unknown5()){if(e.id==='o10-m'){e.hidden=true;e.textContent=''}else e.remove()}});
  if(landed){clr();if(a.op==='new'||a.op==='edit'){if(od10&&od10.id===a.id){od10=null;if(v10.view==='cmp')v10={view:'list',id:null}}say192(t10('saved'))}return paint10()}
- clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else say192(t10('notsv'))}
+ const f10=!!$('o10-m')&&document.activeElement===$('o10-m');clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else if($('o10-m'))show10(t10('notsv'),f10);else say192(t10('notsv'))}
 function fp10check(){settle10();const f=hash193(JSON.stringify(rec7.vals.op1??null))+dur10();if(f!==drawn10){drawn10=f;if(typeof paint10==='function'&&(R.s==='opps'||open10&&open10===own10)&&v10.view!=='cmp')paint10()}}
 // ---- V23 explorations (P42): words, ex1 records, arithmetic, builders, the draft, screens ----
 const T22={
@@ -1746,7 +1746,7 @@ function rt5get(k){try{const v=JSON.parse(sessionStorage.getItem(rt5k)||'{}')[k]
 try{for(let i=sessionStorage.length-1;i>=0;i--){const k=sessionStorage.key(i);if(/^db191:v1:.*:rt7$/.test(k)&&k!==rt5k)sessionStorage.removeItem(k)}}catch{}
 // memory: the selector (route and ids) survives masking; the values (amount, revision, token, search text) do not
 function mem7put(r){if(!r.k7)return;const sel=as5(r.s)!==r.s||r.uid||r.archive||r.run?{route:r.s,uid:r.uid,archive:r.archive,run:r.run,...(T6.includes(r.ty)?{ty:r.ty}:{})}:null,val=r.s==='monthly'||r.m!=null||r.q?{m:r.m,rev:r.rev,token:r.token,adjust:r.adjust,q:r.q}:null;if(sel||val)mem7.set(r.k7,{sel,val});else mem7.delete(r.k7);rt5(r.k7,sel)}
-const push7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.pushState(wire7(r),'')},replace7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.replaceState(wire7(r),'')};
+const push7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.pushState(wire7(r),'')},replace7=r=>{if(!r.k7)r.k7=key7();mem7put(r);const w=wire7(r);if(JSON.stringify(w)!==JSON.stringify(history.state))history.replaceState(w,'')};
 // an entry read back: typed fields only, the memory copy of this session unless masked, and the entry itself cleaned
 function unwire7(st){
  const o=clean7(st),e=o.k7?mem7.get(o.k7):null,sel=e?.sel||(o.k7?rt5get(o.k7):null);let r={...o};
