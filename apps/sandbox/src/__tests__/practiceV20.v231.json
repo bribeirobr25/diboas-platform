@@ -11,11 +11,11 @@
       "replace7=r=>{if(!r.k7)r.k7=key7();mem7put(r);history.replaceState(wire7(r),'')}"
     ],
     [
-      "function hush10(){const m=$('o10-m');if(m){m.hidden=true;m.textContent=''}} function show10(msg){const m=$('o10-m');m.hidden=false;m.textContent='';if(document.activeElement===document.body)m.focus({preventScroll:true});setTimeout(()=>{if(!m.hidden&&m.isConnected)m.textContent=msg},20)}",
+      "function hush10(){const m=$('o10-m');if(m){m.hidden=true;m.textContent=''}} function show10(msg,back){const m=$('o10-m'),k=show10.k=(show10.k||0)+1;m.hidden=false;m.textContent='';if(back&&document.activeElement===document.body)m.focus({preventScroll:true});setTimeout(()=>{if(k===show10.k&&!m.hidden&&m.isConnected&&!m.textContent)m.textContent=msg},20)}",
       "function hush10(){const m=$('o10-m');if(m){m.hidden=true;m.textContent=''}}"
     ],
     [
-      "clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else if($('o10-m'))show10(t10('notsv'));else say192(t10('notsv'))}",
+      "const f10=!!$('o10-m')&&document.activeElement===$('o10-m');clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else if($('o10-m'))show10(t10('notsv'),f10);else say192(t10('notsv'))}",
       "clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else say192(t10('notsv'))}"
     ]
   ]

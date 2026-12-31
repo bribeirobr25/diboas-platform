@@ -123,11 +123,9 @@ describe('V23.1 (step 23) on V23', () => {
     );
   });
 
-  it('F-V23-03: "not saved" goes to the visible #o10-m without focus when it exists, else to #say192 as before', () => {
-    expect(program).toContain("else if($('o10-m'))show10(t10('notsv'));else say192(t10('notsv'))}");
-    // shown first, filled 20 ms later; focus only goes back to it when it has already fallen to the page
+  it('F-V23-03: "not saved" goes to the visible #o10-m when it exists (focus back only if the notice itself had it), else to #say192', () => {
     expect(program).toContain(
-      "function show10(msg){const m=$('o10-m');m.hidden=false;m.textContent='';if(document.activeElement===document.body)m.focus({preventScroll:true});setTimeout(()=>{if(!m.hidden&&m.isConnected)m.textContent=msg},20)}"
+      "const f10=!!$('o10-m')&&document.activeElement===$('o10-m');clr();paint10();if(!untouched)say10(x?t10('changed'):t10('gone'));else if($('o10-m'))show10(t10('notsv'),f10);else say192(t10('notsv'))}"
     );
     // the words are the existing four, unchanged from V23 (no new string), taken from the source
     const words = (c: string) => /notsv:'((?:[^'\\]|\\.)*)'/.exec(c)?.[1] ?? '';
@@ -137,8 +135,78 @@ describe('V23.1 (step 23) on V23', () => {
         .split('|')
         .filter((w) => w.trim().length > 0)
     ).toHaveLength(4);
-    expect(program.split("t10('notsv')").length - 1).toBe(
-      V23_PROGRAM.split("t10('notsv')").length - 1 + 1
-    );
+  });
+
+  /** show10 of the program, run outside the page with a fake notice, a fake clock and a fake focus (Dot's review of 90163caa). */
+  function show10Harness() {
+    const at = program.indexOf('function show10(');
+    const decl = program.slice(at, program.indexOf('},20)}', at) + 6);
+    const timers: (() => void)[] = [];
+    const m = {
+      hidden: true,
+      textContent: '',
+      isConnected: true,
+      focused: 0,
+      focus() {
+        this.focused++;
+        doc.activeElement = m;
+      },
+    };
+    const body = {};
+    const doc = { body, activeElement: body as unknown };
+    const ctx = vm.createContext({
+      $: () => m,
+      document: doc,
+      setTimeout: (f: () => void) => timers.push(f),
+    });
+    vm.runInContext(decl + '\nglobalThis.show10=show10;', ctx);
+    const show10 = (ctx as unknown as { show10: (msg: string, back?: boolean) => void }).show10;
+    const tick = () => timers.splice(0).forEach((f) => f());
+    return { m, doc, body, show10, tick };
+  }
+
+  it('F-V23-03: show10 shows at once and fills 20 ms later; never fills a notice hidden or removed meanwhile', () => {
+    const a = show10Harness();
+    a.show10('not saved');
+    expect([a.m.hidden, a.m.textContent]).toEqual([false, '']);
+    a.tick();
+    expect(a.m.textContent).toBe('not saved');
+    const b = show10Harness();
+    b.show10('not saved');
+    b.m.hidden = true; // hush10 in between
+    b.tick();
+    expect(b.m.textContent).toBe('');
+    const c = show10Harness();
+    c.show10('not saved');
+    c.m.isConnected = false; // the screen changed
+    c.tick();
+    expect(c.m.textContent).toBe('');
+  });
+
+  it('F-V23-03: a newer message written before the delayed fill is never overwritten by the stale "not saved"', () => {
+    const h = show10Harness();
+    h.show10('not saved');
+    h.m.textContent = 'a newer message'; // say10/msg10 wrote it first
+    h.tick();
+    expect(h.m.textContent).toBe('a newer message');
+    // a later show10 supersedes an earlier one: only the latest fills
+    const g = show10Harness();
+    g.show10('first');
+    g.show10('second');
+    g.tick();
+    expect(g.m.textContent).toBe('second');
+  });
+
+  it('F-V23-03: focus goes back to the notice only when it had focus before (back) and focus has fallen to the page', () => {
+    const no = show10Harness();
+    no.show10('not saved'); // focus was elsewhere and fell to the page: not taken
+    expect(no.m.focused).toBe(0);
+    const yes = show10Harness();
+    yes.show10('not saved', true);
+    expect(yes.m.focused).toBe(1);
+    const field = show10Harness();
+    field.doc.activeElement = { id: 'label' }; // someone is typing: never taken, even with back
+    field.show10('not saved', true);
+    expect(field.m.focused).toBe(0);
   });
 });
