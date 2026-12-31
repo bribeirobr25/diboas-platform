@@ -1,0 +1,35 @@
+{
+  "note": "V22.1 step 21 (docs lanes/webapp/poc-v20/build/step21.mjs): each pair is [published text, V22 text], written by make.py from step21.mjs. Undoing exactly these pairs must give back V22 byte for byte.",
+  "v22": {
+    "program": "d368627d77b00dd3f02ee9d6c76f4d5d3ff773cbef3f389dcd41c1917fd57915",
+    "page": "e51c8a5320cbd99409fdb1cb0e6e7f0d2a7ea744f85f6ee9adc2e8b63aabcfc4"
+  },
+  "page": [
+    [
+      ".item .badge{margin-inline:4px}.item>span:nth-child(2){flex:1}.item>span.arrow{flex:none}",
+      ".item .badge{margin-inline:4px}.item>span:nth-child(2){flex:1}"
+    ]
+  ],
+  "program": [
+    [
+      "const hidden20=()=>t('Meta oculta|Goal hidden|Meta oculta|Ziel ausgeblendet'),row20=(name,desc,act)=>b(`<span>${name}${small(desc)}</span><span class=\"arrow\" aria-hidden=\"true\">›</span>`,act,'item')",
+      "const hidden20=()=>t('Meta oculta|Goal hidden|Meta oculta|Ziel ausgeblendet')"
+    ],
+    [
+      "box('<h2>'+t('Meus atalhos|My shortcuts|Mis accesos|Meine Bereiche')+'</h2>'+row20(goals(),",
+      "box('<h2>'+t('Meus atalhos|My shortcuts|Mis accesos|Meine Bereiche')+'</h2>'+item(goals(),"
+    ],
+    [
+      " row20(t('Meus desafios|My challenges|Mis retos|Meine Challenges'),",
+      " item(t('Meus desafios|My challenges|Mis retos|Meine Challenges'),"
+    ],
+    [
+      " row20(t('Meu patrimônio|My assets|Mi patrimonio|Mein Vermögen'),",
+      " item(t('Meu patrimônio|My assets|Mi patrimonio|Mein Vermögen'),"
+    ],
+    [
+      " row20(t10('home'),t('Explore ideias de economia,",
+      " item(t10('home'),t('Explore ideias de economia,"
+    ]
+  ]
+}

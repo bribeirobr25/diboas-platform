@@ -112,6 +112,20 @@ for (const lang of Object.keys(HEADS)) {
     expect(
       await p.evaluate(() => [...document.querySelectorAll('#app h2')].map((h) => h.textContent))
     ).toEqual(HEADS[lang]);
+    // V22.1: each shortcut's words take most of the row (no stretched icon chip)
+    const rows = await p.evaluate(() =>
+      [...document.querySelectorAll('#app .box .item')]
+        .filter((b) =>
+          /go\('(goals|challenges|wealth)'|op10\('home'\)/.test(b.getAttribute('data-click') || '')
+        )
+        .map(
+          (b) =>
+            (b.firstElementChild as HTMLElement).getBoundingClientRect().width /
+            b.getBoundingClientRect().width
+        )
+    );
+    expect(rows.length).toBe(4);
+    for (const r of rows) expect(r).toBeGreaterThan(0.6);
     for (const [act, route] of [
       ["go('goals',{global:true})", 'goals'],
       ["go('challenges',{global:true})", 'challenges'],
