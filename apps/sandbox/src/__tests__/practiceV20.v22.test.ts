@@ -17,6 +17,10 @@ const V22 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v22.json'), 'ut
   page: [string, string][];
   program: [string, string][];
 };
+/** V22.1 step 21: each pair is [published text, V22 text]; undone first, so the V22 pairs below apply to V22. */
+const V221 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v221.json'), 'utf8')) as {
+  program: [string, string][];
+};
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
 const undo = (text: string, pairs: [string, string][]) =>
   pairs.reduce((p, [now, was]) => {
@@ -29,7 +33,7 @@ const lines = (p: string) =>
     .filter((l) => l.length < 50_000)
     .join('\n');
 const code = lines(program);
-const v21 = undo(program, V22.program);
+const v21 = undo(program, [...V221.program, ...V22.program]);
 const code21 = lines(v21);
 const fnOf = (c: string, name: string) => {
   const i = c.indexOf(`function ${name}(`);
