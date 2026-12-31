@@ -19,6 +19,7 @@ const V22 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v22.json'), 'ut
 };
 /** V22.1 step 21: each pair is [published text, V22 text]; undone first, so the V22 pairs below apply to V22. */
 const V221 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v221.json'), 'utf8')) as {
+  page: [string, string][];
   program: [string, string][];
 };
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
@@ -49,7 +50,7 @@ describe('V22 (step 20) on V21', () => {
     expect(sha(v21)).toBe(V22.v21.program);
     expect(
       sha(
-        undo(page, V22.page).replace(
+        undo(page, [...V221.page, ...V22.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.f22425a2d39bb71a.js'
         )

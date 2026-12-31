@@ -20,10 +20,12 @@ const V21 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v21.json'), 'ut
 };
 /** V22 step 20: each pair is [published text, V21 text]; undone first, so the V21 pairs below apply to V21. */
 const V22 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v22.json'), 'utf8')) as {
+  page: [string, string][];
   program: [string, string][];
 };
 /** V22.1 step 21: each pair is [published text, V22 text]; undone first, so the V22 pairs below apply to V22. */
 const V221 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v221.json'), 'utf8')) as {
+  page: [string, string][];
   program: [string, string][];
 };
 const sha = (t: string) => createHash('sha256').update(t).digest('hex');
@@ -113,10 +115,12 @@ const MALFORMED = rec({ cur: 'XXX' });
 
 describe('V21 (step 19) on V20.10', () => {
   it('step 19 undoes to the released V20.10 byte for byte (program and page)', () => {
-    expect(sha(undo(undo(program, [...V221.program, ...V22.program]), V21.program))).toBe(V21.v2010.program);
+    expect(sha(undo(undo(program, [...V221.program, ...V22.program]), V21.program))).toBe(
+      V21.v2010.program
+    );
     expect(
       sha(
-        undo(page, V21.page).replace(
+        undo(page, [...V221.page, ...V21.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.cdbd371b2a0b6fc5.js'
         )

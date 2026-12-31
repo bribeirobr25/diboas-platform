@@ -28,16 +28,29 @@ describe('V22.1 (step 21) on V22', () => {
   it('step 21 undoes to the released V22 byte for byte (program and page)', () => {
     expect(sha(undo(program, V221.program))).toBe(V221.v22.program);
     expect(
-      sha(undo(page, V221.page).replace(`/practice-v20/${APP}`, '/practice-v20/app.d368627d77b00dd3.js'))
+      sha(
+        undo(page, V221.page).replace(
+          `/practice-v20/${APP}`,
+          '/practice-v20/app.d368627d77b00dd3.js'
+        )
+      )
     ).toBe(V221.v22.page);
-    expect(V221.page).toEqual([]);
-    expect(readFileSync(join(__dirname, 'practiceV20.v221.json'), 'utf8')).toBe(JSON.stringify(V221, null, 2) + '\n');
+    // one page pair: the arrow of a plain row must not grow
+    expect(V221.page).toEqual([
+      [
+        '.item .badge{margin-inline:4px}.item>span:nth-child(2){flex:1}.item>span.arrow{flex:none}',
+        '.item .badge{margin-inline:4px}.item>span:nth-child(2){flex:1}',
+      ],
+    ]);
+    expect(readFileSync(join(__dirname, 'practiceV20.v221.json'), 'utf8')).toBe(
+      JSON.stringify(V221, null, 2) + '\n'
+    );
   });
 
   it('should keep build 212 and render the four shortcuts as plain rows (no chip), nothing else using row20', () => {
     expect(program).toContain('const build7=212,');
     expect(program).toContain(
-      "row20=(name,desc,act)=>b(`<span>${name}${small(desc)}</span><span class=\"arrow\" aria-hidden=\"true\">›</span>`,act,'item')"
+      'row20=(name,desc,act)=>b(`<span>${name}${small(desc)}</span><span class="arrow" aria-hidden="true">›</span>`,act,\'item\')'
     );
     expect(program.split('row20(').length - 1).toBe(4);
     const i = program.indexOf('function profile18(){');

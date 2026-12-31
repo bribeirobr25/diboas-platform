@@ -43,6 +43,7 @@ const P40 = JSON.parse(
 const V21 = JSON.parse(
   readFileSync(join(__dirname, '../src/__tests__/practiceV20.v21.json'), 'utf8')
 ) as {
+  page: [string, string][];
   program: [string, string][];
 };
 /** V22 step 20: each pair is [published text, V21 text]; undone first, so the V21 pairs below apply to V21. */
@@ -52,7 +53,10 @@ const V22 = JSON.parse(
   program: [string, string][];
 };
 /** V22.1 step 21: each pair is [published text, V22 text]; undone first, so the V22 pairs below apply to V22. */
-const V221 = JSON.parse(readFileSync(join(__dirname, '../src/__tests__/practiceV20.v221.json'), 'utf8')) as {
+const V221 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v221.json'), 'utf8')
+) as {
+  page: [string, string][];
   program: [string, string][];
 };
 const PRISTINE = undo(
@@ -61,7 +65,7 @@ const PRISTINE = undo(
     : PROGRAM,
   [...V221.program, ...V22.program, ...V21.program, ...P40.program]
 );
-const PAGE0 = undo(PAGE, P40.page);
+const PAGE0 = undo(PAGE, [...V221.page, ...P40.page]);
 const JS = {} as Record<B, string>;
 const HTML = {} as Record<B, string>;
 JS[2081] = undo(undo(PRISTINE, P391.program), P39.program);
