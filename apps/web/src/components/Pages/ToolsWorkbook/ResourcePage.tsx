@@ -1,5 +1,5 @@
 /**
- * The whole page of a free resource, shared by every resource route (docs #427, #460, #458 to #462), so none can drift: breadcrumbs, the
+ * The whole page of a free resource, shared by every resource route (docs #427, #460, #480, #458 to #462), so none can drift: breadcrumbs, the
  * page itself and the footer. Only the footer's texts go to the browser; the page's own are rendered here.
  */
 import { notFound } from 'next/navigation';

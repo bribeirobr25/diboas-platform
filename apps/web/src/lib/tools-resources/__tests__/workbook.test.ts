@@ -1,5 +1,5 @@
 /**
- * WORKBOOK-1: each free workbook (docs #427, #460) is the approved one, in the right language, and registered everywhere
+ * WORKBOOK-1: each free workbook (docs #427, #460, #480) is the approved one, in the right language, and registered everywhere
  * a page must be. The sizes and SHA-256 values below are the founder's lists, written here a second time on purpose: a
  * changed file, or a changed registry, fails against them.
  */
@@ -16,6 +16,7 @@ import { generateResourceMetadata } from '../metadata';
 import {
   RESOURCES,
   RESOURCE_VARIANTS,
+  ONE_AMOUNT_WORKBOOK,
   SAVING_SPACE_WORKBOOK,
   WORKBOOK,
   type Resource,
@@ -68,9 +69,29 @@ const APPROVED_W2: Approved = {
     print: [93329, 'de48c87ceeedb0cef6d1ee37d2e7167fde84ae58cca3148677d5a0f365bb5c25'],
   },
 };
+/** Docs #480: the eight files Dot validated and uploaded (#515 8256180769), generated under BAR's delegation. */
+const APPROVED_W3: Approved = {
+  en: {
+    digital: [124405, 'b5a7f13d270bff3588e490198125072d6cb71a831b87cb9698cd8c14ff52ad6a'],
+    print: [92396, '371f68bd9bbd4679b8c846b34d56a0e74e57fbc8964a64418b923eb56b1b5863'],
+  },
+  'pt-BR': {
+    digital: [125302, '229305452d346616f581e87884db8eb060c40dc925aa0afbefe391276cb39b32'],
+    print: [93356, '5a2059050629adadd65d1e8c91f4c81aa31689db5420d9eebc5a63a2dbd0c289'],
+  },
+  es: {
+    digital: [125629, '9c5470cc0d9ba93464d8d38f7e660a2b4cc066b6a06593b3f8957435c88f24d8'],
+    print: [93430, '3eb692db23eb8f156c2b3bffa07a0dbb23ba68c9a1eeb48790ea43908666b968'],
+  },
+  de: {
+    digital: [125455, '6d867385d94098a3234241b054a3877f2c9ed1ca311c14731ed62bd61a2788e6'],
+    print: [93346, '7ef8ab0bee482dd0bf63e2a42b90722b84afd6a758167f08c6f8175fd4e94ba4'],
+  },
+};
 const APPROVED: Record<Resource['id'], Approved> = {
   'adelaide-money-workbook': APPROVED_W1,
   'where-could-this-money-come-from': APPROVED_W2,
+  'one-amount-different-paths': APPROVED_W3,
   // The four challenges (docs #458, #459, #461, #462: each spec's registry; the digital editions of 01, 02 and 04
   // as approved on 2026-12-30, the Required flag cleared on their optional checkboxes: DR-2026-12-30-learn-challenge-
   // pdf-required-flag-choice-a).
@@ -161,6 +182,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: '84bfa71ae582c21b9832eeb3d68d94635b8618b608fd0a5d5b4e3bca335df8db',
     workbook: '40de6152300fc305894d2f76960df4bf7ec3b417be4e9d876aa167e808bae597',
     savingSpace: '57816b604dd056c4a6bf7488f84c4a83ec4c1a928721e44cfc150027afbf31f6',
+    oneAmount: '50f7cd5d34adf8bcddc92fd6536415fb356cfc5fac1a64950d76caeaad7e12dc',
     challenges: 'f40232a385565e69e0b64f2500ad47f195e267cb6d42becab49345ae874634f2',
   },
   'pt-BR': {
@@ -169,6 +191,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: '4350547199c54829dc177cab6bbba9928f724ceca83d020d9220262b72930b0c',
     workbook: '4e8fefe4ebef0cebc5d332e86a541a18096f956a5f39eb917b25cb0d6e637856',
     savingSpace: '12784d00f3886ca3c46525dae2e877f903a5741db22044835ffcd55615d471e7',
+    oneAmount: '4f68fabdc66bf6bab43e6a6281df9436b5dbfabaf6a2572e8c647f06a2594b75',
     challenges: '3bf44c623cde66ae83864de529abf5cd512081f311bd5b802779adc5fbb33710',
   },
   es: {
@@ -177,6 +200,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: 'e4cf9e8f2452bfeb00c52acfb16ab728b48458023b77d3a33f2e94193e415e35',
     workbook: '6d991fdd7bfb445ff798cd093d4acb66164a89e62a9f4e19dc9bbb78c4f81754',
     savingSpace: 'dc3d7b448221dbf2837855a01a54d0528708748d62fdb6791a3c7cb5fbbd8ae0',
+    oneAmount: '35d6011ec9e501e55bceee0a729c6381b5cf28435bfacaefe5eb6df8ee5f7642',
     challenges: 'cf0115ebe2ff7aa65073f69aed5b4040aeb02bc54bf05deceedcaeefbb6749fe',
   },
   de: {
@@ -185,6 +209,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: 'd11b9c2604bf004433cbbb6bd3b9267bffc2b99aa69dea44aec67ececfc413a3',
     workbook: '70358aa92e1659adb12dabfa0f3d1032537f9b723fcc31650c5e6fee52c0510e',
     savingSpace: '3cce2db55b93ba14fecbb6bfb15b82de2f950ec55e4cbbdc1e91f020b8109208',
+    oneAmount: '0fbe08460a80c1ec39877cfa0d4cdb97ada9559d2ced33c9a607a5f463f1568b',
     challenges: '68dd9308d74fccf04f01f97428c3225bfd82048699f9f2ecba19b96c427258c0',
   },
 };
@@ -226,6 +251,24 @@ const REVIEWED_PICTURES: Record<
     de: {
       cover: '93b6fdf1240c0e236f324512d3bf158ff59cb95df34ad233cf0493e4cf7fee0b',
       shareImage: 'edb336c6f52dc71f2091d73d835a781e22d02865396a43e800d6d771e422ca01',
+    },
+  },
+  'one-amount-different-paths': {
+    en: {
+      cover: '0ad075d1ef0fdad3c96548647053946e0e2bd88e388389c7e135072ca6b5aac9',
+      shareImage: '6eefc6b02033964a0cf863c73e8871230ec4e2e678b1caddb78ca4aa2223725e',
+    },
+    'pt-BR': {
+      cover: '799555a482720b4167f6e42ee36286bf39ac052d6a3c50b032b47d66e8a8d8b3',
+      shareImage: 'e80ad9c7611183c45b3cbd1b646920d9038af87a734036251f61acf5de3ef916',
+    },
+    es: {
+      cover: '40fdf476795a92d04e64f491f57dfb1b0cb406a2b8fdb808f942e40a2260f063',
+      shareImage: '81cca24343fc0137fb1e95375833e8ef0fc127e1628a8d13a4a03f25cc50fcb4',
+    },
+    de: {
+      cover: '0aa9a11fddb80b9410749765127e8d9d64b593c139065b77a37aa43e45cee606',
+      shareImage: '57a0074293875104470a7541fcd7d7c4fbf74ecee3a7eee47905874bbb06f795',
     },
   },
   'a-little-at-a-time': {
@@ -333,6 +376,25 @@ const COVER: Record<Resource['id'], Record<SupportedLocale, [string, string]>> =
     de: [
       'Woher könnte das Geld kommen?',
       'Kleine Entscheidungen, ohne auf die schönen Dinge im Leben zu verzichten.',
+    ],
+  },
+  // Docs #480: the covers of the eight files, word for word (title; the subtitle's two cover lines joined).
+  'one-amount-different-paths': {
+    en: [
+      'One amount, different paths',
+      'When money comes in, you can take your time to think about what to do with it.',
+    ],
+    'pt-BR': [
+      'Um dinheiro, vários caminhos',
+      'Quando chega uma quantia, dá para pensar com calma no que fazer com ela.',
+    ],
+    es: [
+      'Una cantidad, varios caminos',
+      'Cuando llega una cantidad, puedes pensar con calma qué hacer con ella.',
+    ],
+    de: [
+      'Ein Betrag, viele Wege',
+      'Wenn ein Betrag ankommt, kannst du in Ruhe überlegen, was du damit machst.',
     ],
   },
   // From the approved covers, word for word (docs #515, comment 8204281137).
@@ -455,12 +517,33 @@ describe('the files', () => {
     });
   });
 
-  it('should keep the first workbook as it was', () => {
+  it('should keep the first two workbooks as they were, and the third at 12 pages and 34 fields', () => {
     expect([WORKBOOK.pages, WORKBOOK.fields]).toEqual([12, 46]);
     expect([SAVING_SPACE_WORKBOOK.pages, SAVING_SPACE_WORKBOOK.fields]).toEqual([10, 19]);
+    expect([ONE_AMOUNT_WORKBOOK.pages, ONE_AMOUNT_WORKBOOK.fields]).toEqual([12, 34]);
     expect(WORKBOOK.editions.en.files.digital.href).toBe(
       '/assets/downloads/adelaide-money-workbook/en/conversations-with-adelaide-fillable.pdf'
     );
+  });
+
+  it('should give each file of the third workbook its own language and its cover title', () => {
+    // Read from the file itself, not from the lists above: a right hash under the wrong language's name fails here.
+    const LANG: Record<SupportedLocale, string> = {
+      en: 'en-US',
+      'pt-BR': 'pt-BR',
+      es: 'es-ES',
+      de: 'de-DE',
+    };
+    for (const l of SUPPORTED_LOCALES)
+      for (const v of RESOURCE_VARIANTS) {
+        const { href } = ONE_AMOUNT_WORKBOOK.editions[l].files[v];
+        const raw = readFileSync(path.join(PUBLIC, href)).toString('latin1');
+        expect(raw.match(/\/Lang \(([^)]*)\)/)?.[1], href).toBe(LANG[l]);
+        const title = (raw.match(/\/Title \(((?:\\.|[^)])*)\)/)?.[1] ?? '')
+          .replace(/\\([0-7]{3})/g, (_, o: string) => String.fromCharCode(parseInt(o, 8)))
+          .replace(/\\(.)/g, '$1');
+        expect(title, href).toContain(COVER['one-amount-different-paths'][l][0]);
+      }
   });
 
   it('should notice an added page, field or script when a file changes', () => {
@@ -557,7 +640,9 @@ describe.each(SUPPORTED_LOCALES)('the texts in %s', (l) => {
           ? t.seo
           : r.seo === 'savingSpace.seo'
             ? t.savingSpace.seo
-            : t.challenges[r.id].seo;
+            : r.seo === 'oneAmount.seo'
+              ? t.oneAmount.seo
+              : t.challenges[r.id].seo;
       expect(seo.title.length).toBeLessThanOrEqual(65);
       expect(seo.description.length).toBeGreaterThanOrEqual(50);
       expect(seo.description.length).toBeLessThanOrEqual(170);
@@ -595,7 +680,9 @@ describe('the registrations', () => {
           ? en.seo
           : r.seo === 'savingSpace.seo'
             ? en.savingSpace.seo
-            : en.challenges[id].seo;
+            : r.seo === 'oneAmount.seo'
+              ? en.oneAmount.seo
+              : en.challenges[id].seo;
       const config = PAGE_SEO_CONFIG[`tools/resources/${id}`];
       expect([config.title, config.description]).toEqual([seo.title, seo.description]);
       const index = texts('en', 'tools-shared').landing.seo;
@@ -627,6 +714,7 @@ describe('the registrations', () => {
     expect(RESOURCES.map((r) => r.id)).toEqual([
       WORKBOOK.id,
       SAVING_SPACE_WORKBOOK.id,
+      ONE_AMOUNT_WORKBOOK.id,
       'a-little-at-a-time',
       'at-my-own-pace',
       'a-plan-to-get-there',

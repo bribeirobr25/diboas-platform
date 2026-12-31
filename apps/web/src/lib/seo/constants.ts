@@ -408,6 +408,13 @@ export const PAGE_SEO_CONFIG = {
       'A workbook of conversations and simple comparisons to see whether small changes could make room for saving without giving up what matters.',
     keywords: ['saving workbook', 'where to find money to save', 'free savings worksheet'],
   },
+  // The third free workbook (docs #480): `tools-resources.json` › oneAmount.seo in four languages; English fallback.
+  'tools/resources/one-amount-different-paths': {
+    title: 'One amount, different paths: a free workbook (PDF)',
+    description:
+      'A workbook for thinking calmly about one amount of money: the bills, the unexpected, and different uses compared over the same time frame, with made-up examples.',
+    keywords: ['money workbook', 'what to do with extra money', 'free money worksheet'],
+  },
   // The four Challenges with Adelaide (docs #458 to #462): tools-resources.json › challenges.<id>.seo; English fallback.
   'tools/resources/a-little-at-a-time': {
     title: 'A little at a time: free savings challenge (PDF)',

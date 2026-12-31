@@ -1,6 +1,6 @@
 /**
- * The free material of Money Tools: two workbooks (docs #427, #460), each in four languages, as a PDF to fill in and one to
- * print. The files are the founder's approved ones, byte for byte (WORKBOOK-1). A resource is not a tool: it is not in
+ * The free material of Money Tools: three workbooks (docs #427, #460, #480) and four challenges (docs #458 to #462), each in
+ * four languages, as a PDF to fill in and one to print. The files are the approved ones, byte for byte (WORKBOOK-1). A resource is not a tool: it is not in
  * `SHIPPED_TOOLS`. `Record<SupportedLocale, …>` makes a missing language a type error; nothing falls back to another one.
  */
 import type { SupportedLocale } from '@diboas/i18n/config';
@@ -29,6 +29,7 @@ export interface Resource {
   readonly id:
     | 'adelaide-money-workbook'
     | 'where-could-this-money-come-from'
+    | 'one-amount-different-paths'
     | 'a-little-at-a-time'
     | 'at-my-own-pace'
     | 'a-plan-to-get-there'
@@ -38,10 +39,10 @@ export interface Resource {
    * The block of `tools-resources.json` with this resource's own texts; the lines every page shares are in `workbook`.
    * A challenge's block is `challenges.<id>` (docs #458 to #462).
    */
-  readonly texts: 'workbook' | 'savingSpace' | 'challenge';
+  readonly texts: 'workbook' | 'savingSpace' | 'oneAmount' | 'challenge';
   /** Where its search and share texts are, in the same file. */
-  readonly seo: 'seo' | 'savingSpace.seo' | 'challenge';
-  /** "name: subtitle" on one line (the first workbook), or a title with a sentence below it (docs #460, #458 to #462). */
+  readonly seo: 'seo' | 'savingSpace.seo' | 'oneAmount.seo' | 'challenge';
+  /** "name: subtitle" on one line (the first workbook), or a title with a sentence below it (docs #460, #480, #458 to #462). */
   readonly headingStyle: 'joined' | 'stacked';
   /** Where the Money Tools index lists it: a workbook card, or an item of the "Challenges with Adelaide" group. */
   readonly group: 'workbooks' | 'challenges';
@@ -196,6 +197,75 @@ export const SAVING_SPACE_WORKBOOK = {
         'Gespraeche-mit-Adelaide-Woher-koennte-das-Geld-kommen-DE-Druck-A4',
         93329,
         'de48c87ceeedb0cef6d1ee37d2e7167fde84ae58cca3148677d5a0f365bb5c25',
+      ],
+    }),
+  },
+} as const satisfies Resource;
+
+const W3 = 'one-amount-different-paths';
+
+/**
+ * "One amount, different paths" (docs #480, plan L34): BAR approved Draft 02 and delegated the faithful editions. The
+ * eight files were generated under that delegation by the rebuilt generator (docs `ops/tools/money-tools-workbook/
+ * adelaide-03/`), verified against Draft 02 and validated by Dot (#515 8256180769); EN, ES and DE are AI-assisted
+ * translations with no human native review. Integrated byte for byte under these names.
+ */
+export const ONE_AMOUNT_WORKBOOK = {
+  id: W3,
+  path: ROUTES.TOOLS_ONE_AMOUNT_WORKBOOK,
+  texts: 'oneAmount',
+  seo: 'oneAmount.seo',
+  headingStyle: 'stacked',
+  group: 'workbooks',
+  pages: 12,
+  fields: 34,
+  editions: {
+    en: edition(W3, 'en', {
+      digital: [
+        'Conversations-with-Adelaide-One-amount-different-paths-EN-Digital-Fillable',
+        124405,
+        'b5a7f13d270bff3588e490198125072d6cb71a831b87cb9698cd8c14ff52ad6a',
+      ],
+      print: [
+        'Conversations-with-Adelaide-One-amount-different-paths-EN-Print-A4',
+        92396,
+        '371f68bd9bbd4679b8c846b34d56a0e74e57fbc8964a64418b923eb56b1b5863',
+      ],
+    }),
+    'pt-BR': edition(W3, 'pt-BR', {
+      digital: [
+        'Conversas-com-Adelaide-Um-dinheiro-varios-caminhos-PT-BR-Digital-Preenchivel',
+        125302,
+        '229305452d346616f581e87884db8eb060c40dc925aa0afbefe391276cb39b32',
+      ],
+      print: [
+        'Conversas-com-Adelaide-Um-dinheiro-varios-caminhos-PT-BR-Impressao-A4',
+        93356,
+        '5a2059050629adadd65d1e8c91f4c81aa31689db5420d9eebc5a63a2dbd0c289',
+      ],
+    }),
+    es: edition(W3, 'es', {
+      digital: [
+        'Conversaciones-con-Adelaide-Una-cantidad-varios-caminos-ES-Digital-Rellenable',
+        125629,
+        '9c5470cc0d9ba93464d8d38f7e660a2b4cc066b6a06593b3f8957435c88f24d8',
+      ],
+      print: [
+        'Conversaciones-con-Adelaide-Una-cantidad-varios-caminos-ES-Impresion-A4',
+        93430,
+        '3eb692db23eb8f156c2b3bffa07a0dbb23ba68c9a1eeb48790ea43908666b968',
+      ],
+    }),
+    de: edition(W3, 'de', {
+      digital: [
+        'Gespraeche-mit-Adelaide-Ein-Betrag-viele-Wege-DE-Digital-Ausfuellbar',
+        125455,
+        '6d867385d94098a3234241b054a3877f2c9ed1ca311c14731ed62bd61a2788e6',
+      ],
+      print: [
+        'Gespraeche-mit-Adelaide-Ein-Betrag-viele-Wege-DE-Druck-A4',
+        93346,
+        '7ef8ab0bee482dd0bf63e2a42b90722b84afd6a758167f08c6f8175fd4e94ba4',
       ],
     }),
   },
@@ -451,6 +521,7 @@ export const CHALLENGE_FOUR_WEEKS_TO_GET_STARTED = {
 export const RESOURCES: readonly Resource[] = [
   WORKBOOK,
   SAVING_SPACE_WORKBOOK,
+  ONE_AMOUNT_WORKBOOK,
   CHALLENGE_A_LITTLE_AT_A_TIME,
   CHALLENGE_AT_MY_OWN_PACE,
   CHALLENGE_A_PLAN_TO_GET_THERE,

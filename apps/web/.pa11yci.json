@@ -149,6 +149,14 @@
       "screenCapture": "./pa11y-screenshots/tools-saving-space-de.png"
     },
     {
+      "url": "http://localhost:3000/en/tools/resources/one-amount-different-paths",
+      "screenCapture": "./pa11y-screenshots/tools-one-amount.png"
+    },
+    {
+      "url": "http://localhost:3000/de/tools/resources/one-amount-different-paths",
+      "screenCapture": "./pa11y-screenshots/tools-one-amount-de.png"
+    },
+    {
       "url": "http://localhost:3000/en/tools/resources/a-little-at-a-time",
       "screenCapture": "./pa11y-screenshots/tools-challenge.png"
     },

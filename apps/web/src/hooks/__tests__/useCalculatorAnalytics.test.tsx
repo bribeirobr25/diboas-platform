@@ -63,6 +63,9 @@ describe('useCalculatorAnalytics', () => {
   });
 
   it('should send exactly tool_key, locale and timestamp, never the signature (Payment Paths: it holds the amounts)', () => {
+    // A clock whose digits contain the typed amounts' digits: the check must look at the amounts, not at any "987"
+    // (the first version matched the timestamp from 2026-12-31 on and failed on main).
+    vi.setSystemTime(1_798_729_876_987);
     const typed = JSON.stringify({ money: { available: '987,612', price: '876,523' } });
     renderHook(() => useCalculatorAnalytics('payment-paths', 'en', typed));
     vi.advanceTimersByTime(500);
@@ -70,7 +73,14 @@ describe('useCalculatorAnalytics', () => {
       const [call] = callsNamed(name);
       const parameters = (call[0] as TrackArg).parameters ?? {};
       expect(Object.keys(parameters).sort(), name).toEqual(['locale', 'timestamp', 'tool_key']);
-      expect(JSON.stringify(call), name).not.toMatch(/987|876/);
+      expect(String(parameters.timestamp), name).toMatch(/987/); // the clock above really reached the event
+      const sent = JSON.stringify(call);
+      for (const amount of ['987,612', '987612', '876,523', '876523'])
+        expect(sent.includes(amount), `${name}: ${amount}`).toBe(false);
+      const { timestamp: _clock, ...rest } = parameters;
+      expect(JSON.stringify({ ...(call[0] as TrackArg), parameters: rest }), name).not.toMatch(
+        /987|876/
+      );
     }
   });
 

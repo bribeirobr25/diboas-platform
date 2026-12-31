@@ -26,6 +26,7 @@ const TOOLS = [
   '/payment-paths',
   '/resources/adelaide-money-workbook',
   '/resources/where-could-this-money-come-from',
+  '/resources/one-amount-different-paths',
   '/resources/a-little-at-a-time',
   '/resources/at-my-own-pace',
   '/resources/a-plan-to-get-there',

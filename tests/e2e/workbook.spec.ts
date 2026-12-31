@@ -126,6 +126,56 @@ const FACTS2: typeof FACTS = {
   es: ['PDF · 110 KB · Español', 'PDF · 93 KB · Español'],
   de: ['PDF · 110 KB · Deutsch', 'PDF · 93 KB · Deutsch'],
 };
+/** "One amount, different paths" (docs #480): the validated names and hashes, and the facts each button reads. */
+const PAGE3 = '/tools/resources/one-amount-different-paths';
+const FILES3: typeof FILES = {
+  en: [
+    [
+      'Conversations-with-Adelaide-One-amount-different-paths-EN-Digital-Fillable.pdf',
+      'b5a7f13d270bff3588e490198125072d6cb71a831b87cb9698cd8c14ff52ad6a',
+    ],
+    [
+      'Conversations-with-Adelaide-One-amount-different-paths-EN-Print-A4.pdf',
+      '371f68bd9bbd4679b8c846b34d56a0e74e57fbc8964a64418b923eb56b1b5863',
+    ],
+  ],
+  'pt-BR': [
+    [
+      'Conversas-com-Adelaide-Um-dinheiro-varios-caminhos-PT-BR-Digital-Preenchivel.pdf',
+      '229305452d346616f581e87884db8eb060c40dc925aa0afbefe391276cb39b32',
+    ],
+    [
+      'Conversas-com-Adelaide-Um-dinheiro-varios-caminhos-PT-BR-Impressao-A4.pdf',
+      '5a2059050629adadd65d1e8c91f4c81aa31689db5420d9eebc5a63a2dbd0c289',
+    ],
+  ],
+  es: [
+    [
+      'Conversaciones-con-Adelaide-Una-cantidad-varios-caminos-ES-Digital-Rellenable.pdf',
+      '9c5470cc0d9ba93464d8d38f7e660a2b4cc066b6a06593b3f8957435c88f24d8',
+    ],
+    [
+      'Conversaciones-con-Adelaide-Una-cantidad-varios-caminos-ES-Impresion-A4.pdf',
+      '3eb692db23eb8f156c2b3bffa07a0dbb23ba68c9a1eeb48790ea43908666b968',
+    ],
+  ],
+  de: [
+    [
+      'Gespraeche-mit-Adelaide-Ein-Betrag-viele-Wege-DE-Digital-Ausfuellbar.pdf',
+      '6d867385d94098a3234241b054a3877f2c9ed1ca311c14731ed62bd61a2788e6',
+    ],
+    [
+      'Gespraeche-mit-Adelaide-Ein-Betrag-viele-Wege-DE-Druck-A4.pdf',
+      '7ef8ab0bee482dd0bf63e2a42b90722b84afd6a758167f08c6f8175fd4e94ba4',
+    ],
+  ],
+};
+const FACTS3: typeof FACTS = {
+  en: ['PDF · 124 KB · English', 'PDF · 92 KB · English'],
+  'pt-BR': ['PDF · 125 KB · Português (Brasil)', 'PDF · 93 KB · Português (Brasil)'],
+  es: ['PDF · 126 KB · Español', 'PDF · 93 KB · Español'],
+  de: ['PDF · 125 KB · Deutsch', 'PDF · 93 KB · Deutsch'],
+};
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Texts = any;
 /** The four challenges (docs #458 to #462): the approved names and hashes, and the facts each button reads. */
@@ -343,6 +393,15 @@ const RESOURCES = [
     seo: (t: Texts) => t.savingSpace.seo,
   },
   {
+    path: PAGE3,
+    files: FILES3,
+    facts: FACTS3,
+    own: (t: Texts) => t.oneAmount,
+    // The title ends without ?, ! or ., so the page puts a hidden ": " before the subtitle (ToolsWorkbook.tsx).
+    heading: (t: Texts) => `${t.oneAmount.title}: ${t.oneAmount.subtitle}`,
+    seo: (t: Texts) => t.oneAmount.seo,
+  },
+  {
     path: '/tools/resources/a-little-at-a-time',
     files: FILES_C1,
     facts: FACTS_C1,
@@ -558,12 +617,13 @@ for (const locale of LOCALES) {
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator('main')).toHaveCount(1);
     await expect(page.locator('[data-section] a')).toHaveCount(SHIPPED_TOOLS.length);
-    // The featured first card, then the second; one visible label, a name of its own for each link.
+    // The featured first card, then the two plain ones; one visible label, a name of its own for each link.
     const cards = page.locator('[data-section-id="tool_resources"] > ul > li');
-    await expect(cards).toHaveCount(2);
+    await expect(cards).toHaveCount(3);
     for (const [n, [path, name]] of [
       [PAGE, t.workbook.name],
       [PAGE2, t.savingSpace.title],
+      [PAGE3, t.oneAmount.title],
     ].entries()) {
       const link = cards.nth(n).locator(`a[href="/${locale}${path}"]`);
       await expect(link).toHaveText(t.workbook.open);
@@ -597,13 +657,14 @@ for (const locale of LOCALES) {
       [t.views.calculators, `/${locale}/tools?view=calculators`],
       [t.views.materials, `/${locale}/tools?view=resources`],
     ]);
-    for (const n of [0, 1]) await expectCover(page, locale, cards.nth(n).locator('img'));
+    for (const n of [0, 1, 2]) await expectCover(page, locale, cards.nth(n).locator('img'));
   });
 
   test(`should fit narrow and wide screens in ${locale}`, async ({ page }) => {
     for (const route of [
       PAGE,
       PAGE2,
+      PAGE3,
       '/tools/resources/four-weeks-to-get-started',
       '/tools',
       '/tools?view=calculators',
@@ -648,7 +709,8 @@ test('should show the first download button above the open cookie bar on a short
   test.setTimeout(150_000); // every resource page in four languages
   // The height a page gets inside Instagram; the bar is measured open, as a first-time visitor meets it.
   await page.setViewportSize({ width: 390, height: 660 });
-  // Both workbooks: the second's heading is taller (its subtitle has a line of its own; German is the longest).
+  // Every resource: the second and third workbooks' headings are taller (the subtitle has a line of its own; German is
+  // the longest).
   for (const [locale, path] of LOCALES.flatMap((l) => RESOURCES.map((r) => [l, r.path] as const))) {
     await open(page, `/${locale}${path}`);
     const bar = page.getByRole('dialog');
@@ -768,8 +830,8 @@ test('should keep the file list and the texts of the workbook out of the scripts
   page.on('response', async (res) => {
     if (res.request().resourceType() === 'script') scripts.push(await res.text().catch(() => ''));
   });
-  const { workbook, savingSpace } = read('en', 'tools-resources');
-  for (const url of [`/en${PAGE}`, `/en${PAGE2}`, '/en/tools']) {
+  const { workbook, savingSpace, oneAmount } = read('en', 'tools-resources');
+  for (const url of [`/en${PAGE}`, `/en${PAGE2}`, `/en${PAGE3}`, '/en/tools']) {
     scripts.length = 0;
     await open(page, url);
     await page.waitForLoadState('networkidle');
@@ -780,8 +842,11 @@ test('should keep the file list and the texts of the workbook out of the scripts
       FILES.en[0][0],
       FILES2.en[0][1],
       FILES2.en[0][0],
+      FILES3.en[0][1],
+      FILES3.en[0][0],
       workbook.about,
       savingSpace.about,
+      oneAmount.about,
       workbook.education,
     ])
       expect(code.includes(text), `${url}: ${text}`).toBe(false);
@@ -795,6 +860,8 @@ test('should pass the accessibility check on the page and the three views', asyn
     `/de${PAGE}`,
     `/es${PAGE2}`,
     `/de${PAGE2}`,
+    `/es${PAGE3}`,
+    `/de${PAGE3}`,
     '/de/tools/resources/a-little-at-a-time',
     '/pt-BR/tools/resources/four-weeks-to-get-started',
     '/en/tools',
@@ -832,6 +899,17 @@ test('should find every page the files link to, because saved and printed copies
       ).body();
       expect(pdfText(pdf).match(/\/URI\s*\(/g), name).toBeNull();
     }
+    // The third workbook (docs #480): its digital file links to Learn and Money Tools in its own language, nothing
+    // else; its print file links nowhere.
+    const [digital3, print3] = FILES3[locale];
+    const get3 = async (name: string) =>
+      (await request.get(`/assets/downloads/one-amount-different-paths/${locale}/${name}`)).body();
+    const links3 = [
+      ...pdfText(await get3(digital3[0])).matchAll(/\/URI\s*\((https:\/\/diboas\.com[^)]*)\)/g),
+    ].map(([, uri]) => new URL(uri).pathname);
+    expect(links3.sort(), digital3[0]).toEqual([`/${locale}/learn`, `/${locale}/tools`]);
+    expect(pdfText(await get3(print3[0])).match(/\/URI\s*\(/g), print3[0]).toBeNull();
+    for (const link of links3) links.add(link);
     for (const link of links) {
       expect(link.startsWith(`/${locale}/`), link).toBe(true);
       expect((await request.get(link)).status(), link).toBe(200);
@@ -846,6 +924,7 @@ test('should carry the links to its own language only in the page the server sen
   const index = await (await request.get('/de/tools')).text();
   expect(index).not.toContain('tools-resources.workbook');
   expect(index).not.toContain('tools-resources.savingSpace');
+  expect(index).not.toContain('tools-resources.oneAmount');
   const html = await (await request.get(`/de${PAGE}`)).text();
   expect(html).not.toContain('tools-resources.workbook'); // no catalogue in the page's data
   for (const [name] of FILES.de) expect(html).toContain(`/de/${name}"`);
@@ -857,4 +936,9 @@ test('should carry the links to its own language only in the page the server sen
   for (const [name] of FILES2.de) expect(html2).toContain(`/de/${name}"`);
   for (const other of ['/en/conv', '/es/conv', '/pt-BR/conv'])
     expect(html2.toLowerCase()).not.toContain(other);
+  const html3 = await (await request.get(`/de${PAGE3}`)).text();
+  expect(html3).not.toContain('tools-resources.oneAmount');
+  for (const [name] of FILES3.de) expect(html3).toContain(`/de/${name}"`);
+  for (const other of ['/en/conv', '/es/conv', '/pt-br/conv'])
+    expect(html3.toLowerCase()).not.toContain(other);
 });
