@@ -1676,15 +1676,15 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
 - The two areas have no search: they hold twelve entries or fewer, and `library.test.ts` fails with the thirteenth.
 - Gates LEARN-LIBRARY-1 and LEARN-START-1.
 
-## Money Tools: free workbooks and the index's three views (docs #427, 2026-12-24; second workbook docs #460, 2026-12-30 — do not regress)
+## Money Tools: free workbooks and the index's three views (docs #427, 2026-12-24; second workbook docs #460, 2026-12-30; third workbook docs #480, 2026-12-31 — do not regress)
 
 - **The files are data, not code:** `lib/tools-resources/registry.ts` holds, per resource and language, the two PDFs with
   size and SHA-256, the cover and the share picture; `RESOURCES` lists them in the index's order (the first workbook stays
   the featured card). A new edition replaces files and registry together, with the new approved list in `WORKBOOK-1`.
   The names are public addresses people have saved: never rename or remove one. The second workbook keeps the founder's
-  approved file names, capitals included.
-- **One page for every workbook:** `ResourcePage` (both routes) and `ToolsWorkbook` take the resource. Its own texts are
-  a block of `tools-resources.json` (`workbook`, `savingSpace`); the lines both pages share (how to use it, the notes, the
+  approved file names, capitals included; so does the third (docs #480), under the names Dot validated.
+- **One page for every workbook:** `ResourcePage` (every route) and `ToolsWorkbook` take the resource. Its own texts are
+  a block of `tools-resources.json` (`workbook`, `savingSpace`, `oneAmount`); the lines every page shares (how to use it, the notes, the
   way back) stay in `workbook`, unchanged. Read every resource text through `lib/tools-resources/texts.ts`
   (`resourceText`, `resourceSeo`, `resourceHeading`): it names each block in full, which `catalogueReachability` needs,
   and it is where the first workbook's one-line "name: subtitle" and the second's two fields meet. After a question, the

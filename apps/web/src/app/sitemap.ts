@@ -50,6 +50,7 @@ const PAGE_PRIORITIES: Record<string, number> = {
   '/tools/payment-paths': 0.8,
   '/tools/resources/adelaide-money-workbook': 0.8,
   '/tools/resources/where-could-this-money-come-from': 0.8,
+  '/tools/resources/one-amount-different-paths': 0.8,
   '/tools/resources/a-little-at-a-time': 0.8,
   '/tools/resources/at-my-own-pace': 0.8,
   '/tools/resources/a-plan-to-get-there': 0.8,

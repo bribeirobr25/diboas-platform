@@ -415,3 +415,37 @@ describe('the extra talks (docs #465)', () => {
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/learn/conversations']);
   });
 });
+
+describe('the link to a free resource (plan L34 §9.3, docs #482)', () => {
+  const PATH = '/tools/resources/one-amount-different-paths';
+  const withResource = talks.filter((t) => t.blocks.resource);
+
+  it('should name the third workbook in talks C and D only', () => {
+    expect(withResource.map((t) => [t.id, t.blocks.resource])).toEqual([
+      ['received-money', 'one-amount-different-paths'],
+      ['money-paths', 'one-amount-different-paths'],
+    ]);
+  });
+
+  it.each(withResource.map((t) => [t.id, t] as const))(
+    'should link quietly to it after the closing paragraphs in %s, with no event and no preload',
+    (_id, lesson) => {
+      const { container } = render(<LessonThreeBeat lesson={lesson} resourceHref={PATH} />);
+      const link = container.querySelector(`#beat3 a[href="${PATH}"]`);
+      expect(link?.textContent).toBe(`${lesson.namespace}.beat3.resourceLink`);
+      expect(link?.getAttribute('data-prefetch')).toBe('false');
+      // After the wrap: the last link of Beat 3's text.
+      const beat3Links = [...container.querySelectorAll('#beat3 a')];
+      expect(beat3Links.at(-1)).toBe(link);
+      vi.mocked(analyticsService.track).mockClear();
+      fireEvent.click(link as Element);
+      expect(vi.mocked(analyticsService.track)).not.toHaveBeenCalled();
+    }
+  );
+
+  it('should render no link when the page resolved none', () => {
+    const lesson = withResource[0];
+    const { container } = render(<LessonThreeBeat lesson={lesson} resourceHref={null} />);
+    expect(container.querySelector('#beat3 a[href*="/tools/resources/"]')).toBeNull();
+  });
+});

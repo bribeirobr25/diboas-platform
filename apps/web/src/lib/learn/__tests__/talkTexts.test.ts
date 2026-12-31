@@ -79,14 +79,16 @@ const APPROVED: Record<string, readonly [string, string, string, string]> = {
   ],
   // C and D (docs #482): L30 v3, approved by BAR (package 8224555977); BAR's native read and Legal/Brand approval on
   // 2026-12-30 (decision record DR-2026-12-30-learn-owner-decisions-a-b-d).
+  // Plus `beat3.resourceLink`, #482's approved link text to the third workbook (plan L34 PR 2, after it went live).
   'received-money': [
-    '50963008ae42f501',
-    '012c3c4b8e4e2e1e',
-    'ea29ca22f9ef2c71',
-    '060290c67ddeee4f',
+    '158bd2c0cbc6772c',
+    '4e706ec47096a5e8',
+    '93d691ab8654d8d6',
+    '756fd323e5ba5b50',
   ],
-  // Back to the C/D release's approved print: the tool sentence returns with calculator 12 (plan L29 B3).
-  'money-paths': ['78716df4acd5be35', 'e02e29e28deb3ff5', 'ee8da147e233a51b', 'ce5a36f1e314eb69'],
+  // Back to the C/D release's approved print: the tool sentence returns with calculator 12 (plan L29 B3); plus
+  // `beat3.resourceLink`, #482's approved link text to the third workbook (plan L34 PR 2).
+  'money-paths': ['c23038c73a6e1e8e', '7eade675a2e7d806', 'c3089edba8a43e03', '9a5203e0339586fc'],
 };
 
 describe('approved talk texts', () => {

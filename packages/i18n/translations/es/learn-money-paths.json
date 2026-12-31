@@ -38,7 +38,8 @@
     "afterTool": "¿Qué te gustaría comprobar primero: el coste total, de dónde salen las cuotas o cuánto quedaría disponible en cada momento?",
     "wrap": [
       "No hace falta pedir dinero prestado ni invertir para hacer esta cuenta. Las condiciones reales pueden incluir gastos, comisiones, impuestos y riesgos que aquí no se reflejan. Se trata de entender las alternativas, sin que nadie elija por ti."
-    ]
+    ],
+    "resourceLink": "Ver el cuaderno gratuito"
   },
   "quiz": {
     "q1": {

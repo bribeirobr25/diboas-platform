@@ -21,6 +21,7 @@ jobs:
     # download that previously hung the job.
     # 50, not 35: main's run takes 28 to 32 minutes, and the six resource pages in four languages (docs #460,
     # #458 to #462) took the Playwright step to 33.6 of 35, so the withdrawal step was cancelled. Nothing is skipped.
+    # The seventh resource (docs #480, 2026-12-31) adds one page per language; the measured run is in its PR.
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

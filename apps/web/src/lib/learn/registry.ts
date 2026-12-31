@@ -220,6 +220,8 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
     blocks: {
       // The Emergency Fund tool has no panel: a quiet link to its live page after Beat 3's explanation.
       beat3Tool: { link: 'emergency-fund' },
+      // The third workbook (docs #480), linked after Beat 3 once it was live (plan L34 PR 2, #482's link text).
+      resource: 'one-amount-different-paths',
       example: { beat: 'beat2', list: 'intro', index: 0 },
       // Approved quiz (docs #482): Q1 (a) 3,000, Q2 (b) wait to confirm, in all four locales.
       quiz: { correctIndexes: [0, 1] },
@@ -243,6 +245,8 @@ export const LESSONS: Readonly<Record<LessonId, LessonMetadata>> = {
       // Calculator 12 (plan L29) opens here in its panel (B3, after its page went live); the page's own tool sentence
       // replaces #482's paper-and-calculator fallback.
       beat3Tool: 'payment-paths',
+      // The third workbook (docs #480), as in talk C.
+      resource: 'one-amount-different-paths',
       example: { beat: 'beat2', list: 'intro', index: 0 },
       // Approved quiz (docs #482): Q1 (b) 600, Q2 (b) it depends, in all four locales.
       quiz: { correctIndexes: [1, 1] },

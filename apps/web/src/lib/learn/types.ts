@@ -74,6 +74,12 @@ export interface LessonBlocks {
    * text (Talk 6 → calculator 12, docs #481 §8). Never a second panel.
    */
   relatedTool?: ToolKey;
+  /**
+   * A free resource of Money Tools, by its registry id, linked quietly after Beat 3's closing paragraphs with the talk's
+   * `beat3.resourceLink` text (docs #482: the workbook of docs #480). The page resolves the id on the server, so the
+   * client never imports the registry; an id the registry does not have renders no link.
+   */
+  resource?: string;
   /** The paragraph framed as the worked example. Talk 1 has none: its table and calculator are it. */
   example?: LessonExample;
   /**

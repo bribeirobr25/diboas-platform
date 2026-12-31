@@ -3,7 +3,7 @@
  * cannot disagree. Each block is named in full (catalogueReachability reads the keys from these templates).
  *
  * The first workbook keeps its title and subtitle in one approved line ("name: subtitle", docs #427); the others have
- * them as two fields, the subtitle a sentence below the title (docs #460, #458 to #462). A challenge's texts sit under
+ * them as two fields, the subtitle a sentence below the title (docs #460, #480, #458 to #462). A challenge's texts sit under
  * `challenges.<id>`: the template below names the namespace and one segment, which is what catalogueReachability
  * counts, and a test keeps those blocks equal to the registry's challenges, both ways.
  */
@@ -22,7 +22,9 @@ export function resourceText(
       ? messages[`tools-resources.workbook.${key}`]
       : resource.texts === 'savingSpace'
         ? messages[`tools-resources.savingSpace.${key}`]
-        : messages[`tools-resources.challenges.${resource.id}.${key}`];
+        : resource.texts === 'oneAmount'
+          ? messages[`tools-resources.oneAmount.${key}`]
+          : messages[`tools-resources.challenges.${resource.id}.${key}`];
   return value ?? '';
 }
 
@@ -37,6 +39,11 @@ export function resourceSeo(resource: Pick<Resource, 'seo' | 'id'>, messages: Me
     return {
       title: messages['tools-resources.savingSpace.seo.title'],
       description: messages['tools-resources.savingSpace.seo.description'],
+    };
+  if (resource.seo === 'oneAmount.seo')
+    return {
+      title: messages['tools-resources.oneAmount.seo.title'],
+      description: messages['tools-resources.oneAmount.seo.description'],
     };
   return {
     title: messages[`tools-resources.challenges.${resource.id}.seo.title`],

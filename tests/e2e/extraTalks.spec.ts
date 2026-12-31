@@ -118,7 +118,8 @@ test('links C quietly to the live Emergency Fund page, opens calculator 12 in D,
     await page.goto(`/${locale}/learn/received-money`);
     await settled(page);
     await expect(page.locator('#beat3 button[aria-expanded]')).toHaveCount(0);
-    const link = page.locator('#beat3 a[href*="/tools/"]');
+    // The tool link; the workbook link (plan L34 PR 2) is checked on its own below.
+    const link = page.locator('#beat3 a[href*="/tools/"]:not([href*="/tools/resources/"])');
     await expect(link).toHaveCount(1);
     await expect(link).toHaveText(c.beat3.toolLink);
     expect(new URL((await link.getAttribute('href'))!, page.url()).pathname).toBe(
@@ -151,6 +152,21 @@ test('links C quietly to the live Emergency Fund page, opens calculator 12 in D,
       `/${locale}/tools/payment-paths`
     );
     expect(beat3).toContain(d.beat3.toolTagline);
+
+    // C and D link the third workbook after Beat 3's closing paragraphs (plan L34 PR 2, #482's text); it answers 200.
+    for (const [slug, texts] of [
+      ['received-money', c],
+      ['money-paths', d],
+    ] as const) {
+      await page.goto(`/${locale}/learn/${slug}`);
+      await settled(page);
+      const workbook = page.locator('#beat3 a[href*="/tools/resources/"]');
+      await expect(workbook).toHaveCount(1);
+      await expect(workbook).toHaveText(texts.beat3.resourceLink);
+      const href = new URL((await workbook.getAttribute('href'))!, page.url()).pathname;
+      expect(href).toBe(`/${locale}/tools/resources/one-amount-different-paths`);
+      expect((await page.request.get(href)).status()).toBe(200);
+    }
 
     // Talk 6: its budget example stays, and one quiet link to calculator 12 follows it (docs #481 §8).
     const six = read(locale, 'learn-clearing-debt');

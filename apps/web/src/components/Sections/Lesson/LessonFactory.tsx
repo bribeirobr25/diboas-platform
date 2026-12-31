@@ -19,9 +19,15 @@ import { getLesson, type LessonId } from '@/lib/learn';
 interface LessonFactoryProps {
   lessonId: LessonId;
   enableAnalytics?: boolean;
+  /** The page path of the talk's free resource, resolved on the server; null renders no link. */
+  resourceHref?: string | null;
 }
 
-export function LessonFactory({ lessonId, enableAnalytics }: LessonFactoryProps) {
+export function LessonFactory({
+  lessonId,
+  enableAnalytics,
+  resourceHref = null,
+}: LessonFactoryProps) {
   const lesson = getLesson(lessonId);
   if (!lesson) {
     return null;
@@ -30,6 +36,12 @@ export function LessonFactory({ lessonId, enableAnalytics }: LessonFactoryProps)
   switch (lesson.variant) {
     case 'threeBeat':
     default:
-      return <LessonThreeBeat lesson={lesson} enableAnalytics={enableAnalytics} />;
+      return (
+        <LessonThreeBeat
+          lesson={lesson}
+          enableAnalytics={enableAnalytics}
+          resourceHref={resourceHref}
+        />
+      );
   }
 }

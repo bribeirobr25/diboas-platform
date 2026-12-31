@@ -1,6 +1,6 @@
 /**
- * The free material on the Money Tools index (docs #427, #460, #458 to #462): the first workbook as the featured card,
- * the second in a plain card, then the "Challenges with Adelaide" as one group of compact items, so six resources do
+ * The free material on the Money Tools index (docs #427, #460, #480, #458 to #462): the first workbook as the featured
+ * card, the second and third in plain cards, then the "Challenges with Adelaide" as one group of compact items, so seven resources do
  * not push the calculators far down on a phone and the series name is said once. Each link keeps the one visible label;
  * its accessible name adds the resource's title, so no two links share a name.
  */

@@ -143,6 +143,33 @@ test('a workbook download is reported after Accept, with the file and nothing pe
   ]);
 });
 
+test('a download from the third workbook names that workbook, and nothing personal', async ({
+  page,
+}) => {
+  await page.goto('/de/tools/resources/one-amount-different-paths');
+  const banner = page.getByRole('dialog');
+  await banner.getByRole('button').last().click();
+  await expect(banner).toBeHidden();
+  await expectPostHogStarted(page);
+  await pressDownload(page);
+  await expect.poll(async () => (await sentDownloads(page)).length).toBe(1);
+  const [sent] = await sentDownloads(page);
+  expect(sent).toMatchObject({
+    resource: 'one-amount-different-paths',
+    resource_language: 'de',
+    variant: 'digital',
+  });
+  expect(Object.keys(sent).sort()).toEqual([
+    'language',
+    'locale',
+    'resource',
+    'resource_language',
+    'user_agent',
+    'variant',
+    'viewport',
+  ]);
+});
+
 test('a download from the second workbook names that workbook, and nothing personal', async ({
   page,
 }) => {

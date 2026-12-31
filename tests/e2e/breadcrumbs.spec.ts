@@ -40,6 +40,11 @@ function expected(locale: string): Record<string, string[]> {
       read(locale, 'tools-shared').landing.hero.kicker as string,
       read(locale, 'tools-resources').savingSpace.title as string,
     ],
+    '/tools/resources/one-amount-different-paths': [
+      learn.home,
+      read(locale, 'tools-shared').landing.hero.kicker as string,
+      read(locale, 'tools-resources').oneAmount.title as string,
+    ],
     '/tools/resources/a-little-at-a-time': [
       learn.home,
       read(locale, 'tools-shared').landing.hero.kicker as string,
