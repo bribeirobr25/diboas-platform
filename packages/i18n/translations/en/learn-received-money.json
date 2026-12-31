@@ -37,7 +37,8 @@
     "afterTool": "After setting aside what might be needed, how much would be free — if anything?",
     "wrap": [
       "You don't need to choose an investment, open an account or buy anything to finish this conversation. Comparing two uses for what is left is another conversation, if you want to explore it."
-    ]
+    ],
+    "resourceLink": "See the free workbook"
   },
   "quiz": {
     "q1": {

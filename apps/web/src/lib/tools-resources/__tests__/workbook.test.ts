@@ -16,6 +16,7 @@ import { generateResourceMetadata } from '../metadata';
 import {
   RESOURCES,
   RESOURCE_VARIANTS,
+  resourcePath,
   ONE_AMOUNT_WORKBOOK,
   SAVING_SPACE_WORKBOOK,
   WORKBOOK,
@@ -769,5 +770,18 @@ describe('the registrations', () => {
         )
       )
     ).toEqual([]);
+  });
+});
+
+describe("resourcePath (a talk's link to a resource, plan L34 §9.3)", () => {
+  it('should give the page of a live resource, and nothing for an unknown or missing one', () => {
+    expect(resourcePath('one-amount-different-paths')).toBe(
+      '/tools/resources/one-amount-different-paths'
+    );
+    expect(resourcePath('no-such-resource')).toBeNull();
+    expect(resourcePath(undefined)).toBeNull();
+    // A registry without the workbook (before it went live) renders no link.
+    const without = RESOURCES.filter((r) => r.id !== 'one-amount-different-paths');
+    expect(resourcePath('one-amount-different-paths', without)).toBeNull();
   });
 });

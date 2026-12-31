@@ -38,7 +38,8 @@
     "afterTool": "Was möchtest du zuerst klären: die Gesamtkosten, woher das Geld für die Raten kommt oder wie viel zu den jeweiligen Zeitpunkten verfügbar wäre?",
     "wrap": [
       "Du musst kein Geld leihen oder anlegen, um diese Rechnung zu machen. Echte Verträge können weitere Kosten, Gebühren, Steuern und Risiken enthalten, die hier nicht abgebildet sind. Es geht darum, Möglichkeiten zu verstehen, ohne dass jemand für dich entscheidet."
-    ]
+    ],
+    "resourceLink": "Kostenloses Arbeitsheft ansehen"
   },
   "quiz": {
     "q1": {

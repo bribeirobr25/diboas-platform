@@ -38,7 +38,8 @@
     "afterTool": "What would you like to check first: total cost, where payments come from, or what is left available at each point?",
     "wrap": [
       "You don't need to borrow money or invest to do this sum. Real terms can include costs, fees, taxes and risks not shown here. The point is to understand alternatives, without anyone choosing for you."
-    ]
+    ],
+    "resourceLink": "See the free workbook"
   },
   "quiz": {
     "q1": {

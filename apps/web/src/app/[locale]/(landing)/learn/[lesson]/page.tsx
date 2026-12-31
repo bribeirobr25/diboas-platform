@@ -6,6 +6,7 @@ import { marketDataService, toClientSnapshot } from '@/lib/market-data';
 import { StructuredData } from '@/components/SEO/StructuredData';
 import { SEOMetadataFactory } from '@/lib/seo';
 import { LessonFactory } from '@/components/Sections/Lesson';
+import { resourcePath } from '@/lib/tools-resources/registry';
 import { MinimalFooter } from '@/components/Layout/Footer/MinimalFooter';
 import { ScrollToHash } from '@/components/Layout/ScrollToHash';
 import { buildLessonStructuredData, getLessonBySlug, getActiveLessons } from '@/lib/learn';
@@ -133,7 +134,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
       <ScrollToHash />
 
       <div className="main-page-wrapper">
-        <LessonFactory lessonId={lesson.id} />
+        {/* A talk's link to a free resource resolves here, on the server (plan L34 §9.3). */}
+        <LessonFactory lessonId={lesson.id} resourceHref={resourcePath(lesson.blocks.resource)} />
 
         <MinimalFooter
           taglineKey="landing-b2c.footer.tagline"

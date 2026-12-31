@@ -37,6 +37,11 @@ interface LessonThreeBeatProps {
   /** The registry entry: namespace, blocks, spine, video, read time. */
   lesson: LessonMetadata;
   enableAnalytics?: boolean;
+  /**
+   * The page path of the talk's free resource (`blocks.resource`), resolved on the server so this client component never
+   * imports the registry; null renders no link (plan L34 §9.3).
+   */
+  resourceHref?: string | null;
 }
 
 const BEAT_IDS = ['beat1', 'beat2', 'beat3'] as const;
@@ -50,7 +55,11 @@ const BEAT_IDS = ['beat1', 'beat2', 'beat3'] as const;
  * `lesson.blocks` decides whether Beat 2 shows the vignette cluster and
  * which calculator Beat 3 opens in place (docs #415).
  */
-export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeBeatProps) {
+export function LessonThreeBeat({
+  lesson,
+  enableAnalytics = true,
+  resourceHref = null,
+}: LessonThreeBeatProps) {
   const intl = useTranslation();
   const locale: SupportedLocale = isValidLocale(intl.locale) ? intl.locale : 'en';
 
@@ -324,6 +333,14 @@ export function LessonThreeBeat({ lesson, enableAnalytics = true }: LessonThreeB
             <p className={styles.afterCalculator}>{t('beat3.afterTool')}</p>
 
             <LessonParagraphs paragraphs={beat3Wrap} />
+            {/* The talk's free resource, after the closing paragraphs (docs #482): a plain link, no event. */}
+            {resourceHref ? (
+              <p className={styles.toolLink}>
+                <LocaleLink href={resourceHref} prefetch={false}>
+                  {t('beat3.resourceLink')}
+                </LocaleLink>
+              </p>
+            ) : null}
           </div>
         </SectionContainer>
       </SectionErrorBoundary>

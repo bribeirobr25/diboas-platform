@@ -38,7 +38,8 @@
     "afterTool": "O que você gostaria de conferir primeiro: o total, a origem das parcelas ou quanto ficaria disponível em cada data?",
     "wrap": [
       "Você não precisa pegar dinheiro emprestado ou investir para fazer essa conta. Condições reais podem incluir custos, taxas, impostos e riscos não representados aqui. A ideia é entender as alternativas, sem ninguém escolher por você."
-    ]
+    ],
+    "resourceLink": "Ver o e-book gratuito"
   },
   "quiz": {
     "q1": {
