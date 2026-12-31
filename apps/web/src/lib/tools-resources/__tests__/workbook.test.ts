@@ -182,7 +182,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: '84bfa71ae582c21b9832eeb3d68d94635b8618b608fd0a5d5b4e3bca335df8db',
     workbook: '40de6152300fc305894d2f76960df4bf7ec3b417be4e9d876aa167e808bae597',
     savingSpace: '57816b604dd056c4a6bf7488f84c4a83ec4c1a928721e44cfc150027afbf31f6',
-    oneAmount: '5c100b0e164c8aa644ac4120b5f91aeb738d55ab57c5d07b9194ca48d5621bfc',
+    oneAmount: '50f7cd5d34adf8bcddc92fd6536415fb356cfc5fac1a64950d76caeaad7e12dc',
     challenges: 'f40232a385565e69e0b64f2500ad47f195e267cb6d42becab49345ae874634f2',
   },
   'pt-BR': {
@@ -191,7 +191,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: '4350547199c54829dc177cab6bbba9928f724ceca83d020d9220262b72930b0c',
     workbook: '4e8fefe4ebef0cebc5d332e86a541a18096f956a5f39eb917b25cb0d6e637856',
     savingSpace: '12784d00f3886ca3c46525dae2e877f903a5741db22044835ffcd55615d471e7',
-    oneAmount: '60e292b5f66d2625b3dab6e059f45f358130349aff85830f771aa859ec35bef4',
+    oneAmount: '4f68fabdc66bf6bab43e6a6281df9436b5dbfabaf6a2572e8c647f06a2594b75',
     challenges: '3bf44c623cde66ae83864de529abf5cd512081f311bd5b802779adc5fbb33710',
   },
   es: {
@@ -200,7 +200,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: 'e4cf9e8f2452bfeb00c52acfb16ab728b48458023b77d3a33f2e94193e415e35',
     workbook: '6d991fdd7bfb445ff798cd093d4acb66164a89e62a9f4e19dc9bbb78c4f81754',
     savingSpace: 'dc3d7b448221dbf2837855a01a54d0528708748d62fdb6791a3c7cb5fbbd8ae0',
-    oneAmount: '05c13e753da266059cbbd7fe74018e794d6d900c91d848822dbefb19e2e0de02',
+    oneAmount: '35d6011ec9e501e55bceee0a729c6381b5cf28435bfacaefe5eb6df8ee5f7642',
     challenges: 'cf0115ebe2ff7aa65073f69aed5b4040aeb02bc54bf05deceedcaeefbb6749fe',
   },
   de: {
@@ -209,7 +209,7 @@ const REVIEWED_TEXTS: Record<SupportedLocale, Record<string, string>> = {
     intro: 'd11b9c2604bf004433cbbb6bd3b9267bffc2b99aa69dea44aec67ececfc413a3',
     workbook: '70358aa92e1659adb12dabfa0f3d1032537f9b723fcc31650c5e6fee52c0510e',
     savingSpace: '3cce2db55b93ba14fecbb6bfb15b82de2f950ec55e4cbbdc1e91f020b8109208',
-    oneAmount: '4270ea5dc67f61885c108988f16c7009c14f37879384f82cf36327adaa11cddc',
+    oneAmount: '0fbe08460a80c1ec39877cfa0d4cdb97ada9559d2ced33c9a607a5f463f1568b',
     challenges: '68dd9308d74fccf04f01f97428c3225bfd82048699f9f2ecba19b96c427258c0',
   },
 };
@@ -517,13 +517,33 @@ describe('the files', () => {
     });
   });
 
-  it('should keep the first workbook as it was', () => {
+  it('should keep the first two workbooks as they were, and the third at 12 pages and 34 fields', () => {
     expect([WORKBOOK.pages, WORKBOOK.fields]).toEqual([12, 46]);
     expect([SAVING_SPACE_WORKBOOK.pages, SAVING_SPACE_WORKBOOK.fields]).toEqual([10, 19]);
     expect([ONE_AMOUNT_WORKBOOK.pages, ONE_AMOUNT_WORKBOOK.fields]).toEqual([12, 34]);
     expect(WORKBOOK.editions.en.files.digital.href).toBe(
       '/assets/downloads/adelaide-money-workbook/en/conversations-with-adelaide-fillable.pdf'
     );
+  });
+
+  it('should give each file of the third workbook its own language and its cover title', () => {
+    // Read from the file itself, not from the lists above: a right hash under the wrong language's name fails here.
+    const LANG: Record<SupportedLocale, string> = {
+      en: 'en-US',
+      'pt-BR': 'pt-BR',
+      es: 'es-ES',
+      de: 'de-DE',
+    };
+    for (const l of SUPPORTED_LOCALES)
+      for (const v of RESOURCE_VARIANTS) {
+        const { href } = ONE_AMOUNT_WORKBOOK.editions[l].files[v];
+        const raw = readFileSync(path.join(PUBLIC, href)).toString('latin1');
+        expect(raw.match(/\/Lang \(([^)]*)\)/)?.[1], href).toBe(LANG[l]);
+        const title = (raw.match(/\/Title \(((?:\\.|[^)])*)\)/)?.[1] ?? '')
+          .replace(/\\([0-7]{3})/g, (_, o: string) => String.fromCharCode(parseInt(o, 8)))
+          .replace(/\\(.)/g, '$1');
+        expect(title, href).toContain(COVER['one-amount-different-paths'][l][0]);
+      }
   });
 
   it('should notice an added page, field or script when a file changes', () => {

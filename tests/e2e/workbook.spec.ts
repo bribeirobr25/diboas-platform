@@ -708,7 +708,8 @@ test('should show the first download button above the open cookie bar on a short
   test.setTimeout(150_000); // every resource page in four languages
   // The height a page gets inside Instagram; the bar is measured open, as a first-time visitor meets it.
   await page.setViewportSize({ width: 390, height: 660 });
-  // Both workbooks: the second's heading is taller (its subtitle has a line of its own; German is the longest).
+  // Every resource: the second and third workbooks' headings are taller (the subtitle has a line of its own; German is
+  // the longest).
   for (const [locale, path] of LOCALES.flatMap((l) => RESOURCES.map((r) => [l, r.path] as const))) {
     await open(page, `/${locale}${path}`);
     const bar = page.getByRole('dialog');
@@ -828,8 +829,8 @@ test('should keep the file list and the texts of the workbook out of the scripts
   page.on('response', async (res) => {
     if (res.request().resourceType() === 'script') scripts.push(await res.text().catch(() => ''));
   });
-  const { workbook, savingSpace } = read('en', 'tools-resources');
-  for (const url of [`/en${PAGE}`, `/en${PAGE2}`, '/en/tools']) {
+  const { workbook, savingSpace, oneAmount } = read('en', 'tools-resources');
+  for (const url of [`/en${PAGE}`, `/en${PAGE2}`, `/en${PAGE3}`, '/en/tools']) {
     scripts.length = 0;
     await open(page, url);
     await page.waitForLoadState('networkidle');
@@ -840,8 +841,11 @@ test('should keep the file list and the texts of the workbook out of the scripts
       FILES.en[0][0],
       FILES2.en[0][1],
       FILES2.en[0][0],
+      FILES3.en[0][1],
+      FILES3.en[0][0],
       workbook.about,
       savingSpace.about,
+      oneAmount.about,
       workbook.education,
     ])
       expect(code.includes(text), `${url}: ${text}`).toBe(false);
@@ -855,6 +859,8 @@ test('should pass the accessibility check on the page and the three views', asyn
     `/de${PAGE}`,
     `/es${PAGE2}`,
     `/de${PAGE2}`,
+    `/es${PAGE3}`,
+    `/de${PAGE3}`,
     '/de/tools/resources/a-little-at-a-time',
     '/pt-BR/tools/resources/four-weeks-to-get-started',
     '/en/tools',
@@ -892,6 +898,17 @@ test('should find every page the files link to, because saved and printed copies
       ).body();
       expect(pdfText(pdf).match(/\/URI\s*\(/g), name).toBeNull();
     }
+    // The third workbook (docs #480): its digital file links to Learn and Money Tools in its own language, nothing
+    // else; its print file links nowhere.
+    const [digital3, print3] = FILES3[locale];
+    const get3 = async (name: string) =>
+      (await request.get(`/assets/downloads/one-amount-different-paths/${locale}/${name}`)).body();
+    const links3 = [
+      ...pdfText(await get3(digital3[0])).matchAll(/\/URI\s*\((https:\/\/diboas\.com[^)]*)\)/g),
+    ].map(([, uri]) => new URL(uri).pathname);
+    expect(links3.sort(), digital3[0]).toEqual([`/${locale}/learn`, `/${locale}/tools`]);
+    expect(pdfText(await get3(print3[0])).match(/\/URI\s*\(/g), print3[0]).toBeNull();
+    for (const link of links3) links.add(link);
     for (const link of links) {
       expect(link.startsWith(`/${locale}/`), link).toBe(true);
       expect((await request.get(link)).status(), link).toBe(200);
@@ -906,6 +923,7 @@ test('should carry the links to its own language only in the page the server sen
   const index = await (await request.get('/de/tools')).text();
   expect(index).not.toContain('tools-resources.workbook');
   expect(index).not.toContain('tools-resources.savingSpace');
+  expect(index).not.toContain('tools-resources.oneAmount');
   const html = await (await request.get(`/de${PAGE}`)).text();
   expect(html).not.toContain('tools-resources.workbook'); // no catalogue in the page's data
   for (const [name] of FILES.de) expect(html).toContain(`/de/${name}"`);
@@ -917,4 +935,9 @@ test('should carry the links to its own language only in the page the server sen
   for (const [name] of FILES2.de) expect(html2).toContain(`/de/${name}"`);
   for (const other of ['/en/conv', '/es/conv', '/pt-BR/conv'])
     expect(html2.toLowerCase()).not.toContain(other);
+  const html3 = await (await request.get(`/de${PAGE3}`)).text();
+  expect(html3).not.toContain('tools-resources.oneAmount');
+  for (const [name] of FILES3.de) expect(html3).toContain(`/de/${name}"`);
+  for (const other of ['/en/conv', '/es/conv', '/pt-br/conv'])
+    expect(html3.toLowerCase()).not.toContain(other);
 });

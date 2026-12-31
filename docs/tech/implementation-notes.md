@@ -1676,7 +1676,7 @@ talk, story or tool needs a topic there and, if readers use other words for it, 
 - The two areas have no search: they hold twelve entries or fewer, and `library.test.ts` fails with the thirteenth.
 - Gates LEARN-LIBRARY-1 and LEARN-START-1.
 
-## Money Tools: free workbooks and the index's three views (docs #427, 2026-12-24; second workbook docs #460, 2026-12-30 — do not regress)
+## Money Tools: free workbooks and the index's three views (docs #427, 2026-12-24; second workbook docs #460, 2026-12-30; third workbook docs #480, 2026-12-31 — do not regress)
 
 - **The files are data, not code:** `lib/tools-resources/registry.ts` holds, per resource and language, the two PDFs with
   size and SHA-256, the cover and the share picture; `RESOURCES` lists them in the index's order (the first workbook stays

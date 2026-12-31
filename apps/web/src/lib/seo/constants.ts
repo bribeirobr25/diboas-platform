@@ -412,7 +412,7 @@ export const PAGE_SEO_CONFIG = {
   'tools/resources/one-amount-different-paths': {
     title: 'One amount, different paths: a free workbook (PDF)',
     description:
-      'A workbook to think calmly about one amount of money: the bills, the unexpected, and different uses compared over the same time frame, with made-up examples.',
+      'A workbook for thinking calmly about one amount of money: the bills, the unexpected, and different uses compared over the same time frame, with made-up examples.',
     keywords: ['money workbook', 'what to do with extra money', 'free money worksheet'],
   },
   // The four Challenges with Adelaide (docs #458 to #462): tools-resources.json › challenges.<id>.seo; English fallback.

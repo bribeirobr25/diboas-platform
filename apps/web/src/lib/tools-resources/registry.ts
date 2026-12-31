@@ -1,6 +1,6 @@
 /**
- * The free material of Money Tools: two workbooks (docs #427, #460), each in four languages, as a PDF to fill in and one to
- * print. The files are the founder's approved ones, byte for byte (WORKBOOK-1). A resource is not a tool: it is not in
+ * The free material of Money Tools: three workbooks (docs #427, #460, #480) and four challenges (docs #458 to #462), each in
+ * four languages, as a PDF to fill in and one to print. The files are the approved ones, byte for byte (WORKBOOK-1). A resource is not a tool: it is not in
  * `SHIPPED_TOOLS`. `Record<SupportedLocale, …>` makes a missing language a type error; nothing falls back to another one.
  */
 import type { SupportedLocale } from '@diboas/i18n/config';
@@ -42,7 +42,7 @@ export interface Resource {
   readonly texts: 'workbook' | 'savingSpace' | 'oneAmount' | 'challenge';
   /** Where its search and share texts are, in the same file. */
   readonly seo: 'seo' | 'savingSpace.seo' | 'oneAmount.seo' | 'challenge';
-  /** "name: subtitle" on one line (the first workbook), or a title with a sentence below it (docs #460, #458 to #462). */
+  /** "name: subtitle" on one line (the first workbook), or a title with a sentence below it (docs #460, #480, #458 to #462). */
   readonly headingStyle: 'joined' | 'stacked';
   /** Where the Money Tools index lists it: a workbook card, or an item of the "Challenges with Adelaide" group. */
   readonly group: 'workbooks' | 'challenges';
