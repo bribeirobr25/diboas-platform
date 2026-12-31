@@ -126,3 +126,13 @@ test('V23.1 · F-V23-03 panel: a not-landed save says "not saved" in the panel\'
   await expect(page.locator('#o10-p #o10-m')).toHaveText(notsv);
   expect(errs).toEqual([]);
 });
+
+declare const gate194: any,
+  busy: any,
+  op10busy: any,
+  op10: any,
+  t10: any,
+  refresh193: any,
+  paint10: any,
+  $: any;
+declare let R: any, att10: any;
