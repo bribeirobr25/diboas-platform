@@ -78,7 +78,9 @@ describe('useCalculatorAnalytics', () => {
       for (const amount of ['987,612', '987612', '876,523', '876523'])
         expect(sent.includes(amount), `${name}: ${amount}`).toBe(false);
       const { timestamp: _clock, ...rest } = parameters;
-      expect(JSON.stringify({ ...(call[0] as TrackArg), parameters: rest }), name).not.toMatch(/987|876/);
+      expect(JSON.stringify({ ...(call[0] as TrackArg), parameters: rest }), name).not.toMatch(
+        /987|876/
+      );
     }
   });
 
