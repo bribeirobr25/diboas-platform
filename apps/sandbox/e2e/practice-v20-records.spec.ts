@@ -50,11 +50,17 @@ const V21 = JSON.parse(
 ) as {
   program: [string, string][];
 };
+/** V22 step 20: each pair is [published text, V21 text]; undone first, so the V21 pairs below apply to V21. */
+const V22 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v22.json'), 'utf8')
+) as {
+  program: [string, string][];
+};
 const PRISTINE = undo(
   process.env.P37_PRISTINE_PROGRAM
     ? readFileSync(process.env.P37_PRISTINE_PROGRAM, 'utf8')
     : PROGRAM,
-  [...V21.program, ...P40.program]
+  [...V22.program, ...V21.program, ...P40.program]
 );
 const PAGE0 = undo(PAGE, P40.page);
 const JS206 = undo(
@@ -477,7 +483,9 @@ test('at boot the hint beats the reset screen: newer unreadable data shows the n
   await n.reload();
   await ready(n);
   await expect(n.locator('#newer7')).toBeVisible();
-  await expect(n.locator('#app')).not.toContainText(/Clear local data|only the reset/i);
+  await expect(n.locator('#app')).not.toContainText(
+    /Delete this practice's data|Clear local data|only the reset/i
+  );
   await expect(n.locator('#nav button')).toHaveCount(5);
   // the database cannot be read (limited mode): the app opens from the copy, and only the hint knows it is newer
   const blocked = await context.newPage();
@@ -487,11 +495,13 @@ test('at boot the hint beats the reset screen: newer unreadable data shows the n
   await blocked.goto('/en');
   await ready(blocked);
   await expect(blocked.locator('#newer7')).toBeVisible();
-  await expect(blocked.locator('#app')).not.toContainText(/Clear local data|only the reset/i);
+  await expect(blocked.locator('#app')).not.toContainText(
+    /Delete this practice's data|Clear local data|only the reset/i
+  );
   await blocked.close();
   // the way out: Profile shows the erase, with its own confirmation, and it works (audit A1)
   await n.evaluate(() => go('prefs'));
-  await expect(n.locator('#app')).toContainText('Clear local data');
+  await expect(n.locator('#app')).toContainText("Delete this practice's data");
   await expect(n.locator('#newer7')).toBeVisible();
   await n.evaluate(() => {
     erase18();
