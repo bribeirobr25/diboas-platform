@@ -307,8 +307,46 @@ describe('V23 (step 22) on V22.1', () => {
           lq: 'set',
           al: '9000',
         },
-        4
+        4,
+        true
       ).al
     ).toMatch(/^That's more than is left in this example/);
+  });
+  it('Dot 8244215239 (1): an edit keeping its saved earmark may become over-allocated and is saved as Needs review; a new or changed earmark is refused at entry', () => {
+    const A = core();
+    const saved = rec({
+      a: { q: 'known', v: 2_000_000 },
+      rs: { q: 'none', al: { q: 'yes', v: 300_000 } },
+    });
+    const d = { ...A.fromRec22(saved), a: '13000' };
+    expect(A.check22(d, 4, true).al).toBeUndefined();
+    expect(Object.keys(A.check22(d, 5))).toEqual([]);
+    expect(A.calc22(A.toRec22(d))).toMatchObject({ U: -200_000, needs: true });
+    expect(A.note22ok({ ...saved, ...A.toRec22(d) })).toBe(false);
+    expect(A.check22({ ...d, al: '3500' }, 4, true).al).toMatch(
+      /^That's more than is left in this example/
+    );
+    expect(A.check22({ ...d, base: null }, 4, true).al).toMatch(
+      /^That's more than is left in this example/
+    );
+  });
+
+  it('Dot 8244215239 (2): a replayed first save never confirms an archived or edited row with the same content', async () => {
+    const x = {
+      id: 'x-1',
+      rc: 'got',
+      cur: 'BRL',
+      a: { q: 'known', v: 2_000_000 },
+      mo: { q: 'yes', m: 100_000, n: 12 },
+      rs: { q: 'some', tg: 500_000, held: 200_000, al: { q: 'yes', v: 300_000 } },
+    };
+    for (const row of [rec({ st: 'r', rev: 2 }), rec({ rev: 2 })]) {
+      const A = core([row]);
+      expect(await A.save22(A.add22(x))).toBe('already');
+      expect(A.why()).toBe('changed');
+    }
+    const B = core([rec()]);
+    expect(await B.save22(B.add22(x))).toBe('already');
+    expect(B.why()).toBe('same');
   });
 });

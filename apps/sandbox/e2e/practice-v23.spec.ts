@@ -481,6 +481,37 @@ test('V23 · audits: Discard drops the draft (no reload trap); lost examples off
   expect(await p.evaluate(() => [rec7.lost22, dur22()])).toEqual([false, 'durable']);
 });
 
+test('V23 · Dot 8244215239 (1): an edit that keeps its earmark but lowers the amount saves explicitly as Needs review; the Goals note goes after the save', async ({
+  context,
+}) => {
+  const p = await tab(context);
+  await journey(p, { rq: 'none', tg: '', lq: 'set', al: '3000' });
+  await click(p, "ex22('save')");
+  await settle(p);
+  const id = (await ex1(p))!.list[0].id;
+  expect(await p.evaluate(() => note22())).toContain('You saved a reserve example');
+  await click(p, `ex22('edit','${id}')`);
+  await next(p);
+  await p.locator('#x22-a').fill('13000');
+  await next(p);
+  await next(p);
+  await next(p);
+  expect(await p.evaluate(() => x22.step)).toBe(5);
+  await expect(p.locator('#app')).toContainText('The plan goes beyond the amount in mind.');
+  await expect(p.locator('.x22s')).toContainText('Missing for this plan');
+  await click(p, "ex22('save')");
+  await settle(p);
+  const r = (await ex1(p))!.list[0];
+  expect(r).toMatchObject({
+    rev: 2,
+    a: { q: 'known', v: 1_300_000 },
+    rs: { q: 'none', al: { q: 'yes', v: 300_000 } },
+  });
+  await p.evaluate(() => go('exps'));
+  await expect(p.locator('#app')).toContainText('Needs review');
+  expect(await p.evaluate(() => note22())).toBe('');
+});
+
 test('V23 · the released V22.1 keeps ex1 byte for byte when it saves a goal (older builds keep the new key)', async ({
   context,
 }) => {

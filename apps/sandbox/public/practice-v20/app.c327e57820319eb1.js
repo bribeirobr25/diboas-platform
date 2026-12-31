@@ -748,7 +748,7 @@ const fb22=x=>t22({got:'fbG',exp:'fbE',try:'fbT'}[x.rc])
 const nm22=x=>esc(x.nm||fb22(x))
 const same22=(a,b)=>JSON.stringify(core22(a))===JSON.stringify(core22(b))
 const core22=x=>({nm:x.nm,rc:x.rc,dt:x.dt,cur:x.cur,a:x.a,mo:x.mo,rs:x.rs})
-function add22(x){return (g,rec)=>{why22='';if(masked18){why22='masked';return null}const l=rec.ex1||[],o=l.find(r=>r.id===x.id);if(o){why22=ex22rec(o)&&same22(o,x)?'same':'changed';return null}if(l.length>=100){why22='cap';return null}
+function add22(x){return (g,rec)=>{why22='';if(masked18){why22='masked';return null}const l=rec.ex1||[],o=l.find(r=>r.id===x.id);if(o){why22=ex22rec(o)&&o.rev===1&&o.st==='s'&&same22(o,x)?'same':'changed';return null}if(l.length>=100){why22='cap';return null}
  const now=Date.now(),n={...core22(x),id:x.id,t:'ex',tv:1,rev:1,st:'s',at0:now,at1:now};for(const k of Object.keys(n))if(n[k]===undefined)delete n[k];if(!ex22rec(n)){why22='bad';return null}want22=JSON.stringify(n);return {changes:{ex1:[...l,n]}}}}
 function edit22(id,base,x){return (g,rec)=>{why22='';if(masked18){why22='masked';return null}const l=rec.ex1||[],i=l.findIndex(r=>r.id===id);if(i<0){why22='gone';return null}const o=l[i]
  if(o.rev!==base||!ex22rec(o)||o.st!=='s'||l.filter(r=>r.id===id).length!==1){why22='changed';return null}const n={...o,...core22(x),rev:o.rev+1,at1:Math.max(Date.now(),o.at1)};for(const k of Object.keys(n))if(n[k]===undefined)delete n[k];if(!ex22rec(n)){why22='bad';return null}want22=JSON.stringify(n);const c=l.slice();c[i]=n;return {changes:{ex1:c}}}}
@@ -773,7 +773,7 @@ function words22(res){const m={masked:'',cap:'cap',changed:'changed',gone:'gone'
  return ''}
 // ---- the draft (this tab's memory only) ----
 function blank22(){return {id:'x-'+crypto.randomUUID(),base:null,step:1,rc:'',dt:'',cur:codes.includes(pref.c)?pref.c:local(),aq:'',a:'',mq:'',m:'',n:'',rq:'',tg:'',held:'',lq:'',al:'',nm:'',err:{},dirty:false,L}}
-function fromRec22(x){const fm=v=>v==null?'':amount18(v);return {id:x.id,base:x.rev,step:1,rc:x.rc,dt:x.dt||'',cur:x.cur,aq:x.a.q,a:x.a.q==='unk'?'':fm(x.a.v),mq:x.mo.q,m:x.mo.q==='yes'?fm(x.mo.m):'',n:x.mo.q==='yes'?String(x.mo.n):'',rq:x.rs.q,tg:fm(x.rs.tg),held:fm(x.rs.held),lq:{yes:'set',no:'no',unk:'later'}[x.rs.al.q],al:x.rs.al.q==='yes'?fm(x.rs.al.v):'',nm:x.nm||'',err:{},dirty:false,L}}
+function fromRec22(x){const fm=v=>v==null?'':amount18(v);return {id:x.id,base:x.rev,step:1,rc:x.rc,dt:x.dt||'',cur:x.cur,aq:x.a.q,a:x.a.q==='unk'?'':fm(x.a.v),mq:x.mo.q,m:x.mo.q==='yes'?fm(x.mo.m):'',n:x.mo.q==='yes'?String(x.mo.n):'',rq:x.rs.q,tg:fm(x.rs.tg),held:fm(x.rs.held),lq:{yes:'set',no:'no',unk:'later'}[x.rs.al.q],al:x.rs.al.q==='yes'?fm(x.rs.al.v):'',al0:x.rs.al.q==='yes'?fm(x.rs.al.v):'',nm:x.nm||'',err:{},dirty:false,L}}
 const pa22=(s,c)=>{s=String(s??'').trim();if(!s)return null;const v=parse18(s,c);return Number.isFinite(v)&&v>=0&&v<=MAX10&&(c!=='CLP'||v%100===0)?v:NaN}
 // the record the draft describes (no hidden stale value survives an answer change)
 function toRec22(d){const c=d.cur,A=d.aq==='unk'?{q:'unk'}:{q:d.aq,v:pa22(d.a,c)},M=d.mq==='yes'?{q:'yes',m:pa22(d.m,c),n:/^\d{1,3}$/.test(d.n.trim())?+d.n.trim():NaN}:{q:d.mq}
@@ -783,12 +783,12 @@ function toRec22(d){const c=d.cur,A=d.aq==='unk'?{q:'unk'}:{q:d.aq,v:pa22(d.a,c)
 // answers that do not parse count as unknown for the arithmetic shown while typing (never saved that way)
 const clean22=x=>({...x,a:x.a.q!=='unk'&&!(x.a.v>0)?{q:'unk'}:x.a,mo:x.mo.q==='yes'&&!(x.mo.m>0&&int10(x.mo.n,1,120))?{q:'unk'}:x.mo,rs:{...x.rs,tg:Number.isNaN(x.rs.tg)?undefined:x.rs.tg,held:Number.isNaN(x.rs.held)?undefined:x.rs.held}})
 // the errors of one step (all steps for the summary's save)
-function check22(d,step){const e={},c=d.cur,x=toRec22(d)
+function check22(d,step,entry=false){const e={},c=d.cur,x=toRec22(d),keepAl=d.base!=null&&d.lq==='set'&&d.al===d.al0
  if(step===1){if(!d.rc)e.rc=t22('pick');else if(d.dt&&d.rc!=='try'){if(!okd22(d.dt))e.dt=t22('dtBad');else if(d.rc==='got'&&d.dt>today22())e.dt=t22('dtPast')}}
  if(step===2){if(!d.aq)e.aq=t22('pick');else if(d.aq!=='unk'){const v=x.a.v;if(v==null||v===0)e.a=t22('pos');else if(Number.isNaN(v))e.a=t22('chk')}}
  if(step===3){if(!d.mq)e.mq=t22('pick');else if(d.mq==='yes'){const v=x.mo.m;if(v==null||v===0)e.m=t22('pos');else if(Number.isNaN(v))e.m=t22('chk');if(!int10(x.mo.n,1,120))e.n=t22('mnBad')}}
  if(step===4){if(!d.rq)e.rq=t22('pick');else{for(const k of ['tg','held'])if(Number.isNaN(x.rs[k]))e[k]=t22('chk')
-  if(x.rs.tg===0)e.tg=t22('pos');if(d.rq!=='enough'){if(!d.lq)e.lq=t22('pick');else if(d.lq==='set'){const v=x.rs.al.v;if(v==null||v===0)e.al=t22('pos');else if(Number.isNaN(v))e.al=t22('chk');else{const k=calc22(clean22(x));
+  if(x.rs.tg===0)e.tg=t22('pos');if(d.rq!=='enough'){if(!d.lq)e.lq=t22('pick');else if(d.lq==='set'){const v=x.rs.al.v;if(v==null||v===0)e.al=t22('pos');else if(Number.isNaN(v))e.al=t22('chk');else if(entry&&!keepAl){const k=calc22(clean22(x));
    if(k.room!=null&&v>Math.max(0,k.room)||k.room==null&&k.A!=null&&v>k.A)e.al=f22('overL',{x:fmt10(Math.max(0,k.room??k.A),c)});else if(k.gap!=null&&v>k.gap)e.al=f22('overG',{x:fmt10(k.gap,c)})}}}}}
  if(step===5){const nm=d.nm.trim();if(nm&&(nm.length>60||/[\u0000-\u001f\u007f]/.test(nm)))e.nm=t22('nmBad');for(const s of [1,2,3,4])Object.assign(e,check22(d,s))}
  return e}
@@ -815,7 +815,7 @@ function sum22(x){const k=calc22(x),c=x.cur,f=v=>fmt10(v,c),ab=x.a.q==='est'?t22
  let s='<dl class="x22s"><div><dt>'+t22('sA')+'</dt><dd>'+(k.A==null?t22('sQ'):ab+f(k.A))+'</dd></div><div><dt>'+(x.mo.q==='yes'?x.mo.n===1?t22('sB1'):f22('sB',{n:mo22(x.mo.n)}):t22('sB0'))+'</dt><dd>'+(k.B==null?t22('sQ'):f(k.B))+'</dd></div><div><dt>'+t22('sR')+'</dt><dd>'+(k.R==null?t22('sQ'):f(k.R))+'</dd></div><div><dt>'+(k.U!=null&&k.U<0?t22('sS'):t22('sU'))+'</dt><dd>'+(k.U==null?t22('sQ'):f(Math.abs(k.U)))+'</dd></div></dl>'
  if(k.A==null)s+=note(t22('needA'));else if(k.U!=null&&k.U<0||k.over)s+=note(t22('short'));else if(k.U===0)s+=note(t22('zero'))
  return s+small(t22('note2'))}
-function expl22(){if(!x22)x22=blank22();const d=x22;if(d.L!==L){const now=L;for(const k of ['a','m','tg','held','al']){L=d.L;const v=pa22(d[k],d.cur);L=now;if(v!=null&&!Number.isNaN(v))d[k]=amount18(v)}d.L=L}
+function expl22(){if(!x22)x22=blank22();const d=x22;if(d.L!==L){const now=L;for(const k of ['a','m','tg','held','al','al0']){if(d[k]==null)continue;L=d.L;const v=pa22(d[k],d.cur);L=now;if(v!=null&&!Number.isNaN(v))d[k]=amount18(v)}d.L=L}
  let s=b(t22('prev'),"ex22('prev')",'text').replace('<button','<button id="x22-prev"'+(d.step===1?' hidden':''))+title(t22('title'))
  if(d.step<5)return s+'<small id="x22-step">'+f22('step',{i:d.step})+'</small>'+step22()+wide(t22('next'),"ex22('next')")
  const x=toRec22(d),bad=Object.keys(check22(d,5)).filter(k=>k!=='nm').length
@@ -837,7 +837,7 @@ async function ex22(op,a,b2){if(op!=='f'&&op!=='pick')msg22v=''
  if(op==='cur'){if(!x22)return;if(a===x22.cur)return;const had=['a','m','tg','held','al'].some(k=>x22[k].trim());if(!had){x22.cur=a;x22.dirty=true;return render(false)}
   const sel=$('x22-cur');if(sel)sel.value=x22.cur
   return modal151(t22('curT'),t22('curB'),t22('curY'),()=>{x22.cur=a;for(const k of ['a','m','tg','held','al'])x22[k]='';x22.dirty=true;render(false)})}
- if(op==='next'){const e=check22(x22,x22.step);x22.err=e;if(Object.keys(e).length){render(false);const f=Object.keys(e)[0];return ($('x22-'+f)||$('x22-'+f+'-'+(f==='rc'?'got':f==='aq'?'known':f==='mq'?'yes':f==='rq'?'none':'set')))?.focus()}x22.step=Math.min(5,x22.step+1);render(false);return focus22('x22-h')}
+ if(op==='next'){const e=check22(x22,x22.step,true);x22.err=e;if(Object.keys(e).length){render(false);const f=Object.keys(e)[0];return ($('x22-'+f)||$('x22-'+f+'-'+(f==='rc'?'got':f==='aq'?'known':f==='mq'?'yes':f==='rq'?'none':'set')))?.focus()}x22.step=Math.min(5,x22.step+1);render(false);return focus22('x22-h')}
  if(op==='prev'){x22.err={};x22.step=Math.max(1,x22.step-1);render(false);return focus22('x22-h')}
  if(op==='goto'){x22.err={};x22.step=a;render(false);return focus22('x22-h')}
  if(op==='finish'){x22.dirty=false;x22=null;return go('exps')}
