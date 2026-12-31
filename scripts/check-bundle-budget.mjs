@@ -173,7 +173,9 @@ const BUDGETS = {
   // LOWERED 2026-12-24: 71 files without the catalogue chunks. 80 leaves room for a few real ones.
   // Recalibrated 2026-12-25 (docs #415; was 80, hit 81): one file per calculator opened in place.
   // And again the same day (was 86, hit 86): the two history calculators, and the copies named above.
-  maxAssetCount: 90,
+  // Recalibrated 2026-12-31 (plan L29 B3; was 90, CI hit 91): calculator 12 opened in place in talk D, one file per
+  // calculator opened in place as on 2026-12-25. No new library; peak and total JS caps unchanged. 94 leaves ~3%.
+  maxAssetCount: 94,
 };
 
 if (!fs.existsSync(CHUNKS_DIR)) {

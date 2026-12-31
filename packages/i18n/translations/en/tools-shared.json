@@ -109,7 +109,8 @@
       "budget-example": "Try a budget example",
       "currency-depreciation": "Try: Currency Depreciation",
       "inflation-impact": "Try: Inflation Impact",
-      "asset-history": "Try: Asset History"
+      "asset-history": "Try: Asset History",
+      "payment-paths": "Shall we compare the payments?"
     },
     "lead": "Explore an example without leaving this page. These are the tool's own starting numbers; use invented ones if you like.",
     "close": "Close calculator",

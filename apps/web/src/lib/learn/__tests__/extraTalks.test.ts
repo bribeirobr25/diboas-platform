@@ -302,19 +302,33 @@ describe.each(SUPPORTED_LOCALES)('talks C and D in %s (plan L30)', (locale) => {
     const talk6 = read(locale, 'learn-clearing-debt').beat3.intro[1] as string;
     const sentence = talk6.slice(0, talk6.indexOf('.') + 1);
     expect(d.beat3.introNoTool.at(-1)).toBe(sentence);
+    expect(d.beat3.intro.at(-1)).toBe(sentence);
   });
 
-  it('should ship D without any text of calculator 12 while it is not live, not even unshown', () => {
-    expect(LESSONS[D].blocks.beat3Tool).toBe('none');
-    // Not in the shown paragraphs and not anywhere in the catalogue: Next sends a talk's texts to the browser, so a
-    // kept-but-unshown sentence was still in the page source (live check of #1207). It ships with the tool.
-    expect(d.beat3.intro).toBeUndefined();
-    expect(JSON.stringify(d)).not.toMatch(
+  it('should open calculator 12 in D now that its page is live, with its own tool sentence (plan L29 B3)', () => {
+    expect(LESSONS[D].blocks.beat3Tool).toBe('payment-paths');
+    // L30 v3's approved tool sentence, back once the tool is live (removed from the catalogue by #1208 until then).
+    expect(d.beat3.intro).toHaveLength(d.beat3.introNoTool.length);
+    expect(d.beat3.intro[1]).toMatch(
       /comparison tool|ferramenta de comparação|herramienta de comparación|Vergleichsrechner/i
     );
-    // The tagline and the reflective question stay without a tool (Dot, L30 section 7).
+    // Only the tool sentence differs from the paper fallback: the same opening and the same no-lending line.
+    expect(d.beat3.intro[0]).toBe(d.beat3.introNoTool[0]);
+    expect(d.beat3.intro.at(-1)).toBe(d.beat3.introNoTool.at(-1));
     expect(d.beat3.toolTagline.length).toBeGreaterThan(10);
     expect(d.beat3.afterTool.length).toBeGreaterThan(10);
+  });
+
+  it('should give Talk 6 one quiet link to calculator 12 after its budget example, and no second panel', () => {
+    const talk6 = Object.values(LESSONS).find((l) => l.id === 'clearing-debt')!;
+    expect(talk6.blocks.beat3Tool).toBe('budget-example');
+    expect(talk6.blocks.relatedTool).toBe('payment-paths');
+    expect(
+      Object.values(LESSONS)
+        .filter((l) => l.blocks.relatedTool)
+        .map((l) => l.id)
+    ).toEqual(['clearing-debt']);
+    expect(read(locale, 'learn-clearing-debt').beat3.relatedToolLink.length).toBeGreaterThan(10);
   });
 
   it('should link C to the live Emergency Fund page, with a fallback for when the link is unavailable', () => {

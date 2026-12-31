@@ -18,14 +18,15 @@ export type PanelTool =
   | 'budget-example'
   | 'currency-depreciation'
   | 'inflation-impact'
-  | 'asset-history';
+  | 'asset-history'
+  | 'payment-paths';
 
 /** The year of a history story, or the several cases it tells. */
 export type NotCalculated = number | 'cases';
 
 interface Panel {
   /** The tool page behind it. */
-  href: `/tools/${CompoundToolKey | 'money-jobs' | 'currency-depreciation' | 'inflation-impact' | 'asset-history'}`;
+  href: `/tools/${CompoundToolKey | 'money-jobs' | 'currency-depreciation' | 'inflation-impact' | 'asset-history' | 'payment-paths'}`;
   /** The texts and text blocks its words come from: only these go to the browser. */
   texts: readonly string[];
   /** The calculator reads rates: its page brings them along. */
@@ -126,6 +127,25 @@ const ASSET_HISTORY_TEXTS = [
   ].map((key) => `tools-asset-history.${key}`),
 ];
 
+/** Calculator 12 in talk D (plan L29 B3): the page's own form and results, and its disclaimer; not its SEO or hero. */
+const PAYMENT_PATHS_TEXTS = [
+  ...PANEL_TEXTS,
+  'tools-shared.inputs.amountInvalid',
+  ...[
+    'disclaimer',
+    'mode',
+    'input',
+    'funding',
+    'details',
+    'debt',
+    'output',
+    'difference',
+    'errors',
+    'currency',
+    'action',
+  ].map((key) => `tools-payment-paths.${key}`),
+];
+
 export const PANELS: Readonly<Record<PanelTool, Panel>> = {
   'compound-lesson': {
     href: '/tools/compound-interest',
@@ -154,6 +174,11 @@ export const PANELS: Readonly<Record<PanelTool, Panel>> = {
   'asset-history': {
     href: '/tools/asset-history',
     texts: ASSET_HISTORY_TEXTS,
+    needsMarketData: false,
+  },
+  'payment-paths': {
+    href: '/tools/payment-paths',
+    texts: PAYMENT_PATHS_TEXTS,
     needsMarketData: false,
   },
 };

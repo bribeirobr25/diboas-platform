@@ -19,11 +19,10 @@ export default async function PaymentPathsToolPage({ params }: LocalePageProps) 
   const locale = localeParam as SupportedLocale;
   if (!isValidLocale(locale)) notFound();
 
-  const pageMessages = await loadPageNamespaces(locale, [
-    'tools-payment-paths',
-    'tools-shared',
-    'landing-b2c',
-  ]);
+  // The shared disclaimer describes projections and US-dollar scenarios, not this tool: it is neither shown here nor
+  // sent to the browser with the page's texts (live check of #1205: it was in the page source, unseen).
+  const { 'tools-shared.disclaimer': _otherToolsDisclaimer, ...pageMessages } =
+    await loadPageNamespaces(locale, ['tools-payment-paths', 'tools-shared', 'landing-b2c']);
 
   const structuredData = buildToolStructuredData({
     toolKey: 'payment-paths',

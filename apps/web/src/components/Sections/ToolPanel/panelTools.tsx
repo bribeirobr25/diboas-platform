@@ -74,4 +74,20 @@ export const PANEL_TOOLS: Readonly<Record<PanelTool, LoadPanelTool>> = {
   'asset-history': async () =>
     (await import('@/components/Sections/AssetHistoryCalculator/AssetHistoryContextual'))
       .AssetHistoryContextual,
+  // Calculator 12 in talk D (plan L29 B3): the same renderer and engine as its page, without analytics, and with its
+  // own disclaimer, which on the page stands outside the calculator.
+  'payment-paths': async () => {
+    const { PaymentPathsCalculator } = await import('@/components/Sections/PaymentPathsCalculator');
+    return function PaymentPathsPanel() {
+      const intl = useTranslation();
+      return (
+        <>
+          <PaymentPathsCalculator enableAnalytics={false} />
+          <p className={styles.note}>
+            {intl.formatMessage({ id: 'tools-payment-paths.disclaimer' })}
+          </p>
+        </>
+      );
+    };
+  },
 };
