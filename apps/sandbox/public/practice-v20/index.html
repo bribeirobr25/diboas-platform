@@ -115,7 +115,9 @@ input[aria-invalid=true] { border-color: #9a321f; }
   .hero .row>div b { overflow-wrap: anywhere; }
 }
 @media (min-width: 761px) {
-  .shell, main { max-width: 1240px; padding-inline: 24px; }
+  .shell { max-width: 1240px; padding-inline: 24px; }
+  main { max-width: 820px; padding-inline: 24px; }
+  main:has(>.home4,>.split,>.journey,>#editor,>#matches,>.cmps22) { max-width: 1240px; }
   main:has(#nickname) { max-width: 760px; }
   .hero { padding: 24px 28px; }
   .hero strong { font-size: clamp(2rem, 3.1vw, 2.7rem); }
@@ -129,7 +131,7 @@ input[aria-invalid=true] { border-color: #9a321f; }
   #app .grid { gap: 14px; }
   #app #matches>.grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #app .cmps22 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--practice-gap); align-items: start; }
-  #app .cmps22:has(>.cmp22~.cmp22~.cmp22):not(:has(>.cmp22~.cmp22~.cmp22~.cmp22)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #app .cmps22:where(:has(>.cmp22~.cmp22~.cmp22):not(:has(>.cmp22~.cmp22~.cmp22~.cmp22))) { grid-template-columns: repeat(3,minmax(0,1fr)); }
   #app .cmps22>.cap22 { grid-column: 1/-1; }
   #app .cmp22 { border: 1px solid var(--practice-border); border-radius: var(--practice-radius-card); padding: 14px; min-width: 0; }
   #app .cmp22+.cmp22 { border-top: 1px solid var(--practice-border); }
@@ -138,7 +140,7 @@ input[aria-invalid=true] { border-color: #9a321f; }
   #app #strip22 button { max-width: 1192px; }
 }
 @media (max-width: 1024px) {
-  #app .cmps22:has(>.cmp22~.cmp22~.cmp22):not(:has(>.cmp22~.cmp22~.cmp22~.cmp22)) { grid-template-columns: 1fr; }
+  #app .cmps22:where(:has(>.cmp22~.cmp22~.cmp22):not(:has(>.cmp22~.cmp22~.cmp22~.cmp22))) { grid-template-columns: 1fr; }
 }
 .large21 #app .cmps22, .big21 #app .cmps22 { grid-template-columns: 1fr; }
 @media (forced-colors: active) {
