@@ -1,6 +1,10 @@
 # Practice V24 — visual-shell refresh
 
-**Status:** implementation draft; not released. V23.1 is the behavioral baseline. This increment is a visual and accessibility refresh only, separate from later functional proposals.
+**Status:** visual plan approved for implementation; draft and not released. V23.1 is the behavioral baseline. This increment is a visual and accessibility refresh only, separate from later functional proposals.
+
+## Approved visual direction
+
+Mobile-first, desktop-friendly. Preserve the existing bottom navigation on mobile and desktop. No sidebar in either layout; use the available width for readable, responsive content rather than adding navigation or features.
 
 ## Invariants
 
@@ -10,7 +14,7 @@
 
 ## Mandatory plan gate
 
-Complete a detailed implementation plan, run synthetic plan-risk simulations with representative states and negative controls, correct findings, and obtain independent plan review. Present the amended plan and evidence for Founder approval. **No operative implementation (including CSS/HTML changes) may begin before this approval.** Synthetic tests operate only in an isolated non-production context.
+Complete a detailed implementation plan, run synthetic plan-risk simulations with representative states and negative controls, correct findings, and obtain independent plan review. The amended plan and evidence were independently reviewed and approved on 1 January 2027 for implementation of the visual scope only. Candidate validation and release review remain mandatory. Synthetic tests operate only in an isolated non-production context.
 
 ## Implementation and verification sequence (after plan approval)
 
