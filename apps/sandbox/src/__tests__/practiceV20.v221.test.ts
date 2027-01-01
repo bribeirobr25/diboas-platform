@@ -22,6 +22,9 @@ const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'ut
   page: [string, string][];
   program: [string, string][];
 };
+const V24 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v24.json'), 'utf8')) as {
+  page: [string, string][];
+};
 /** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
 const V231 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v231.json'), 'utf8')) as {
   page: [string, string][];
@@ -41,7 +44,7 @@ describe('V22.1 (step 21) on V22', () => {
     );
     expect(
       sha(
-        undo(page, [...V231.page, ...V23.page, ...V221.page]).replace(
+        undo(page, [...V24.page, ...V231.page, ...V23.page, ...V221.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.d368627d77b00dd3.js'
         )
