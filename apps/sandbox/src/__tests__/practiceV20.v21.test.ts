@@ -34,6 +34,10 @@ const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'ut
   program: [string, string][];
 };
 /** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V24 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v24.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const V231 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v231.json'), 'utf8')) as {
   page: [string, string][];
   program: [string, string][];
@@ -51,11 +55,17 @@ const lines = (p: string) =>
     .join('\n');
 /** V21's own code (V22 undone): the V21 pins below hold for the program V21 published. */
 const code = lines(
-  undo(program, [...V231.program, ...V23.program, ...V221.program, ...V22.program])
+  undo(program, [...V24.program, ...V231.program, ...V23.program, ...V221.program, ...V22.program])
 );
 const code2010 = lines(
   undo(
-    undo(program, [...V231.program, ...V23.program, ...V221.program, ...V22.program]),
+    undo(program, [
+      ...V24.program,
+      ...V231.program,
+      ...V23.program,
+      ...V221.program,
+      ...V22.program,
+    ]),
     V21.program
   )
 );
@@ -135,14 +145,20 @@ describe('V21 (step 19) on V20.10', () => {
     expect(
       sha(
         undo(
-          undo(program, [...V231.program, ...V23.program, ...V221.program, ...V22.program]),
+          undo(program, [
+            ...V24.program,
+            ...V231.program,
+            ...V23.program,
+            ...V221.program,
+            ...V22.program,
+          ]),
           V21.program
         )
       )
     ).toBe(V21.v2010.program);
     expect(
       sha(
-        undo(page, [...V231.page, ...V23.page, ...V221.page, ...V21.page]).replace(
+        undo(page, [...V24.page, ...V231.page, ...V23.page, ...V221.page, ...V21.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.cdbd371b2a0b6fc5.js'
         )

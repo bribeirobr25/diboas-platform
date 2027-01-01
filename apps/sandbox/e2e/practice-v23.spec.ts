@@ -21,6 +21,12 @@ const V23 = JSON.parse(
   program: [string, string][];
 };
 /** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V24 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v24.json'), 'utf8')
+) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const V231 = JSON.parse(
   readFileSync(join(__dirname, '../src/__tests__/practiceV20.v231.json'), 'utf8')
 ) as {
@@ -33,8 +39,9 @@ const undo = (text: string, pairs: [string, string][]) =>
     return p.replace(now, () => was);
   }, text);
 const N221 = 'app.7e7124ce26e49c7b.js';
-const JS221 = undo(PROGRAM, [...V231.program, ...V23.program]);
+const JS221 = undo(PROGRAM, [...V24.program, ...V231.program, ...V23.program]);
 const HTML221 = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N221}`), [
+  ...V24.page,
   ...V231.page,
   ...V23.page,
 ]);
