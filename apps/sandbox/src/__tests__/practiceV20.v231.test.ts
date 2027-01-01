@@ -16,6 +16,10 @@ const DIR = join(__dirname, '../../public/practice-v20');
 const APP = readdirSync(DIR).find((f) => /^app\.[0-9a-f]{16}\.js$/.test(f)) ?? '';
 const program = readFileSync(join(DIR, APP), 'utf8');
 const page = readFileSync(join(DIR, 'index.html'), 'utf8');
+const V24 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v24.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const V231 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v231.json'), 'utf8')) as {
   v23: { program: string; page: string };
   page: [string, string][];
@@ -27,7 +31,7 @@ const undo = (text: string, pairs: [string, string][]) =>
     expect(p.split(now).length - 1, was.slice(0, 60)).toBe(1);
     return p.replace(now, () => was);
   }, text);
-const V23_PROGRAM = undo(program, V231.program);
+const V23_PROGRAM = undo(program, [...V24.program, ...V231.program]);
 
 /** replace7 of a program, run outside the page against a stub history (the browser's refusal can be switched on). */
 function harness(code: string) {
@@ -72,7 +76,7 @@ describe('V23.1 (step 23) on V23', () => {
     expect(sha(V23_PROGRAM)).toBe(V231.v23.program);
     expect(
       sha(
-        undo(page, V231.page).replace(
+        undo(page, [...V24.page, ...V231.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.c327e57820319eb1.js'
         )

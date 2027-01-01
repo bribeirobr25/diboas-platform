@@ -28,6 +28,10 @@ const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'ut
   program: [string, string][];
 };
 /** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V24 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v24.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const V231 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v231.json'), 'utf8')) as {
   page: [string, string][];
   program: [string, string][];
@@ -44,8 +48,14 @@ const lines = (p: string) =>
     .filter((l) => l.length < 50_000)
     .join('\n');
 /** V22.1's own code (V23 undone): V22's pins hold for the program V22 and V22.1 published. */
-const code = lines(undo(program, [...V231.program, ...V23.program]));
-const v21 = undo(program, [...V231.program, ...V23.program, ...V221.program, ...V22.program]);
+const code = lines(undo(program, [...V24.program, ...V231.program, ...V23.program]));
+const v21 = undo(program, [
+  ...V24.program,
+  ...V231.program,
+  ...V23.program,
+  ...V221.program,
+  ...V22.program,
+]);
 const code21 = lines(v21);
 const fnOf = (c: string, name: string) => {
   const i = c.indexOf(`function ${name}(`);
@@ -61,7 +71,7 @@ describe('V22 (step 20) on V21', () => {
     expect(sha(v21)).toBe(V22.v21.program);
     expect(
       sha(
-        undo(page, [...V231.page, ...V23.page, ...V221.page, ...V22.page]).replace(
+        undo(page, [...V24.page, ...V231.page, ...V23.page, ...V221.page, ...V22.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.f22425a2d39bb71a.js'
         )
@@ -74,7 +84,7 @@ describe('V22 (step 20) on V21', () => {
   });
 
   it('should carry build 212, never raise the newer-build marker and add exactly one action: read20', () => {
-    const p221 = undo(program, [...V231.program, ...V23.program]);
+    const p221 = undo(program, [...V24.program, ...V231.program, ...V23.program]);
     expect(code).toContain("const build7=212,need7k=space+'need7'");
     expect(code).not.toMatch(/put\([^)]*,\s*'need'\)/);
     const listed = (src: string) => {

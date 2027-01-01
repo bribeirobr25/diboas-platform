@@ -23,6 +23,10 @@ const V23 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v23.json'), 'ut
   program: [string, string][];
 };
 /** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V24 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v24.json'), 'utf8')) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const V231 = JSON.parse(readFileSync(join(__dirname, 'practiceV20.v231.json'), 'utf8')) as {
   page: [string, string][];
   program: [string, string][];
@@ -36,12 +40,12 @@ const undo = (text: string, pairs: [string, string][]) =>
 
 describe('V22.1 (step 21) on V22', () => {
   it('step 21 undoes to the released V22 byte for byte (program and page)', () => {
-    expect(sha(undo(program, [...V231.program, ...V23.program, ...V221.program]))).toBe(
-      V221.v22.program
-    );
+    expect(
+      sha(undo(program, [...V24.program, ...V231.program, ...V23.program, ...V221.program]))
+    ).toBe(V221.v22.program);
     expect(
       sha(
-        undo(page, [...V231.page, ...V23.page, ...V221.page]).replace(
+        undo(page, [...V24.page, ...V231.page, ...V23.page, ...V221.page]).replace(
           `/practice-v20/${APP}`,
           '/practice-v20/app.d368627d77b00dd3.js'
         )
@@ -60,7 +64,7 @@ describe('V22.1 (step 21) on V22', () => {
   });
 
   it('should keep build 212 and render the four shortcuts as plain rows (no chip), nothing else using row20', () => {
-    const p221 = undo(program, [...V231.program, ...V23.program]);
+    const p221 = undo(program, [...V24.program, ...V231.program, ...V23.program]);
     expect(p221).toContain('const build7=212,');
     expect(p221).toContain(
       'row20=(name,desc,act)=>b(`<span>${name}${small(desc)}</span><span class="arrow" aria-hidden="true">›</span>`,act,\'item\')'

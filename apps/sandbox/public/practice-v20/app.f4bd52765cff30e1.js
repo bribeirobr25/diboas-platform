@@ -140,6 +140,7 @@ function clearance151(){
  let h=$('nav').getBoundingClientRect().height
  const bar=$('strip22')?.offsetHeight||0
  document.documentElement.style.setProperty('--nav22',h+'px');document.documentElement.style.setProperty('--floor',Math.ceil(h+18+bar)+'px')
+ scheduleNumeric24()
 }
 new ResizeObserver(clearance151).observe($('nav'))
 document.addEventListener('focusin',()=>requestAnimationFrame(()=>{
@@ -3436,6 +3437,107 @@ narrow20.addEventListener('change',()=>{const p=document.querySelector('.outside
  p.outerHTML=snapshot18();if(narrow20.matches)$('more22').open=more22
  if(inside)(narrow20.matches&&(at<0||!more22)?document.querySelector('#more22>summary'):document.querySelectorAll('.outside18 .filters button')[Math.max(0,at)]).focus({preventScroll:true})})
 const routes={archive:archive4,home:()=>overview(),goals:()=>overview(true),goal:goalPage21,guide:guidePage,results:resultsPage,monthly:monthlyView,form:setup,catalog:catalog18,group:()=>back()+contextHeading(lab(R.k))+searchBox(true),asset:asset18,prefs:profile18,compare:compare18,history18,wealth:wealth18,challenges:chHome5,chset:chSet5,chrun:chRun5,chsum:chSum5,opps:opps10,exps:exps22,expl:expl22,exp:exp22}
+// Presentation-only grouping of existing contiguous DOM nodes; no route, value, or control changes.
+// Only overflowing numeric tokens gain a keyboard target (WebKit does not auto-focus scroll spans).
+function numericKey24(event){
+ const node=event.currentTarget
+ if(document.activeElement!==node||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight'].includes(event.key))return
+ const max=node.scrollWidth-node.clientWidth
+ if(max<=1)return
+ const from=node.scrollLeft,next=Math.max(0,Math.min(max,from+(event.key==='ArrowRight'?40:-40)))
+ if(next===from)return
+ node.scrollLeft=next
+ if(node.scrollLeft!==from)event.preventDefault()
+}
+function numericFocus24(e){
+ if(e.scrollWidth>e.clientWidth+1)e.tabIndex=0
+ else e.removeAttribute('tabindex')
+}
+let numericTimer24=0
+function scheduleNumeric24(){
+ if(numericTimer24)return
+ numericTimer24=setTimeout(()=>{
+  numericTimer24=0
+  document.querySelectorAll('#app .p-number').forEach(numericFocus24)
+ },0)
+}
+addEventListener('resize',scheduleNumeric24,{passive:true})
+window.visualViewport?.addEventListener('resize',scheduleNumeric24,{passive:true})
+// Some WebKit configurations miss ResizeObserver and animation-frame delivery after root text-size changes.
+// Coalesce events into one bounded timer; measuring scrollWidth forces current layout.
+// Observe only the root's font/style-class setting, never the application subtree.
+new MutationObserver(scheduleNumeric24).observe(document.documentElement,{attributes:true,attributeFilter:['style','class']})
+const observer24=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(({target})=>numericFocus24(target))):null
+function present24(route){
+ observer24?.disconnect()
+ const app=$('app')
+ for(const cl of [...app.classList])if(cl.startsWith('p-route-'))app.classList.remove(cl)
+ app.classList.add('p-route-'+route)
+ const wrap=(els,cl)=>{
+  if(!els.length||els.some((e,i)=>!e||(i&&els[i-1].nextElementSibling!==e)))return
+  const d=document.createElement('div');d.className=cl;els[0].before(d);for(const e of els)d.append(e)
+ }
+ const amount=(node,currency=false)=>{
+  if(!node)return
+  const text=node.textContent, suffix=' '+credits4()
+  // Cash uses this exact localized suffix. Currency and masks stay one complete token, with no reformatting.
+  const split=text.endsWith(suffix),number=document.createElement('span')
+  number.className='p-number';number.textContent=split?text.slice(0,-suffix.length):text
+  node.replaceChildren(number)
+  if(split){const unit=document.createElement('span');unit.className='p-unit';unit.textContent=suffix.slice(1);node.append(document.createTextNode(' '),unit)}
+  else if(currency){
+   // Keep original Intl text exactly; currency affixes may wrap, decimal/grouped digits never break.
+   const digits=[...text.matchAll(/\p{Nd}/gu)]
+   if(digits.length){
+    const first=digits[0].index,last=digits[digits.length-1].index+digits[digits.length-1][0].length
+    const token=s=>{const e=document.createElement('span');e.className='p-currency';e.textContent=s;return e}
+    if(first)node.insertBefore(token(text.slice(0,first)),number)
+    number.textContent=text.slice(first,last)
+    if(last<text.length)number.after(token(text.slice(last)))
+   }
+  }
+  number.addEventListener('keydown',numericKey24)
+  observer24?.observe(number)
+  numericFocus24(number)
+ }
+ if(route==='home')amount(app.querySelector('.hero>strong'))
+ if(route==='goals'){
+  const s=app.querySelectorAll('.split>section')
+  s[0]?.classList.add('p-goal-active');s[1]?.classList.add('p-goal-available')
+ }
+ if(route==='form'){
+  const sheet=app.querySelector('#editor .journey>section>.box')
+  if(sheet){
+   sheet.classList.add('p-form-sheet')
+   const lab=id=>$(id)?.closest('label')
+   // Only the ordinary-goal editor has exactly these adjacent, unconditional controls.
+   if($('label')){
+    wrap([lab('label')],'p-form-panel')
+    wrap([lab('amount')],'p-form-panel p-form-amount')
+    const f=$('assembly')?.querySelector(':scope>fieldset')
+    if(f)wrap([f],'p-form-panel p-form-date')
+    wrap([lab('m'),lab('p')],'p-form-panel p-form-two')
+   }
+  }
+ }
+ if(route==='challenges'){
+  const s=app.querySelector('.split'),c=$('c6a')
+  s?.firstElementChild?.classList.add('p-challenge-active');c?.classList.add('p-challenge-available')
+  $('c5h')?.classList.add('p-challenge-history')
+  if(c)for(const heading of c.querySelectorAll(':scope>h3')){
+   const nodes=[]
+   for(let e=heading.nextElementSibling;e&&e.classList.contains('item');e=e.nextElementSibling)nodes.push(e)
+   wrap(nodes,'p-challenge-lane')
+  }
+ }
+ if(route==='catalog'){
+  const nodes=[...app.children].filter(e=>e.matches('.filters,label:has(#group18),.hint21,.search'))
+  let run=[]
+  for(const n of nodes){if(run.length&&run[run.length-1].nextElementSibling!==n){wrap(run,'p-toolbar');run=[]}run.push(n)}
+  wrap(run,'p-toolbar')
+ }
+ if(route==='compare')for(const b of app.querySelectorAll('.cmp22 .top22>span b'))amount(b,true)
+}
 function render(top=true,first=false){
  if(masked18)for(const e of mem7.values())delete e.val
  if(once5&&(R.s!=='chrun'||R.run!==once5.run))once5=null
@@ -3455,6 +3557,7 @@ function render(top=true,first=false){
  else if(R.s==='asset')content='<section class="asset5">'+content+'</section>'
  const keep=kept22(top)
  $('app').innerHTML=content
+ present24(R.s)
  document.querySelectorAll('#app details').forEach(d=>{if(keep.includes(fold22(d)))d.open=true})
  ax5()
   let navNames=[home(),t('Metas|Goals|Metas|Ziele'),chT5(),catalog(),wealthLabel()],shy5=s=>({Challenges:'Chal\u00adlenges',Catalogue:'Cata\u00adlogue','Catálogo':'Catá\u00adlogo',Katalog:'Kata\u00adlog','Patrimônio':'Patri\u00admônio',Patrimonio:'Patri\u00admonio','Vermögen':'Ver\u00admögen',Desafios:'Desa\u00adfios'})[s]||s,navPaths5=[navIcon22[0],navIcon22[1],'M3 20h5v-5h5v-5h5V5h3',navIcon22[2],navIcon22[3]]
