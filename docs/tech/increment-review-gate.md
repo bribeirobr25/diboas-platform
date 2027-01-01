@@ -68,6 +68,8 @@ Two riders that are also not judgement calls:
 Cite the row that matches; mark the rest N/A. Completeness is achieved by routing, not by running 27
 documents against every typo fix.
 
+`practice-v24-visual-shell-plan.md` is a scoped delivery record, not a normative authority or an additional gate. Its rendered-surface work follows the existing routing below and all applicable quality gates.
+
 | If the change touches…                         | Authorities that apply                                                                                                        |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Any code at all                                | `coding-standards.md` (the 12 principles) · `engineering-gates.md`                                                            |
