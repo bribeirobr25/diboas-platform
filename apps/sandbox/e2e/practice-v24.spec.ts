@@ -57,7 +57,7 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
           document.documentElement.style.fontSize = value + 'px';
         }, px);
     };
-    for (const width of [1024, 1025, 1440, 1920]) {
+    for (const width of [320, 768, 1024, 1025, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await size(16);
       await expect.poll(columnCount).toBe(width > 1024 ? 3 : 1);
@@ -119,10 +119,10 @@ test('visual shell: two choices and a four-card goal-context comparison respect 
       .evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
   const check = async (n: number) => {
     await expect(page.locator('.cmps22 > .cmp22')).toHaveCount(n);
-    for (const w of [1024, 1025, 1440, 1920]) {
+    for (const w of [320, 768, 1024, 1025, 1440, 1920]) {
       await page.setViewportSize({ width: w, height: 900 });
       await size(16);
-      await expect.poll(cols).toBe(2);
+      await expect.poll(cols).toBe(w === 320 ? 1 : 2);
       for (const px of [32, 48]) {
         await size(px);
         await expect(page.locator('html')).toHaveClass(/big21/);
