@@ -8,7 +8,11 @@
 - Prefer shared CSS and design tokens, with minimal semantic HTML changes only where required for responsive layouts or accessibility. Do not fork styles per screen or introduce new dependencies without a demonstrated need. Preserve existing controls, focus, keyboard and screen-reader behavior; no cosmetic replacement may conceal an action, warning or state.
 - Scope every Practice screen and responsive state, using the existing source and runtime as the authority. Candidate visual examples are direction, not a feature specification. Keep the existing app and release deployable while the draft is evaluated.
 
-## Implementation and verification sequence
+## Mandatory plan gate
+
+Complete a detailed implementation plan, run synthetic plan-risk simulations with representative states and negative controls, correct findings, and obtain independent plan review. Present the amended plan and evidence for Founder approval. **No operative implementation (including CSS/HTML changes) may begin before this approval.** Synthetic tests operate only in an isolated non-production context.
+
+## Implementation and verification sequence (after plan approval)
 
 1. Pin and run the actual current baseline; enumerate the screens, routes, state transitions and controls before modifying styles. Record current visual snapshots and exact behavior fixtures.
 2. Define a coherent, responsive visual system and implement progressively; establish a consistent desktop/mobile hierarchy without changing the route, action, state or data contracts. Review empty/populated/loading/error and long translated/numeric cases.
