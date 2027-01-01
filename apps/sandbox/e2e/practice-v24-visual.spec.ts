@@ -126,6 +126,21 @@ test('Practice · comparison currency stays intact and an exceptionally wide num
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
   await expect(page.locator('#nav button')).toHaveCount(5);
 
+  // Hosted Linux Chrome and wide fallback fonts can be broader than the local system font.
+  // Keep the same actual sample values intact and fully visible at the enlarged text setting.
+  const wideFont = await page.addStyleTag({
+    content:
+      'body,nav,#nav button,dialog{font-family:Verdana,"DejaVu Sans","Bitstream Vera Sans",sans-serif!important;letter-spacing:.04em!important}',
+  });
+  await expect
+    .poll(async () => (await amounts()).every((a) => a.rows === 1 && a.scroll <= a.width + 1))
+    .toBe(true);
+  const wideAmounts = await amounts();
+  expect(wideAmounts.map((a) => a.amount)).toEqual(normal.map((a) => a.amount));
+  expect(wideAmounts.every((a) => a.tabIndex === -1)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+  await wideFont.evaluate((node) => (node as HTMLElement).remove());
+
   // Stress only the rendered numeric token with a much wider synthetic string. Financial state is untouched.
   const first = numbers.first();
   await first.evaluate((node) => {

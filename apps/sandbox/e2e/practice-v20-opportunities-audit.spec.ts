@@ -57,6 +57,12 @@ const V23 = JSON.parse(
   program: [string, string][];
 };
 /** V23.1 step 23 (plan P44): each pair is [published text, V23 text]; undone before V23's own pairs. */
+const V24 = JSON.parse(
+  readFileSync(join(__dirname, '../src/__tests__/practiceV20.v24.json'), 'utf8')
+) as {
+  page: [string, string][];
+  program: [string, string][];
+};
 const V231 = JSON.parse(
   readFileSync(join(__dirname, '../src/__tests__/practiceV20.v231.json'), 'utf8')
 ) as {
@@ -82,6 +88,7 @@ const PRISTINE = process.env.P40_PRISTINE_PROGRAM
 const JS = {} as Record<B, string>;
 const HTML = {} as Record<B, string>;
 JS[2091] = undo(PRISTINE, [
+  ...V24.program,
   ...V231.program,
   ...V23.program,
   ...V221.program,
@@ -90,6 +97,7 @@ JS[2091] = undo(PRISTINE, [
   ...P40.program,
 ]);
 HTML[2091] = undo(PAGE.replace(`/practice-v20/${APP}`, `/practice-v20/${N[2091]}`), [
+  ...V24.page,
   ...V231.page,
   ...V23.page,
   ...V221.page,

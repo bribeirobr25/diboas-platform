@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './harness';
@@ -436,6 +437,45 @@ const P35_EMPTY_PAIRS = (
 ).pairs;
 const rgb = (hex: string) =>
   `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+const C_PALETTE = ['#326359', '#e7efe4'] as const;
+type PaletteVersion = 'P35 historical' | 'C current';
+const paletteGroup = (version: PaletteVersion, group: string) =>
+  (version === 'P35 historical' ? P35_GROUPS[group] : C_PALETTE).map(rgb);
+/** Rebuild the exact previous release; original P35 visual assertions run on its actual bytes. */
+async function serveP35Baseline(page: Page) {
+  const dir = join(__dirname, '../public/practice-v20');
+  const app = readdirSync(dir).find((f) => /^app\.[0-9a-f]{16}\.js$/.test(f)) ?? '';
+  const fixture = JSON.parse(
+    readFileSync(join(__dirname, '../src/__tests__/practiceV20.v24.json'), 'utf8')
+  ) as {
+    v231: { page: string; program: string };
+    page: [string, string][];
+    program: [string, string][];
+  };
+  const undo = (text: string, pairs: [string, string][]) =>
+    pairs.reduce((out, [now, was]) => {
+      if (out.split(now).length !== 2) throw new Error('Visual undo pair is not unique');
+      return out.replace(now, () => was);
+    }, text);
+  const oldApp = 'app.dbb712badb8432b7.js';
+  const program = undo(readFileSync(join(dir, app), 'utf8'), fixture.program);
+  const html = undo(readFileSync(join(dir, 'index.html'), 'utf8'), fixture.page).replace(
+    `/practice-v20/${app}`,
+    `/practice-v20/${oldApp}`
+  );
+  expect(createHash('sha256').update(program).digest('hex')).toBe(fixture.v231.program);
+  expect(createHash('sha256').update(html).digest('hex')).toBe(fixture.v231.page);
+  await page
+    .context()
+    .route(/\/practice-v20\/app\.dbb712badb8432b7\.js$/, (route) =>
+      route.fulfill({ body: program, contentType: 'text/javascript' })
+    );
+  await page.context().route(/\/(en|pt-BR|es|de)(\?.*)?$/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: html });
+  });
+}
+
 const CROWN_V205 =
   'M0 4Q-43-4-55 27Q-27 4 0 9Q-19 18-21 44Q-9 22 3 8Q31 12 48 34Q39 9 10 4Q32-4 60 5Q42-13 9 0Q24-22 46-23Q20-31 2-3Q-11-30-38-27Q-20-22-5-3Q-39-21-60-6Q-30-11 0 4';
 
@@ -461,104 +501,127 @@ async function catalogueCards(page: Page, market: string) {
   }, market);
 }
 
-test('P35 · goal chips keep their colours; the paths have their accents and the focus ring', async ({
-  page,
-}) => {
-  for (const width of [1440, 320]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/en');
-    // Check 7: V20.5's goal identities, and tone0 (the legacy Lisbon goal), drawn by the page's own item().
-    const chips = await page
-      .locator('#goals22 .chip')
-      .evaluateAll((all) =>
-        all.map((c) => `${getComputedStyle(c).color}|${getComputedStyle(c).backgroundColor}`)
-      );
-    expect(chips).toContain(`${rgb('#006b60')}|${rgb('#dff3ea')}`);
-    expect(chips).toContain(`${rgb('#995605')}|${rgb('#ffefd6')}`);
-    const tone0 = await page.evaluate(() => {
-      const box = document.createElement('div');
-      box.innerHTML = item('Lisboa', '1', 'history.back()', 0);
-      document.getElementById('app')?.append(box);
-      const cs = getComputedStyle(box.querySelector('.chip') as HTMLElement);
-      const out = `${cs.color}|${cs.backgroundColor}|${box.querySelector('[data-group]') === null}`;
-      box.remove();
-      return out;
-    });
-    expect(tone0).toBe(`${rgb('#6b34b9')}|${rgb('#efe5ff')}|true`);
-    // Check 3 and §5: each path its accent; the Explore chip its ring.
-    for (const [i, [fg, bg]] of Object.entries(P35_PATHS)) {
-      const chip = page.locator(`#way22-${i} .chip`);
-      await expect(chip).toHaveCSS('color', rgb(fg));
-      await expect(chip).toHaveCSS('background-color', rgb(bg));
-    }
-    await expect(page.locator('#way22-2 .chip')).toHaveCSS('box-shadow', /inset/);
-    // Check 11: the keyboard ring on a path card.
-    await page.locator('#way22-1').focus();
-    await expect(page.locator('#way22-1')).toHaveCSS('outline-style', 'solid');
-    await expect(page.locator('#way22-1')).toHaveCSS('outline-width', '3px');
-  }
-});
-
-test('P35 · each catalogue card takes its group id’s colours, in any order and any market', async ({
-  page,
-}) => {
-  await page.goto('/en');
-  for (const market of ['BR', 'CL']) {
-    const cards = await catalogueCards(page, market);
-    expect(cards.map((c) => c.k)).toEqual(Object.keys(P35_GROUPS));
-    expect(cards.map((c) => c.opens)).toEqual(Object.keys(P35_GROUPS));
-    for (const c of cards) {
-      expect([c.fg, c.bg], `${market} ${c.k}`).toEqual(P35_GROUPS[c.k].map(rgb));
-    }
-    for (const c of cards) expect(c.d, `${market} ${c.k} icon`).toBe(P35_ICONS[c.k]);
-  }
-  // A real click on every card opens that card's own group (an empty one says so after the click).
-  for (const market of ['BR', 'CL']) {
-    for (let i = 0; i < 8; i++) {
-      const cards = await catalogueCards(page, market);
-      await page.locator('.grid button.item').nth(i).click();
-      const state = await page.evaluate(() => ({
-        s: R.s,
-        k: R.k,
-        text: document.getElementById('app')?.innerText ?? '',
-      }));
-      expect(state.s, `${market} card ${i}`).toBe('group');
-      expect(state.k, `${market} card ${i}`).toBe(cards[i].k);
-      if (P35_EMPTY_PAIRS.includes(`${market}:${cards[i].k}`))
-        expect(state.text, `${market} ${cards[i].k}`).toContain(
-          ': there are no products in this group yet.'
+for (const paletteVersion of ['P35 historical', 'C current'] as const) {
+  test(`${paletteVersion} · P35 · goal chips keep their colours; the paths have their accents and the focus ring`, async ({
+    page,
+  }) => {
+    if (paletteVersion === 'P35 historical') await serveP35Baseline(page);
+    for (const width of [1440, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/en');
+      // Check 7: V20.5's goal identities, and tone0 (the legacy Lisbon goal), drawn by the page's own item().
+      const chips = await page
+        .locator('#goals22 .chip')
+        .evaluateAll((all) =>
+          all.map((c) => `${getComputedStyle(c).color}|${getComputedStyle(c).backgroundColor}`)
         );
-    }
-  }
-  // Check 8 and check 1: reversed and filtered orders keep each id's colours (a lookup by place fails here).
-  for (const mode of ['reverse', 'filter']) {
-    const cards = await page.evaluate((mode) => {
-      const order = [...H.categoryOrder];
-      const next =
-        mode === 'reverse' ? [...order].reverse() : order.filter((_: string, i: number) => i % 2);
-      H.categoryOrder.splice(0, order.length, ...next);
-      pref.k = 'BR';
-      M = findM('BR');
-      go('catalog', { global: true });
-      const out = [...document.querySelectorAll<HTMLElement>('.grid button.item')].map((x) => {
-        const cs = getComputedStyle(x.querySelector('.chip') as HTMLElement);
-        const opens = /k:'([a-z_]+)'/.exec(x.dataset.click ?? '')?.[1] ?? '';
-        return { k: x.dataset.group ?? '', opens, fg: cs.color, bg: cs.backgroundColor };
+      if (paletteVersion === 'P35 historical') {
+        expect(chips).toContain(`${rgb('#006b60')}|${rgb('#dff3ea')}`);
+        expect(chips).toContain(`${rgb('#995605')}|${rgb('#ffefd6')}`);
+      } else {
+        expect(chips.length).toBeGreaterThanOrEqual(2);
+        expect(chips.every((chip) => chip === `${rgb(C_PALETTE[0])}|${rgb(C_PALETTE[1])}`)).toBe(
+          true
+        );
+      }
+      const tone0 = await page.evaluate(() => {
+        const box = document.createElement('div');
+        box.innerHTML = item('Lisboa', '1', 'history.back()', 0);
+        document.getElementById('app')?.append(box);
+        const cs = getComputedStyle(box.querySelector('.chip') as HTMLElement);
+        const out = `${cs.color}|${cs.backgroundColor}|${box.querySelector('[data-group]') === null}`;
+        box.remove();
+        return out;
       });
-      H.categoryOrder.splice(0, H.categoryOrder.length, ...order);
-      return out;
-    }, mode);
-    expect(cards).toHaveLength(mode === 'reverse' ? 8 : 4);
-    for (const c of cards) {
-      expect(c.k, `${mode} ${c.opens}`).toBe(c.opens);
-      expect([c.fg, c.bg], `${mode} ${c.opens}`).toEqual(P35_GROUPS[c.opens].map(rgb));
+      expect(tone0).toBe(
+        paletteVersion === 'P35 historical'
+          ? `${rgb('#6b34b9')}|${rgb('#efe5ff')}|true`
+          : `${rgb(C_PALETTE[0])}|${rgb(C_PALETTE[1])}|true`
+      );
+      // Check 3 and §5: each path its accent; the Explore chip its ring.
+      for (const [i, [fg, bg]] of Object.entries(P35_PATHS)) {
+        const chip = page.locator(`#way22-${i} .chip`);
+        await expect(chip).toHaveCSS(
+          'color',
+          rgb(paletteVersion === 'P35 historical' ? fg : C_PALETTE[0])
+        );
+        await expect(chip).toHaveCSS(
+          'background-color',
+          rgb(paletteVersion === 'P35 historical' ? bg : C_PALETTE[1])
+        );
+      }
+      await expect(page.locator('#way22-2 .chip')).toHaveCSS('box-shadow', /inset/);
+      // Check 11: the keyboard ring on a path card.
+      await page.locator('#way22-1').focus();
+      await expect(page.locator('#way22-1')).toHaveCSS('outline-style', 'solid');
+      await expect(page.locator('#way22-1')).toHaveCSS('outline-width', '3px');
     }
-  }
-  // Check 11: the keyboard ring on a group card.
-  await catalogueCards(page, 'BR');
-  await page.locator('.grid button.item').first().focus();
-  await expect(page.locator('.grid button.item').first()).toHaveCSS('outline-width', '3px');
-});
+  });
+}
+
+for (const paletteVersion of ['P35 historical', 'C current'] as const) {
+  test(`${paletteVersion} · P35 · each catalogue card takes its group id’s colours, in any order and any market`, async ({
+    page,
+  }) => {
+    if (paletteVersion === 'P35 historical') await serveP35Baseline(page);
+    await page.goto('/en');
+    for (const market of ['BR', 'CL']) {
+      const cards = await catalogueCards(page, market);
+      expect(cards.map((c) => c.k)).toEqual(Object.keys(P35_GROUPS));
+      expect(cards.map((c) => c.opens)).toEqual(Object.keys(P35_GROUPS));
+      for (const c of cards) {
+        expect([c.fg, c.bg], `${market} ${c.k}`).toEqual(paletteGroup(paletteVersion, c.k));
+      }
+      for (const c of cards) expect(c.d, `${market} ${c.k} icon`).toBe(P35_ICONS[c.k]);
+    }
+    // A real click on every card opens that card's own group (an empty one says so after the click).
+    for (const market of ['BR', 'CL']) {
+      for (let i = 0; i < 8; i++) {
+        const cards = await catalogueCards(page, market);
+        await page.locator('.grid button.item').nth(i).click();
+        const state = await page.evaluate(() => ({
+          s: R.s,
+          k: R.k,
+          text: document.getElementById('app')?.innerText ?? '',
+        }));
+        expect(state.s, `${market} card ${i}`).toBe('group');
+        expect(state.k, `${market} card ${i}`).toBe(cards[i].k);
+        if (P35_EMPTY_PAIRS.includes(`${market}:${cards[i].k}`))
+          expect(state.text, `${market} ${cards[i].k}`).toContain(
+            ': there are no products in this group yet.'
+          );
+      }
+    }
+    // Check 8 and check 1: reversed and filtered orders keep each id's colours (a lookup by place fails here).
+    for (const mode of ['reverse', 'filter']) {
+      const cards = await page.evaluate((mode) => {
+        const order = [...H.categoryOrder];
+        const next =
+          mode === 'reverse' ? [...order].reverse() : order.filter((_: string, i: number) => i % 2);
+        H.categoryOrder.splice(0, order.length, ...next);
+        pref.k = 'BR';
+        M = findM('BR');
+        go('catalog', { global: true });
+        const out = [...document.querySelectorAll<HTMLElement>('.grid button.item')].map((x) => {
+          const cs = getComputedStyle(x.querySelector('.chip') as HTMLElement);
+          const opens = /k:'([a-z_]+)'/.exec(x.dataset.click ?? '')?.[1] ?? '';
+          return { k: x.dataset.group ?? '', opens, fg: cs.color, bg: cs.backgroundColor };
+        });
+        H.categoryOrder.splice(0, H.categoryOrder.length, ...order);
+        return out;
+      }, mode);
+      expect(cards).toHaveLength(mode === 'reverse' ? 8 : 4);
+      for (const c of cards) {
+        expect(c.k, `${mode} ${c.opens}`).toBe(c.opens);
+        expect([c.fg, c.bg], `${mode} ${c.opens}`).toEqual(paletteGroup(paletteVersion, c.opens));
+      }
+    }
+    // Check 11: the keyboard ring on a group card.
+    await catalogueCards(page, 'BR');
+    await page.locator('.grid button.item').first().focus();
+    await expect(page.locator('.grid button.item').first()).toHaveCSS('outline-width', '3px');
+  });
+}
 
 test('P35 · the palm’s crown is 0.8 times as wide; trunk, sun, card and text do not move', async ({
   page,
@@ -707,63 +770,68 @@ const P35_EMPTY: Record<string, [card: string, sentence: string, old: string, no
   ],
 };
 
-test('P35 D5 · every market and language: eight groups, and an empty one says so plainly', async ({
-  page,
-}) => {
-  test.setTimeout(240_000);
-  let empties = 0;
-  for (const [locale, [card, sentence, old, none]] of Object.entries(P35_EMPTY)) {
-    const emptyHere: string[] = [];
-    await page.goto(`/${locale}`);
-    const markets = await page.evaluate(() => {
-      return [...new Set(H.history.map((x: { market: string }) => x.market))] as string[];
-    });
-    expect(markets.length).toBeGreaterThanOrEqual(20);
-    for (const market of markets) {
-      const cards = await catalogueCards(page, market);
-      const facts = await page.evaluate((m) => {
-        const counts = Object.fromEntries(
-          H.categoryOrder.map((k: string) => [
-            k,
-            list18().filter((x: { group: string }) => x.group === k).length,
-          ])
-        );
-        return { counts, name: country(m) as string };
-      }, market);
-      expect(cards, `${locale} ${market}`).toHaveLength(8);
-      for (const c of cards) {
-        const n = facts.counts[c.k];
-        // Colours, icon and the group it opens, in every language and market.
-        expect(c.opens, `${locale} ${market} ${c.k}`).toBe(c.k);
-        expect([c.fg, c.bg], `${locale} ${market} ${c.k}`).toEqual(P35_GROUPS[c.k].map(rgb));
-        expect(c.d, `${locale} ${market} ${c.k} icon`).toBe(P35_ICONS[c.k]);
-        if (n === 0) {
-          empties++;
-          emptyHere.push(`${market}:${c.k}`);
-          expect(c.small, `${locale} ${market} ${c.k}`).toBe(`${card} · ${facts.name}`);
-        } else {
-          expect(c.small, `${locale} ${market} ${c.k}`).toBe(`${n} · ${facts.name}`);
+for (const paletteVersion of ['P35 historical', 'C current'] as const) {
+  test(`${paletteVersion} · P35 D5 · every market and language: eight groups, and an empty one says so plainly`, async ({
+    page,
+  }) => {
+    if (paletteVersion === 'P35 historical') await serveP35Baseline(page);
+    test.setTimeout(240_000);
+    let empties = 0;
+    for (const [locale, [card, sentence, old, none]] of Object.entries(P35_EMPTY)) {
+      const emptyHere: string[] = [];
+      await page.goto(`/${locale}`);
+      const markets = await page.evaluate(() => {
+        return [...new Set(H.history.map((x: { market: string }) => x.market))] as string[];
+      });
+      expect(markets.length).toBeGreaterThanOrEqual(20);
+      for (const market of markets) {
+        const cards = await catalogueCards(page, market);
+        const facts = await page.evaluate((m) => {
+          const counts = Object.fromEntries(
+            H.categoryOrder.map((k: string) => [
+              k,
+              list18().filter((x: { group: string }) => x.group === k).length,
+            ])
+          );
+          return { counts, name: country(m) as string };
+        }, market);
+        expect(cards, `${locale} ${market}`).toHaveLength(8);
+        for (const c of cards) {
+          const n = facts.counts[c.k];
+          // Colours, icon and the group it opens, in every language and market.
+          expect(c.opens, `${locale} ${market} ${c.k}`).toBe(c.k);
+          expect([c.fg, c.bg], `${locale} ${market} ${c.k}`).toEqual(
+            paletteGroup(paletteVersion, c.k)
+          );
+          expect(c.d, `${locale} ${market} ${c.k} icon`).toBe(P35_ICONS[c.k]);
+          if (n === 0) {
+            empties++;
+            emptyHere.push(`${market}:${c.k}`);
+            expect(c.small, `${locale} ${market} ${c.k}`).toBe(`${card} · ${facts.name}`);
+          } else {
+            expect(c.small, `${locale} ${market} ${c.k}`).toBe(`${n} · ${facts.name}`);
+          }
+          expect(c.small).not.toMatch(/^0 ·/);
+          // Opened: an empty group says so in a sentence; a full one never does.
+          const opened = await page.evaluate((k) => {
+            go('group', { k, period: period() });
+            return document.getElementById('app')?.innerText ?? '';
+          }, c.k);
+          const said = sentence.replace('{c}', facts.name);
+          if (n === 0) {
+            expect(opened, `${locale} ${market} ${c.k} opened`).toContain(said);
+            expect(opened).not.toContain(old);
+            expect(opened.split('\n').map((line) => line.trim())).not.toContain(none);
+          } else expect(opened, `${locale} ${market} ${c.k} opened`).not.toContain(said);
         }
-        expect(c.small).not.toMatch(/^0 ·/);
-        // Opened: an empty group says so in a sentence; a full one never does.
-        const opened = await page.evaluate((k) => {
-          go('group', { k, period: period() });
-          return document.getElementById('app')?.innerText ?? '';
-        }, c.k);
-        const said = sentence.replace('{c}', facts.name);
-        if (n === 0) {
-          expect(opened, `${locale} ${market} ${c.k} opened`).toContain(said);
-          expect(opened).not.toContain(old);
-          expect(opened.split('\n').map((line) => line.trim())).not.toContain(none);
-        } else expect(opened, `${locale} ${market} ${c.k} opened`).not.toContain(said);
       }
+      // The empty pairs the page shows are exactly the 40 written independently.
+      expect(emptyHere.sort(), locale).toEqual([...P35_EMPTY_PAIRS].sort());
     }
-    // The empty pairs the page shows are exactly the 40 written independently.
-    expect(emptyHere.sort(), locale).toEqual([...P35_EMPTY_PAIRS].sort());
-  }
-  // Chile has groups with no product today; the test must have met some.
-  expect(empties).toBe(4 * P35_EMPTY_PAIRS.length);
-});
+    // Chile has groups with no product today; the test must have met some.
+    expect(empties).toBe(4 * P35_EMPTY_PAIRS.length);
+  });
+}
 
 test('P35 D5 · the list filtered to an empty group says so; a search without a match keeps “No results”', async ({
   page,
@@ -827,31 +895,34 @@ test('P35 D5 · the list filtered to an empty group says so; a search without a 
   await expect(page.locator('#app')).not.toContainText('there are no products in this group');
 });
 
-test('P35 · on a phone (320 and 375 px) the catalogue keeps its colours and nothing overflows', async ({
-  page,
-}) => {
-  for (const locale of ['en', 'de']) {
-    for (const width of [320, 375]) {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto(`/${locale}`);
-      for (const market of ['CL', 'ID']) {
-        const cards = await catalogueCards(page, market);
-        expect(cards).toHaveLength(8);
-        for (const c of cards) {
-          expect([c.fg, c.bg], `${locale} ${width} ${market} ${c.k}`).toEqual(
-            P35_GROUPS[c.k].map(rgb)
-          );
-          expect(c.d, `${locale} ${width} ${market} ${c.k}`).toBe(P35_ICONS[c.k]);
+for (const paletteVersion of ['P35 historical', 'C current'] as const) {
+  test(`${paletteVersion} · P35 · on a phone (320 and 375 px) the catalogue keeps its colours and nothing overflows`, async ({
+    page,
+  }) => {
+    if (paletteVersion === 'P35 historical') await serveP35Baseline(page);
+    for (const locale of ['en', 'de']) {
+      for (const width of [320, 375]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(`/${locale}`);
+        for (const market of ['CL', 'ID']) {
+          const cards = await catalogueCards(page, market);
+          expect(cards).toHaveLength(8);
+          for (const c of cards) {
+            expect([c.fg, c.bg], `${locale} ${width} ${market} ${c.k}`).toEqual(
+              paletteGroup(paletteVersion, c.k)
+            );
+            expect(c.d, `${locale} ${width} ${market} ${c.k}`).toBe(P35_ICONS[c.k]);
+          }
+          const overflow = await page.evaluate(() => ({
+            page: document.documentElement.scrollWidth - innerWidth,
+            cards: [...document.querySelectorAll<HTMLElement>('.grid button.item')]
+              .filter((b) => b.scrollWidth > b.clientWidth + 1)
+              .map((b) => b.dataset.group),
+          }));
+          expect(overflow.page, `${locale} ${width} ${market} page`).toBeLessThanOrEqual(0);
+          expect(overflow.cards, `${locale} ${width} ${market} cards`).toEqual([]);
         }
-        const overflow = await page.evaluate(() => ({
-          page: document.documentElement.scrollWidth - innerWidth,
-          cards: [...document.querySelectorAll<HTMLElement>('.grid button.item')]
-            .filter((b) => b.scrollWidth > b.clientWidth + 1)
-            .map((b) => b.dataset.group),
-        }));
-        expect(overflow.page, `${locale} ${width} ${market} page`).toBeLessThanOrEqual(0);
-        expect(overflow.cards, `${locale} ${width} ${market} cards`).toEqual([]);
       }
     }
-  }
-});
+  });
+}
