@@ -3502,14 +3502,12 @@ function present24(route){
  }
  if(route==='home')amount(app.querySelector('.hero>strong'))
  if(route==='goals'){
-  // Reuse trusted, non-interactive landscape artwork without adding a control or duplicating a live SVG id.
+  // Compose existing emergency, saving and custom goal motifs; no interactive content.
   const heading=app.querySelector(':scope>.goalsHead')
   if(heading&&!app.querySelector(':scope>.p-goal-art')){
    const art=document.createElement('div')
    art.className='p-goal-art';art.setAttribute('aria-hidden','true')
-   art.append($('scene').content.cloneNode(true))
-   const fade=art.querySelector('#fade13'),background=art.querySelector('[fill="url(#fade13)"]')
-   if(fade&&background){fade.id='fade24Goals';background.setAttribute('fill','url(#fade24Goals)')}
+   art.innerHTML=icons.slice(1,4).map(icon=>'<span>'+icon+'</span>').join('')
    heading.after(art)
   }
   const s=app.querySelectorAll('.split>section')
