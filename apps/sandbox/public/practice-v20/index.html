@@ -245,7 +245,9 @@ main#app {padding-top:24px}
 #app h2 {font-size:1.22rem;font-weight:730;color:#153e3d}
 #app .item {box-shadow:0 2px 7px #243f2b07}
 #app .hero {position:relative;overflow:hidden;padding:18px;border-color:#dcdcd0;box-shadow:0 3px 12px #203b2710;background:#fffefa}
-#app .hero svg {opacity:.10}
+#app .hero svg {opacity:.68}
+#app .hero svg+svg {opacity:.72}
+.large21 #app .hero svg,.big21 #app .hero svg {opacity:.40}
 #app .hero>strong {display:flex;align-items:baseline;gap:5px 8px;flex-wrap:wrap;font-size:clamp(2.35rem,8vw,3.25rem);font-weight:760;line-height:1.08;margin:12px 0 15px}
 #app .hero .p-number {font-variant-numeric:tabular-nums;white-space:nowrap}
 #app .hero .p-unit {font-size:1.06rem;letter-spacing:0;font-weight:600}
@@ -257,7 +259,15 @@ main#app {padding-top:24px}
 #app .goalsHead {gap:8px;margin-bottom:4px}
 #app .goal4 .meter {margin-top:8px}
 #app .goal4 .meter .rail {height:8px;background:#e4e7dd}
-#app .goal4 .meter .rail i {background:#2b9872;border-radius:8px}
+/* Richer positive progress, while projected/striped and comparison bars retain their own meanings. */
+#app .goal4 .meter .rail i,#app.p-route-chrun .meter .rail i,#app.p-route-chsum .meter .rail i {background:linear-gradient(90deg,#087b5e,#148552);border-radius:8px}
+#app .p-goal-art {position:relative;isolation:isolate;overflow:hidden;height:clamp(74px,10vw,106px);margin:8px 0 14px;border:1px solid #d6e5d7;border-radius:14px;background:#fff3df;pointer-events:none}
+#app .p-goal-art svg {position:absolute;inset:0;width:100%;height:100%;display:block}
+#app .p-goal-art svg+svg {opacity:.92}
+@media(forced-colors:active){
+ #app .p-goal-art {border-color:CanvasText}
+ #app .goal4 .meter .rail i,#app.p-route-chrun .meter .rail i,#app.p-route-chsum .meter .rail i {background:Highlight;forced-color-adjust:none}
+}
 #app .goal4 .item .pair {font-variant-numeric:tabular-nums}
 #app .chip,#app .chip[class*="g35-"] {background:#e7efe4!important;color:#326359!important;border:1px solid #d6e2d5}
 #app .row.goalsHead h2 {margin:4px 0}
@@ -280,7 +290,7 @@ main#app {padding-top:24px}
 #app #c6a .p-challenge-lane>.item {margin:0;background:#fafbf7;border-color:#dfe4d8}
 #app #c6a .p-challenge-lane .item .chip {flex:none}
 #app #c6a .p-challenge-lane .item {align-items:flex-start}
-#app .p-challenge-active>.item {background:#edf4eb;border-color:#d5e4d2}
+#app .p-challenge-active>.item {background:#e1efdf;border-color:#c8dfcc}
 #app .p-toolbar {display:grid;grid-template-columns:1fr;gap:10px;background:#fffefa;border:1px solid #dddcd1;border-radius:14px;padding:12px;margin:12px 0}
 #app .p-toolbar>.filters,#app .p-toolbar>.search,#app .p-toolbar>label,#app .p-toolbar>.hint21 {margin:0}
 #app .p-toolbar>label {display:block}
@@ -300,7 +310,7 @@ main#app {padding-top:24px}
 #app .cmp22 .pair {padding:6px 0;border-top:1px solid #e3e3d8}
 #app .cmp22 details {margin-top:8px}
 #app .outside18 {border:1px solid #dcded3;background:#fffefa;border-radius:15px}
-#app .outside18 .land4 {opacity:.55;filter:saturate(.30)}
+@media(max-width:600px){#app .outside18 .land4 svg{display:block;width:100%;height:auto;max-height:none}}
 #app .outside18 .pair {padding:9px 0;border-bottom:1px solid #ece9df}
 #app .outside18 .pair b {color:#153e3d;font-size:1.06rem;font-variant-numeric:tabular-nums}
 #app .outside18 .note {background:#f2f2e9;border-color:#e4e3d8}
@@ -339,9 +349,9 @@ main#app {padding-top:24px}
 }
 /* Visual inspection iteration: exact specificity for existing responsive styles. */
 body {--practice-external:#f1f4ea;--practice-selected:#e6efe7}
-#app .outside18 {background:#f3f5ed!important;border-top:3px solid #6c8a72!important}
+#app .outside18 {background:#f3f5ed!important;border-top:3px solid #25805d!important}
 #app .outside18 .note {background:#ecefe5!important}
-#nav button.on {background:#edf2e9!important;border-color:#126858!important}
+#nav button.on {background:#daeddf!important;border-color:#087b5e!important;color:#125c45!important}
 @media(max-width:760px){
  body:not(.large21):not(.big21) #app .hero>strong {font-size:clamp(2.3rem,9vw,2.8rem)!important}
 }
@@ -396,4 +406,4 @@ body {--practice-external:#f1f4ea;--practice-selected:#e6efe7}
 .big21 #app.p-route-challenges :is(h1,h2,h3,button,.badge,.item span,.item small){overflow-wrap:anywhere;word-break:normal;hyphens:auto}
 
 .big21 #app:not(.p-route-challenges) h1:not(.vis162){font-size:1.05rem}
-</style><script src="/practice-v20/app.f4bd52765cff30e1.js"></script></body></html>
+</style><script src="/practice-v20/app.30438b9e0d7d2f6b.js"></script></body></html>

@@ -23,7 +23,7 @@ describe('Practice refined visual shell', () => {
       JSON.stringify(fixture, null, 2) + '\n'
     );
     expect(fixture.page).toHaveLength(1);
-    expect(fixture.program).toHaveLength(3);
+    expect(fixture.program).toHaveLength(5);
     expect(fixture.page[0][1]).toBe('');
     expect(fixture.page[0][0]).toMatch(/^<style>[\s\S]+<\/style>$/);
     expect(fixture.program[0][1]).toBe('function render(top=true,first=false){');
@@ -31,10 +31,32 @@ describe('Practice refined visual shell', () => {
     expect(fixture.program[2][1]).toBe(
       " document.documentElement.style.setProperty('--nav22',h+'px');document.documentElement.style.setProperty('--floor',Math.ceil(h+18+bar)+'px')\n}"
     );
+    expect(fixture.program[3][1]).toBe(
+      ` return '<div class="box outside18">'+(phone?'':land)+'<h2>'`
+    );
+    expect(fixture.program[4][1]).toBe(`+'</summary>'+land+(many?Object.entries(sums)`);
     expect(sha(undo(program, fixture.program))).toBe(fixture.v231.program);
     expect(sha(undo(page, fixture.page).replace(APP, 'app.dbb712badb8432b7.js'))).toBe(
       fixture.v231.page
     );
+  });
+  it('restores the accepted refined C page and program byte for byte before the follow-up', () => {
+    const path = join(__dirname, 'practiceV20.v24-refinement.json');
+    const prior = JSON.parse(readFileSync(path, 'utf8')) as {
+      previousC: { page: string; program: string };
+      page: [string, string][];
+      program: [string, string][];
+    };
+    expect(readFileSync(path, 'utf8')).toBe(JSON.stringify(prior, null, 2) + '\n');
+    expect(prior.previousC).toEqual({
+      page: 'a220b2009435c3a8612867c84eef7956398985a3fd5f2e427da3797fa013f387',
+      program: 'f4bd52765cff30e171eee2dd7346a8becb3bf0357ae662479476bbc7fb2c09ec',
+    });
+    expect(sha(undo(program, prior.program))).toBe(prior.previousC.program);
+    expect(sha(undo(page, prior.page).replace(APP, 'app.f4bd52765cff30e1.js'))).toBe(
+      prior.previousC.page
+    );
+    expect(() => undo(program + prior.program[0][0], prior.program)).toThrow('not unique');
   });
   it('rejects duplicated and missing pairs and notices changes outside visual insertions', () => {
     expect(() => undo(page + fixture.page[0][0], fixture.page)).toThrow('not unique');

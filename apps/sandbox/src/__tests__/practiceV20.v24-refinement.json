@@ -1,0 +1,46 @@
+{
+  "previousC": {
+    "program": "f4bd52765cff30e171eee2dd7346a8becb3bf0357ae662479476bbc7fb2c09ec",
+    "page": "a220b2009435c3a8612867c84eef7956398985a3fd5f2e427da3797fa013f387"
+  },
+  "page": [
+    [
+      "#app .hero svg {opacity:.68}\n#app .hero svg+svg {opacity:.72}\n.large21 #app .hero svg,.big21 #app .hero svg {opacity:.40}",
+      "#app .hero svg {opacity:.10}"
+    ],
+    [
+      "/* Richer positive progress, while projected/striped and comparison bars retain their own meanings. */\n#app .goal4 .meter .rail i,#app.p-route-chrun .meter .rail i,#app.p-route-chsum .meter .rail i {background:linear-gradient(90deg,#087b5e,#148552);border-radius:8px}\n#app .p-goal-art {position:relative;isolation:isolate;overflow:hidden;height:clamp(74px,10vw,106px);margin:8px 0 14px;border:1px solid #d6e5d7;border-radius:14px;background:#fff3df;pointer-events:none}\n#app .p-goal-art svg {position:absolute;inset:0;width:100%;height:100%;display:block}\n#app .p-goal-art svg+svg {opacity:.92}\n@media(forced-colors:active){\n #app .p-goal-art {border-color:CanvasText}\n #app .goal4 .meter .rail i,#app.p-route-chrun .meter .rail i,#app.p-route-chsum .meter .rail i {background:Highlight;forced-color-adjust:none}\n}",
+      "#app .goal4 .meter .rail i {background:#2b9872;border-radius:8px}"
+    ],
+    [
+      "#app .p-challenge-active>.item {background:#e1efdf;border-color:#c8dfcc}",
+      "#app .p-challenge-active>.item {background:#edf4eb;border-color:#d5e4d2}"
+    ],
+    [
+      "#app .outside18 {border:1px solid #dcded3;background:#fffefa;border-radius:15px}\n@media(max-width:600px){#app .outside18 .land4 svg{display:block;width:100%;height:auto;max-height:none}}\n#app .outside18 .pair {padding:9px 0;border-bottom:1px solid #ece9df}",
+      "#app .outside18 {border:1px solid #dcded3;background:#fffefa;border-radius:15px}\n#app .outside18 .land4 {opacity:.55;filter:saturate(.30)}\n#app .outside18 .pair {padding:9px 0;border-bottom:1px solid #ece9df}"
+    ],
+    [
+      "#app .outside18 {background:#f3f5ed!important;border-top:3px solid #25805d!important}",
+      "#app .outside18 {background:#f3f5ed!important;border-top:3px solid #6c8a72!important}"
+    ],
+    [
+      "#nav button.on {background:#daeddf!important;border-color:#087b5e!important;color:#125c45!important}",
+      "#nav button.on {background:#edf2e9!important;border-color:#126858!important}"
+    ]
+  ],
+  "program": [
+    [
+      " if(route==='goals'){\n  // Reuse trusted, non-interactive landscape artwork without adding a control or duplicating a live SVG id.\n  const heading=app.querySelector(':scope>.goalsHead')\n  if(heading&&!app.querySelector(':scope>.p-goal-art')){\n   const art=document.createElement('div')\n   art.className='p-goal-art';art.setAttribute('aria-hidden','true')\n   art.append($('scene').content.cloneNode(true))\n   const fade=art.querySelector('#fade13'),background=art.querySelector('[fill=\"url(#fade13)\"]')\n   if(fade&&background){fade.id='fade24Goals';background.setAttribute('fill','url(#fade24Goals)')}\n   heading.after(art)\n  }\n  const s=app.querySelectorAll('.split>section')",
+      " if(route==='goals'){\n  const s=app.querySelectorAll('.split>section')"
+    ],
+    [
+      " return '<div class=\"box outside18\">'+land+'<h2>'",
+      " return '<div class=\"box outside18\">'+(phone?'':land)+'<h2>'"
+    ],
+    [
+      "+'</summary>'+(many?Object.entries(sums)",
+      "+'</summary>'+land+(many?Object.entries(sums)"
+    ]
+  ]
+}
