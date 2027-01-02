@@ -212,11 +212,73 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
       await expect(page.locator('#more22')).toHaveCount(mobile ? 1 : 0);
       await fit();
     };
-    await page.setViewportSize({ width: 390, height: 844 });
+    const artworkMode = () =>
+      page.evaluate(() => ({
+        large: document.documentElement.classList.contains('large21'),
+        big: document.documentElement.classList.contains('big21'),
+      }));
+    const homeArtwork = async (accessible: boolean) => {
+      const art = page.locator('.hero svg');
+      await expect(art).toHaveCount(2);
+      await expect(art.first()).toHaveAttribute('aria-hidden', 'true');
+      await expect(art.nth(1)).toHaveAttribute('aria-hidden', 'true');
+      await expect(art.first()).toBeVisible();
+      await expect(art.first()).toHaveCSS('opacity', accessible ? '0.4' : '0.68');
+      await expect(art.nth(1)).toHaveCSS('opacity', accessible ? '0.4' : '0.72');
+      if (accessible) await expect(art.nth(1)).toBeHidden();
+      else await expect(art.nth(1)).toBeVisible();
+    };
+    // Start with explicit ordinary desktop text, independent of the runner's font metrics.
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/' + locale);
     await ready(page);
-    await expect(page.locator('.hero svg').first()).toHaveCSS('opacity', '0.68');
-    await expect(page.locator('.hero svg').nth(1)).toHaveCSS('opacity', '0.72');
+    const originalFontSize = await page.evaluate(() => document.documentElement.style.fontSize);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '16px';
+    });
+    await expect.poll(artworkMode).toEqual({ large: false, big: false });
+    await homeArtwork(false);
+    // Reproduce measured-label overflow (large21 only) at a supported mobile width: the hosted
+    // German/English fonts triggered this even at ordinary root text size.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const wideLabels = await page.addStyleTag({ content: '#nav .l5{font-size:36px!important}' });
+    await expect.poll(artworkMode).toEqual({ large: true, big: false });
+    await homeArtwork(true);
+    await wideLabels.evaluate((node) => (node as HTMLElement).remove());
+    // Independently trigger the enlarged-text branch, then prove it restores normal artwork.
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '48px';
+    });
+    await expect.poll(artworkMode).toEqual({ large: true, big: true });
+    await homeArtwork(true);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.evaluate((value) => {
+      document.documentElement.style.fontSize = value;
+    }, originalFontSize);
+    await expect.poll(artworkMode).toEqual({ large: false, big: false });
+    await homeArtwork(false);
+    // At real mobile size the app's measured-label class, not the runner/font, is authoritative.
+    // Read the mode and computed styles together so a responsive reflow cannot race this check.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect
+      .poll(async () =>
+        page.locator('.hero').evaluate((hero) => {
+          const root = document.documentElement;
+          const accessible = root.classList.contains('large21') || root.classList.contains('big21');
+          const [background, foreground] = hero.querySelectorAll('svg');
+          if (!background || !foreground) return false;
+          const a = getComputedStyle(background);
+          const b = getComputedStyle(foreground);
+          return (
+            a.opacity === (accessible ? '0.4' : '0.68') &&
+            b.opacity === (accessible ? '0.4' : '0.72') &&
+            a.display !== 'none' &&
+            (b.display === 'none') === accessible
+          );
+        })
+      )
+      .toBe(true);
     await fit();
     await nav('goals');
     await goalsArt();
