@@ -172,3 +172,115 @@ test('Practice · comparison currency stays intact and an exceptionally wide num
 });
 
 declare const gate194: string | undefined;
+
+for (const locale of ['pt-BR', 'en', 'es', 'de']) {
+  test(`Practice · ${locale} keeps top artwork visible and independent from disclosure/route state`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const nav = (route: string) => page.locator('#nav22-' + route).click();
+    const fit = async () => {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        (page.viewportSize()?.width ?? 0) + 1
+      );
+      await expect(page.locator('#nav button')).toHaveCount(5);
+    };
+    const goalsArt = async () => {
+      const art = page.locator('#app > .p-goal-art');
+      await expect(art).toHaveCount(1);
+      await expect(art).toBeVisible();
+      await expect(art).toHaveAttribute('aria-hidden', 'true');
+      await expect(art.locator('svg')).toHaveCount(2);
+      await expect(art.locator('a,button,input,select,[tabindex]')).toHaveCount(0);
+      await expect(page.locator('#app #fade24Goals')).toHaveCount(1);
+      expect(
+        await art.evaluate((node) => node.previousElementSibling?.classList.contains('goalsHead'))
+      ).toBe(true);
+      await fit();
+    };
+    const wealthArt = async (mobile: boolean) => {
+      const art = page.locator('#app .outside18 > .land4');
+      await expect(art).toHaveCount(1);
+      await expect(art).toBeVisible();
+      await expect(page.locator('#app .outside18 .land4')).toHaveCount(1);
+      await expect(page.locator('#app .outside18 details .land4')).toHaveCount(0);
+      await expect(art.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+      await expect(art.locator('a,button,input,select,[tabindex]')).toHaveCount(0);
+      await expect(art).toHaveCSS('opacity', '1');
+      await expect(art).toHaveCSS('filter', 'none');
+      await expect(page.locator('#more22')).toHaveCount(mobile ? 1 : 0);
+      await fit();
+    };
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/' + locale);
+    await ready(page);
+    await expect(page.locator('.hero svg').first()).toHaveCSS('opacity', '0.68');
+    await expect(page.locator('.hero svg').nth(1)).toHaveCSS('opacity', '0.72');
+    await fit();
+    await nav('goals');
+    await goalsArt();
+    for (const width of [320, 768, 1280, 1440, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await goalsArt();
+    }
+    await page.locator('#new22').click();
+    await page.locator('#label').fill('Synthetic artwork test');
+    await page.locator('#amount').fill('6000');
+    await page.locator('#m').fill('500');
+    await page.locator('#p').fill('1000');
+    await page.locator('[data-click="submitGoal()"]').click();
+    await expect(page.locator('#app')).toHaveClass(/p-route-goal\b/);
+    await nav('goals');
+    await goalsArt();
+    await expect(page.locator('.goal4 .rail i').first()).toHaveCSS(
+      'background-image',
+      'linear-gradient(90deg, rgb(8, 123, 94), rgb(20, 133, 82))'
+    );
+    await nav('home');
+    await expect(page.locator('#app .p-goal-art')).toHaveCount(0);
+    await expect(page.locator('.hero svg')).toHaveCount(2);
+    await nav('wealth');
+    await wealthArt(true);
+    const disclosure = page.locator('#more22');
+    await expect(disclosure).not.toHaveAttribute('open', '');
+    await disclosure.locator('summary').focus();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await wealthArt(false);
+    await expect(page.locator('.outside18 .filters button').first()).toBeFocused();
+    await page.setViewportSize({ width: 320, height: 844 });
+    await wealthArt(true);
+    await expect(disclosure).not.toHaveAttribute('open', '');
+    await expect(disclosure.locator('summary')).toBeFocused();
+    await disclosure.locator('summary').click();
+    await expect(disclosure).toHaveAttribute('open', '');
+    await wealthArt(true);
+    await page.setViewportSize({ width: 768, height: 844 });
+    await wealthArt(false);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await wealthArt(true);
+    await expect(disclosure).toHaveAttribute('open', '');
+    await disclosure.locator('summary').click();
+    await expect(disclosure).not.toHaveAttribute('open', '');
+    await page.locator('#total').fill('10000');
+    await page.locator('#free').fill('4000');
+    await page.locator('[data-click="commitBucket(0)"]').click();
+    await wealthArt(true);
+    await page.locator('[data-click="go(\'wealth\',{step:2})"]').click();
+    await wealthArt(true);
+    await page.locator('[data-click="go(\'wealth\',{step:3})"]').click();
+    await wealthArt(true);
+    await nav('home');
+    await page.locator('.hero .text').click();
+    await nav('wealth');
+    await wealthArt(true);
+    await nav('goals');
+    await goalsArt();
+    await nav('challenges');
+    await expect(page.locator('#app .p-goal-art,#app .land4')).toHaveCount(0);
+    await nav('catalog');
+    await expect(page.locator('#app .p-goal-art,#app .land4')).toHaveCount(0);
+    await fit();
+    expect(errors).toEqual([]);
+  });
+}
