@@ -227,7 +227,23 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
           art.evaluate((node) => {
             const slot = node.getBoundingClientRect();
             const image = node.querySelector('svg')?.getBoundingClientRect();
+            const focalParts = [
+              'path[d="M190 55V31L210 17L230 31V55"]',
+              'path[d="M185 32L210 13L235 32"]',
+              'circle[cx="276"][cy="31"]',
+            ];
+            const visible = focalParts.every((selector) => {
+              const part = node.querySelector(selector)?.getBoundingClientRect();
+              return (
+                !!part &&
+                part.left >= slot.left - 1.5 &&
+                part.right <= slot.right + 1.5 &&
+                part.top >= slot.top - 1.5 &&
+                part.bottom <= slot.bottom + 1.5
+              );
+            });
             return (
+              visible &&
               !!image &&
               image.width >= slot.width - 1 &&
               image.height >= slot.height - 1 &&
@@ -355,6 +371,10 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
     await wealthArt(true);
     await page.setViewportSize({ width: 768, height: 844 });
     await wealthArt(false);
+    await page.setViewportSize({ width: 761, height: 844 });
+    await wealthArt(false);
+    await page.setViewportSize({ width: 760, height: 844 });
+    await wealthArt(true);
     await page.setViewportSize({ width: 390, height: 844 });
     await wealthArt(true);
     await expect(disclosure).toHaveAttribute('open', '');
