@@ -58,6 +58,26 @@ describe('Practice refined visual shell', () => {
     );
     expect(() => undo(program + prior.program[0][0], prior.program)).toThrow('not unique');
   });
+  it('restores the immediately preceding artwork refinement byte for byte', () => {
+    const path = join(__dirname, 'practiceV20.v24-art-height.json');
+    const prior = JSON.parse(readFileSync(path, 'utf8')) as {
+      previousRefinement: { page: string; program: string };
+      page: [string, string][];
+      program: [string, string][];
+    };
+    expect(readFileSync(path, 'utf8')).toBe(JSON.stringify(prior, null, 2) + '\n');
+    expect(prior.previousRefinement).toEqual({
+      page: '0e2f629d67e5bd78a79bb59e2b29a7c9240a2fbf9bc70cb994630c0497f49ad9',
+      program: '30438b9e0d7d2f6ba88424a1671fbe171a7fe3cce9584aa018b6d12a1ea2efeb',
+    });
+    expect(prior.page).toHaveLength(3);
+    expect(prior.program).toHaveLength(1);
+    expect(sha(undo(program, prior.program))).toBe(prior.previousRefinement.program);
+    expect(sha(undo(page, prior.page).replace(APP, 'app.30438b9e0d7d2f6b.js'))).toBe(
+      prior.previousRefinement.page
+    );
+    expect(() => undo(program + prior.program[0][0], prior.program)).toThrow('not unique');
+  });
   it('rejects duplicated and missing pairs and notices changes outside visual insertions', () => {
     expect(() => undo(page + fixture.page[0][0], fixture.page)).toThrow('not unique');
     expect(() => undo(undo(program, fixture.program), fixture.program)).toThrow('not unique');

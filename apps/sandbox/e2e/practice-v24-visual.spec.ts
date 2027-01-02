@@ -191,9 +191,16 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
       await expect(art).toHaveCount(1);
       await expect(art).toBeVisible();
       await expect(art).toHaveAttribute('aria-hidden', 'true');
-      await expect(art.locator('svg')).toHaveCount(2);
+      await expect(art.locator('svg')).toHaveCount(3);
+      await expect(art.locator('svg.lucide-shield')).toHaveCount(1);
+      await expect(art.locator('svg.lucide-percent')).toHaveCount(1);
+      await expect(art.locator('svg.lucide-flag')).toHaveCount(1);
+      await expect(art).toHaveCSS(
+        'height',
+        (page.viewportSize()?.width ?? 0) <= 760 ? '84px' : '142px'
+      );
       await expect(art.locator('a,button,input,select,[tabindex]')).toHaveCount(0);
-      await expect(page.locator('#app #fade24Goals')).toHaveCount(1);
+      await expect(page.locator('#app #fade24Goals,#app #fade13')).toHaveCount(0);
       expect(
         await art.evaluate((node) => node.previousElementSibling?.classList.contains('goalsHead'))
       ).toBe(true);
@@ -209,6 +216,42 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
       await expect(art.locator('a,button,input,select,[tabindex]')).toHaveCount(0);
       await expect(art).toHaveCSS('opacity', '1');
       await expect(art).toHaveCSS('filter', 'none');
+      await expect(art).toHaveCSS(
+        'height',
+        (page.viewportSize()?.width ?? 0) <= 760 ? '84px' : '142px'
+      );
+      await expect(art.locator('svg')).toHaveAttribute('viewBox', '0 0 360 70');
+      await expect(art.locator('svg path[d="M190 55V31L210 17L230 31V55"]')).toHaveCount(1);
+      await expect
+        .poll(() =>
+          art.evaluate((node) => {
+            const slot = node.getBoundingClientRect();
+            const image = node.querySelector('svg')?.getBoundingClientRect();
+            const focalParts = [
+              'path[d="M190 55V31L210 17L230 31V55"]',
+              'path[d="M185 32L210 13L235 32"]',
+              'circle[cx="276"][cy="31"]',
+            ];
+            const visible = focalParts.every((selector) => {
+              const part = node.querySelector(selector)?.getBoundingClientRect();
+              return (
+                !!part &&
+                part.left >= slot.left - 1.5 &&
+                part.right <= slot.right + 1.5 &&
+                part.top >= slot.top - 1.5 &&
+                part.bottom <= slot.bottom + 1.5
+              );
+            });
+            return (
+              visible &&
+              !!image &&
+              image.width >= slot.width - 1 &&
+              image.height >= slot.height - 1 &&
+              Math.abs(image.width / image.height - 360 / 70) < 0.02
+            );
+          })
+        )
+        .toBe(true);
       await expect(page.locator('#more22')).toHaveCount(mobile ? 1 : 0);
       await fit();
     };
@@ -282,7 +325,7 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
     await fit();
     await nav('goals');
     await goalsArt();
-    for (const width of [320, 768, 1280, 1440, 390]) {
+    for (const width of [320, 760, 761, 768, 1280, 1440, 390]) {
       await page.setViewportSize({ width, height: 844 });
       await goalsArt();
     }
@@ -293,6 +336,15 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
     await page.locator('#p').fill('1000');
     await page.locator('[data-click="submitGoal()"]').click();
     await expect(page.locator('#app')).toHaveClass(/p-route-goal\b/);
+    const detailArt = page.locator('#app .summary .art.neutral');
+    await expect(detailArt).toHaveCount(1);
+    await expect(detailArt).toBeHidden();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(detailArt).toBeVisible();
+    await expect(detailArt).toHaveCSS('height', '142px');
+    await expect(detailArt.locator('svg.lucide-flag')).toHaveCount(1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(detailArt).toBeHidden();
     await nav('goals');
     await goalsArt();
     await expect(page.locator('.goal4 .rail i').first()).toHaveCSS(
@@ -319,6 +371,10 @@ for (const locale of ['pt-BR', 'en', 'es', 'de']) {
     await wealthArt(true);
     await page.setViewportSize({ width: 768, height: 844 });
     await wealthArt(false);
+    await page.setViewportSize({ width: 761, height: 844 });
+    await wealthArt(false);
+    await page.setViewportSize({ width: 760, height: 844 });
+    await wealthArt(true);
     await page.setViewportSize({ width: 390, height: 844 });
     await wealthArt(true);
     await expect(disclosure).toHaveAttribute('open', '');
